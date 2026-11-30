@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GFA LAW Follow-Up Questions</title><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<style>
+:root{--g:#14301b;--g2:#1f4a2a;--gold:#c9a54b;--cream:#f8f1e4;--line:#e3d6b4;--ink:#22301f;--mut:#5d6857}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:17px/1.55 Georgia,"Times New Roman",serif}
+header{background:var(--g);color:#fff;padding:22px 18px;border-bottom:3px solid var(--gold)}
+header .w,main{max-width:780px;margin:0 auto}header h1{margin:0;font-size:24px}header p{margin:6px 0 0;color:#e6d9b0;font-size:15px}
+main{padding:20px 16px 120px}
+.card{background:#fff;border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:12px;padding:18px 18px 8px;margin:0 0 18px}
+h2{font-size:20px;color:var(--g);margin:0 0 6px}.why{color:var(--mut);font-size:15px;margin:0 0 12px}
+.q{margin:0 0 18px}.q label.t{display:block;font-weight:700;margin-bottom:4px}.q .h{display:block;color:var(--mut);font-size:14.5px;margin-bottom:6px}
+textarea,input[type=text],input[type=date]{width:100%;font:16px/1.45 Arial,Helvetica,sans-serif;padding:10px 12px;border:1.5px solid #cfc8b4;border-radius:8px;background:#fffdf8;color:#111}
+textarea{min-height:110px;resize:vertical}textarea:focus,input:focus{outline:2px solid var(--gold);border-color:var(--gold)}
+.opts label{display:inline-flex;align-items:center;gap:6px;margin:0 16px 6px 0;font:16px Arial,Helvetica,sans-serif}
+.note{background:#fbf3d9;border:1px solid #e7d49a;border-radius:8px;padding:12px 14px;font-size:15px;margin:0 0 18px}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--g);padding:10px 12px;border-top:3px solid var(--gold)}
+.bar .w{max-width:780px;margin:0 auto;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.bar span{color:#e6d9b0;font:14px Arial,Helvetica,sans-serif;flex:1;min-width:120px}
+button{font:700 15px Arial,Helvetica,sans-serif;padding:11px 16px;border-radius:999px;border:0;background:var(--gold);color:#16180f;cursor:pointer}
+button.ghost{background:transparent;color:#fff;border:1.5px solid var(--gold)}
+#done{display:none}#done textarea{min-height:240px;font-size:14px}
+ul.docs{margin:0 0 12px;padding-left:20px}
+@media print{.bar{display:none}body{background:#fff}}
+</style></head><body>
+<header><div class="w"><h1>GFA LAW: Follow-Up Questions</h1><p id="sub"></p></div></header>
+<main>
+<div class="note" id="intro"></div>
+<div id="secs"></div>
+<div class="card" id="docsCard" style="display:none"><h2>Documents we still need</h2><p class="why">Upload these in your GFA client portal if you have them. If you do not have one, say so in the box.</p><ul class="docs" id="docs"></ul>
+<div class="q"><label class="t" for="docnote">Anything to tell us about these documents?</label><textarea id="docnote" data-k="docnote"></textarea></div></div>
+<div class="card" id="done"><h2>Send your answers to GFA LAW</h2>
+<p class="why"><b>Easiest:</b> press "Copy my answers", open your GFA client portal, start a message to GFA LAW, paste, and send. Or press "Download my answers" and upload that file in your portal under Documents. Do not email your answers.</p>
+<textarea id="out" readonly></textarea></div>
+<p style="color:var(--mut);font-size:14px">Your answers are saved only on this device until you send them. This page does not send anything by itself. These questions gather facts for your Written Legal Review. They are not legal advice.</p>
+</main>
+<div class="bar"><div class="w"><span id="prog"></span><button class="ghost" id="bDl">Download my answers</button><button id="bCopy">Copy my answers</button></div></div>
+<script>
+var DATA=null;(function(){try{var h=location.hash.slice(1);if(h){h=h.replace(/-/g,'+').replace(/_/g,'/');while(h.length%4)h+='=';var bin=atob(h),u=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);DATA=JSON.parse(new TextDecoder().decode(u))}}catch(e){DATA=null}})();
+if(!DATA||!DATA.sections){document.querySelector('main').innerHTML='<div class="note"><b>This link is incomplete.</b> Please open the full link from the message in your GFA client portal. If it still does not work, reply to that message and we will send your questions another way.</div>';document.querySelector('.bar').style.display='none';throw new Error('no module data')}
+(function(){var K='gfa-mod-'+DATA.id,S={};try{S=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}
+function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+document.getElementById('sub').textContent=DATA.client+' · '+DATA.matter;
+document.getElementById('intro').innerHTML='Hello '+esc(DATA.client.split(' ')[0])+'. To give you the fullest review we can, we need a few more details. Answer what you can and write "I do not know" where you do not. More detail is better.'+(DATA.due?' <b>Please send your answers by '+esc(DATA.due)+'.</b> If we do not hear from you, we will finish your review with the information we have.':'');
+var h='',n=0;DATA.sections.forEach(function(s){h+='<div class="card"><h2>'+esc(s.title)+'</h2>'+(s.why?'<p class="why">'+esc(s.why)+'</p>':'');
+s.questions.forEach(function(q){n++;var id='f_'+q.k;h+='<div class="q"><label class="t" for="'+id+'">'+n+'. '+esc(q.t)+'</label>'+(q.h?'<span class="h">'+esc(q.h)+'</span>':'');
+if(q.type==='yesno'||q.type==='choice'){var o=q.type==='yesno'?['Yes','No','I do not know']:q.options;h+='<div class="opts">'+o.map(function(x){return '<label><input type="radio" name="'+id+'" data-k="'+q.k+'" value="'+esc(x)+'"> '+esc(x)+'</label>'}).join('')+'</div><textarea data-k="'+q.k+'_more" placeholder="Add details here" style="min-height:70px;margin-top:6px"></textarea>'}
+else if(q.type==='date')h+='<input type="date" id="'+id+'" data-k="'+q.k+'"><input type="text" data-k="'+q.k+'_more" placeholder="Or describe the date as best you can" style="margin-top:6px">';
+else if(q.type==='short')h+='<input type="text" id="'+id+'" data-k="'+q.k+'">';
+else h+='<textarea id="'+id+'" data-k="'+q.k+'"></textarea>';h+='</div>'});h+='</div>'});
+document.getElementById('secs').innerHTML=h;
+if(DATA.docs&&DATA.docs.length){document.getElementById('docsCard').style.display='';document.getElementById('docs').innerHTML=DATA.docs.map(function(d){return '<li>'+esc(d)+'</li>'}).join('')}
+var els=[].slice.call(document.querySelectorAll('[data-k]'));
+els.forEach(function(e){var k=e.dataset.k;if(e.type==='radio'){if(S[k]===e.value)e.checked=true}else if(S[k]!=null)e.value=S[k];
+e.addEventListener(e.type==='radio'?'change':'input',function(){if(e.type==='radio'){if(e.checked)S[k]=e.value}else S[k]=e.value;try{localStorage.setItem(K,JSON.stringify(S))}catch(x){}prog()})});
+function total(){var t=0,a=0;DATA.sections.forEach(function(s){s.questions.forEach(function(q){t++;if((S[q.k]&&String(S[q.k]).trim())||(S[q.k+'_more']&&String(S[q.k+'_more']).trim()))a++})});return[a,t]}
+function prog(){var p=total();document.getElementById('prog').textContent=p[0]+' of '+p[1]+' answered (saved on this device)'}
+function build(){var L=['GFA LAW FOLLOW-UP ANSWERS','Client: '+DATA.client,'Matter: '+DATA.matter,'Module: '+DATA.id,'Completed: '+new Date().toLocaleString(),''],n=0;
+DATA.sections.forEach(function(s){L.push('== '+s.title+' ==');s.questions.forEach(function(q){n++;var a=[S[q.k],S[q.k+'_more']].filter(function(x){return x&&String(x).trim()}).join(' | ');L.push(n+'. '+q.t);L.push('   ANSWER: '+(a||'(no answer)'));L.push('')})});
+if(DATA.docs&&DATA.docs.length){L.push('== Documents ==');L.push('   NOTE: '+(S.docnote||'(none)'))}return L.join('\n')}
+function show(){var t=build();document.getElementById('done').style.display='block';document.getElementById('out').value=t;return t}
+document.getElementById('bCopy').onclick=function(){var t=show(),b=this;function ok(){b.textContent='Copied. Paste into a portal message';setTimeout(function(){b.textContent='Copy my answers'},4000)}
+if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,function(){document.getElementById('out').select();document.execCommand('copy');ok()});else{document.getElementById('out').select();document.execCommand('copy');ok()}document.getElementById('done').scrollIntoView({behavior:'smooth'})};
+document.getElementById('bDl').onclick=function(){var t=show(),a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/plain'}));a.download='GFA LAW follow-up answers - '+DATA.client+'.txt';document.body.appendChild(a);a.click();a.remove();document.getElementById('done').scrollIntoView({behavior:'smooth'})};
+prog()})();
+</script></body></html>
