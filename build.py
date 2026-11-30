@@ -67,7 +67,6 @@ NAV = [
    ('Firearm Rights and Expunction', '/about-the-firm/practice-areas/firearm-rights-and-expunction', '', 1),
    ('Federal Firearm Rights Restoration', '/about-the-firm/practice-areas/federal-firearm-rights-restoration', '', 1),
    ('Areas We Serve', '/areas-we-serve', 'Central Texas and statewide', 0),
-   ('Flat-Fee Legal Services', '/legal-services', 'Contract review, letters and more', 0),
    ('Written Legal Review', '/legal-review', 'Written analysis, no meeting', 0)]),
  ('Free Tools', [('Gun Travel Guide', '/resources/gun-travel-guide', 'Carry laws on your route', 0),
    ('Gun Bill Tracker', '/resources/gun-bill-tracker', 'Firearm bills in Texas, Congress and Maryland', 0),
