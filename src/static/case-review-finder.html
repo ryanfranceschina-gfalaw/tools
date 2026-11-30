@@ -79,14 +79,17 @@ var stHooks=[];function onState(f){stHooks.push(f);}
 function paintStates(){document.querySelectorAll('.states button').forEach(function(b){b.classList.toggle('on',b.dataset.st===ST);});}
 document.querySelectorAll('.states button').forEach(function(b){b.onclick=function(){ST=b.dataset.st;try{localStorage.setItem('gfaState',ST);}catch(e){}paintStates();stHooks.forEach(function(f){f();});};});
 paintStates();
-var CIVIL="https://gfa-law-pllc.mycase.com/contact_us/cWTQ8ouhC61zdqTNAq3vUXuo#civil",CRIM="https://gfa-law-pllc.mycase.com/contact_us/cWTQ8ouhC61zdqTNAq3vUXuo#criminal";
+var CIVIL="https://gfa-law-pllc.mycase.com/contact_us/Qu3JnbDKRwQMpuzUigWp6xX9",CRIM="https://gfa-law-pllc.mycase.com/contact_us/5z5x4nuEAqH9Rj9QrGyBdDBy";
 var $=function(id){return document.getElementById(id);};var st=$('st');
 function steps(){var md=ST==='MD';return {
  start:{q:'What do you need help with in '+stName()+'?',opts:[
   ['I was arrested or charged with a crime','crim'],
   ['Someone I care about is in jail or charged','crimOther'],
   ['Police or a government official violated my rights','civ'],
+  ['I was punished for filming, speaking out or protesting','speechForm'],
   ['My firearm was seized or I want my gun rights restored','gun'],
+  ['A government agency, school or public records problem','govForm'],
+  ['A problem at work','empForm'],
   ['Something else','other']]},
  crim:{q:'Is the person charged in custody right now?',opts:[['Yes, in jail now','custody'],['No, out on bond or never arrested','court']]},
  court:{q:'Is there a court date in the next 7 days?',opts:[['Yes','soon'],['No, or I do not know','crimForm']]},
@@ -99,7 +102,7 @@ s.opts.forEach(function(o){h+='<button class="opt" data-n="'+o[1]+'">'+o[0]+'</b
 if(key!=='start')h+='<div class="row"><button class="btn ghost" id="restart">Start over</button></div>';
 st.innerHTML=h;st.className='fade';[].slice.call(st.querySelectorAll('.opt')).forEach(function(b){b.onclick=function(){route(b.dataset.n);};});
 var r=$('restart');if(r)r.onclick=function(){ask('start');};}
-function fee(){var h='<div class="info"><b>Before you submit:</b> if we can help, the next step is a flat <b>$350</b> written legal review, paid only after we accept your request. Paying for a review does not mean the firm has agreed to take your case. Submitting the form does not create an attorney-client relationship.</div>';
+function fee(){var h='<div class="info"><b>Before you submit:</b> every new matter starts with a flat <b>$350</b> Written Legal Review. Submit the form, then pay at gfalaw.us/payments. If we cannot take your matter, the fee is refunded in full. Paying for a review does not mean the firm has agreed to take your case. Submitting the form does not create an attorney-client relationship.</div>';
 if(ST==='MD')h+='<div class="info">Maryland matters are handled by Ryan Franceschina, who is licensed in Maryland. In the form, list the Maryland county where the case is pending or where it happened.</div>';return h;}
 function result(title,txt,url,btn,urgent){var h='<span class="pill">Your next step</span><h2 style="margin-top:10px">'+title+'</h2>';
 if(urgent)h+='<div class="alert"><b>This is time-sensitive.</b> Call the office now at <a href="tel:2544051726"><b>254-405-1726</b></a>, then submit the form so we have the details.</div>';
@@ -160,6 +163,10 @@ function route(n){var S=steps();if(S[n])return ask(n);var md=ST==='MD';
   case 'civForm':return result('Written Legal Review','Use the Written Legal Review request form. Describe what happened, who was involved (the agency or official), the date, the county, and any video, photos or records you already have.',CIVIL,'Open the Written Legal Review request',false);
   case 'civSoon':return result('Written Legal Review','Use the Written Legal Review request form. '+(md?'Claims against Maryland local governments generally require written notice within one year, claims against the State require a claim to the State Treasurer within one year, and federal civil rights claims in Maryland generally must be filed within three years.':'Claims against Texas governments can require written notice within six months or less, and federal civil rights claims in Texas generally must be filed within two years.')+' Do not wait.',CIVIL,'Open the Written Legal Review request',true);
   case 'civOld':return result('Written Legal Review','The general '+(md?'three-year':'two-year')+' deadline for most civil rights claims in '+stName()+' may have passed. Exceptions sometimes apply, for example when a related criminal case ended later. You can still submit the Written Legal Review request form and the firm will look at the dates.',CIVIL,'Open the Written Legal Review request',false);
+  case 'speechForm':return result('Written Legal Review','Use the free speech, recording and retaliation request form. Have the date, the agency or official involved, and any video, citation or trespass warning ready.','https://gfa-law-pllc.mycase.com/contact_us/BQQZ1Aepwj5ZLMVPenqhdDK4','Open the free speech request form',false);
+  case 'govForm':return result('Written Legal Review','Use the government agencies, records and schools request form. Have the date on any notice or decision ready, because appeal deadlines can be short.','https://gfa-law-pllc.mycase.com/contact_us/aYLyubUTk79oMPoZH77hPBdS','Open the government request form',false);
+  case 'empForm':return result('Written Legal Review','Use the employment and workplace request form. Have the date of the most recent action against you ready. Agency filing deadlines can be as short as 180 days.','https://gfa-law-pllc.mycase.com/contact_us/k4fEWk2DABDzDAo7C2CuBDGE','Open the employment request form',false);
+  case 'other':return result('Written Legal Review','Use the general request form. Tell us what happened, who is on the other side, and any deadlines. If GFA LAW does not handle your type of matter, we will tell you and refund the fee.','https://gfa-law-pllc.mycase.com/contact_us/cWTQ8ouhC61zdqTNAq3vUXuo','Open the general request form',false);
   default:return result('Contact the office','Tell us briefly what is going on and the best way to reach you. If GFA LAW does not handle your type of matter, we will try to point you in the right direction.',null,'',false);
  }}
 onState(function(){ask('start');});ask('start');
