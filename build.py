@@ -703,10 +703,10 @@ def bill_pages():
     rc = ''.join('<article class="lcard"><p class="eyebrow">%s</p><h3>%s</h3><p>%s</p></article>' % r for r in recent)
     longs = [('The Second Amendment', 'The Supreme Court has held that the Second Amendment protects an individual right to keep and bear arms (<i>District of Columbia v. Heller</i>, 2008), that it applies to the states (<i>McDonald v. City of Chicago</i>, 2010), and that it covers carrying a handgun in public for self-defense, with gun laws judged against the nation\'s historical tradition of firearm regulation (<i>N.Y. State Rifle &amp; Pistol Ass\'n v. Bruen</i>, 2022).', ''),
              ('The Texas Constitution', 'Article I, section 23: "Every citizen shall have the right to keep and bear arms in the lawful defence of himself or the State; but the Legislature shall have power, by law, to regulate the wearing of arms, with a view to prevent crime."', ''),
-             ('Permitless carry', 'Since September 1, 2021 (H.B. 1927, the Firearm Carry Act of 2021), Texans 21 and older who are not otherwise prohibited can carry a handgun, openly in a holster or concealed, without a license (Penal Code 46.02).', '/resources/know-your-rights/carrying-a-handgun-in-texas'),
+             ('Permitless carry', 'Since September 1, 2021 (H.B. 1927, the Firearm Carry Act of 2021), Texans who are not otherwise prohibited can carry a handgun, openly in a holster or concealed, without a license (Penal Code 46.02). The statute says 21, but after Firearms Policy Coalition v. McCraw (N.D. Tex. 2022) DPS does not enforce that age limit against law-abiding 18- to 20-year-olds and issues them Licenses to Carry.', '/resources/know-your-rights/carrying-a-handgun-in-texas'),
              ('Why a License to Carry still matters', 'A license helps with carry in other states that recognize it and with certain locations. License holders are also subject to "30.06" and "30.07" notices, written signs or oral notice that a property owner forbids concealed or open carry (Penal Code 30.06, 30.07).', '/resources/know-your-rights/carrying-a-handgun-in-texas'),
              ('Places weapons are prohibited', 'Penal Code 46.03 lists places where weapons are off limits, such as polling places during voting, courts and court offices, racetracks, secured airport areas and certain businesses that serve alcohol.', ''),
-             ('Defending your home, car or business', 'Texas law presumes deadly force was reasonable against someone who unlawfully and forcibly enters your occupied home, vehicle or place of business, if you did not provoke them and were not engaged in other criminal activity. There is no duty to retreat where you have a right to be (Penal Code 9.32).', '/resources/know-your-rights')]
+             ('Defending your home, car or business', 'Texas law presumes your belief that deadly force was necessary was reasonable if you knew or had reason to believe someone was unlawfully and forcibly entering, or trying to enter, your occupied home, vehicle or place of business (or was committing certain violent crimes such as robbery), as long as you did not provoke them and were not engaged in criminal activity other than a Class C traffic or boating offense. There is no duty to retreat where you have a right to be (Penal Code 9.32).', '/resources/know-your-rights')]
     lc = ''.join('<article class="lcard"><h3>%s</h3><p>%s</p>%s</article>' % (h, t, ('<a class="more" href="%s">Learn more</a>' % u) if u else '') for h, t, u in longs)
     body = ('<section class="phero bhero"><div class="wrap">{{crumbs}}\n<p class="eyebrow">90th Texas Legislature &middot; 2027 Session</p><h1>Texas Gun Bill Tracker</h1>\n'
             '<p class="lede">Every firearm and weapons bill filed for the 2027 Texas legislative session, sorted as pro-gun or anti-gun, with the official text one click away. We also track Congress and Maryland.</p>\n'
@@ -881,9 +881,18 @@ def travel_pages():
                        'desc': desc[:300], 'short': n, 'ogtitle': '%s gun laws for travelers' % n,
                        'ogsub': '%s. %s %s.' % (pc, n, hon)}, body))
     # index of states + FAQ for the main guide page (crawlable, no JavaScript needed)
-    cards = ''.join('<a class="gt-scard" href="%s/%s"><b>%s</b><small>%s<br>%s</small></a>' % (
-        TRAVEL_BASE, travel_slug(S[c]['n']), esc(S[c]['n']), esc(travel_summary(c, S[c])[0]), esc('Out-of-state licenses: ' + travel_summary(c, S[c])[1].replace('honors ', ''))) for c in codes)
-    index = '<h2 id="gt-states">Gun laws by state</h2><p>Open any state for its full carry, reciprocity, vehicle, magazine and off-limits rules, with official sources.</p><div class="gt-sgrid">%s</div>' % cards
+    def _tags(c):
+        x = S[c]; t = []
+        t.append('<i class="tg %s">%s</i>' % (('pc', 'No permit') if x.get('pc') else ('lic', 'Permit needed')))
+        if x['h'] == 'all': t.append('<i class="tg ok">Honors all</i>')
+        elif x['h'] == 'none': t.append('<i class="tg no">Honors none</i>')
+        if x.get('mag'): t.append('<i class="tg w">Mag limit</i>')
+        return ''.join(t)
+    cards = ''.join('<a class="gt-scard" href="%s/%s" data-n="%s" data-c="%s"><b>%s</b><span class="tgs">%s</span><small>%s</small></a>' % (
+        TRAVEL_BASE, travel_slug(S[c]['n']), esc(S[c]['n'].lower()), c.lower(), esc(S[c]['n']), _tags(c), esc(travel_summary(c, S[c])[0])) for c in codes)
+    index = ('<h2 id="gt-states">Gun laws by state</h2><p>Open any state for its full carry, reciprocity, vehicle, magazine and off-limits rules, with official sources.</p>'
+             '<div class="gt-sfind"><label class="vh" for="gtStateQ">Find a state</label><input id="gtStateQ" class="search" type="search" placeholder="Find a state" autocomplete="off"><span class="sm" id="gtStateCount" aria-live="polite"></span></div>'
+             '<div class="gt-sgrid" id="gtStateList">%s</div>') % cards
     pcs = [S[c]['n'] for c in codes if S[c].get('pc')]
     none = [S[c]['n'] for c in codes if S[c]['h'] == 'none']
     index += ('<h2 style="margin-top:40px">Permitless carry and reciprocity at a glance</h2><div class="faq">'

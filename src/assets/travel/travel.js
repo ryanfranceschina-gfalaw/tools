@@ -1,27 +1,22 @@
-/* GFA LAW Gun Travel Guide. Data: /assets/travel/states.json (re-verified weekly). */
+/* GFA LAW Gun Travel Guide. Data: /assets/travel/states.json (re-verified weekly); map shapes: /assets/travel/usmap.json (U.S. Census, us-atlas). */
 (function () {
   'use strict';
   var root = document.getElementById('gtMap');
   if (!root) return;
   var $ = function (id) { return document.getElementById(id); };
-  var GRID = {
-    AK: [0, 0], ME: [10, 0],
-    WI: [5, 1], VT: [9, 1], NH: [10, 1],
-    WA: [0, 2], ID: [1, 2], MT: [2, 2], ND: [3, 2], MN: [4, 2], IL: [5, 2], MI: [6, 2], NY: [8, 2], MA: [9, 2],
-    OR: [0, 3], NV: [1, 3], WY: [2, 3], SD: [3, 3], IA: [4, 3], IN: [5, 3], OH: [6, 3], PA: [7, 3], NJ: [8, 3], CT: [9, 3], RI: [10, 3],
-    CA: [0, 4], UT: [1, 4], CO: [2, 4], NE: [3, 4], MO: [4, 4], KY: [5, 4], WV: [6, 4], VA: [7, 4], MD: [8, 4], DE: [9, 4],
-    AZ: [1, 5], NM: [2, 5], KS: [3, 5], AR: [4, 5], TN: [5, 5], NC: [6, 5], SC: [7, 5], DC: [8, 5],
-    OK: [3, 6], LA: [4, 6], MS: [5, 6], AL: [6, 6], GA: [7, 6],
-    HI: [0, 7], TX: [3, 7], FL: [8, 7]
-  };
+  var SVGNS = 'http://www.w3.org/2000/svg';
   var LABEL = {
     permit: ['Your license works', 'permit'],
     pc: ['No permit needed', 'pc'],
     veh: ['Vehicle or open carry only', 'veh'],
-    tr: ['Unloaded and locked', 'tr'],
-    home: ['Your home state', 'permit']
+    tr: ['Unloaded and locked', 'tr']
   };
-  var D, S, route = [], mode = 'drive', tiles = {};
+  var RANK = { permit: 0, pc: 1, veh: 2, tr: 3 };
+  var PILL = { permit: 'carry on your license', pc: 'no permit needed', veh: 'vehicle only', tr: 'unload and lock' };
+  /* Small Northeast states get a labeled button beside the map. */
+  var SMALL = ['VT', 'NH', 'MA', 'RI', 'CT', 'NJ', 'DE', 'MD', 'DC'];
+  var NOLABEL = { VT: 1, NH: 1, MA: 1, RI: 1, CT: 1, NJ: 1, DE: 1, MD: 1, DC: 1 };
+  var D, S, M, route = [], mode = 'drive', gear = { r: false, m: false }, night = {}, shapes = {}, boxes = {};
   var store = {
     get: function () { try { return JSON.parse(localStorage.getItem('gfa-travel') || '{}'); } catch (e) { return {}; } },
     set: function (o) { try { localStorage.setItem('gfa-travel', JSON.stringify(o)); } catch (e) {} }
@@ -32,6 +27,7 @@
     var p = iso.split('-'), m = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
     return m[+p[1] - 1] + ' ' + (+p[2]) + ', ' + p[0];
   }
+  function el(tag, attrs) { var e = document.createElementNS(SVGNS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); return e; }
   function you() { return { home: $('gtHome').value, lic: $('gtLic').value, age: +$('gtAge').value }; }
 
   /* What can this traveler do in state c? */
@@ -56,6 +52,31 @@
     return { k: 'tr', why: (why ? why + ' ' : '') + (/^Federal safe passage/.test(d.vt || '') ? d.vt : 'Without an honored license, rely on federal safe passage: unloaded, locked, out of reach, and keep moving.' + (d.vt ? ' ' + d.vt : '')) };
   }
 
+  /* Short facts for the icon row: [label, value, level ok|warn|bad|info] */
+  function facts(c, s) {
+    var d = S[c], out = [];
+    out.push(['Carry', LABEL[s.k][0], s.k === 'tr' ? 'bad' : s.k === 'veh' ? 'warn' : 'ok']);
+    out.push(['In the car', d.veh === 'loaded' ? 'Loaded OK' : d.veh === 'home' ? 'Residents only' : 'Unload and lock', d.veh === 'loaded' ? 'ok' : d.veh === 'home' ? 'warn' : 'bad']);
+    var mg = d.mag ? ((d.mag.match(/over (\d+)/i) || [])[1] ? 'Over ' + d.mag.match(/over (\d+)/i)[1] + ' limited' : 'Limits apply') : 'No limit';
+    if (/not in effect/i.test(d.mag || '')) mg = 'Pending law';
+    out.push(['Magazines', mg, !d.mag || /not in effect/i.test(d.mag) ? 'ok' : gear.m ? 'bad' : 'warn']);
+    out.push(['Rifles', d.aw ? 'Restrictions' : 'No AW ban', d.aw ? (gear.r ? 'bad' : 'warn') : 'ok']);
+    var it = d.it || '', tell;
+    if (/immediately|on contact|any contact|any official contact|right away|at any in-person/i.test(it)) tell = 'Tell right away';
+    else if (d.inf || /asks|ask whether|on request|when asked|upon demand|on demand/i.test(it)) tell = 'If asked';
+    else tell = 'No duty';
+    out.push(['Tell police', tell, tell === 'Tell right away' ? 'warn' : 'ok']);
+    return out;
+  }
+  var ICON = {
+    'Carry': '<path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3z"/>',
+    'In the car': '<path d="M5 16h14M6 16l1.5-5h9L18 16M7.5 19a1.5 1.5 0 100-3 1.5 1.5 0 000 3zM16.5 19a1.5 1.5 0 100-3 1.5 1.5 0 000 3z"/>',
+    'Magazines': '<path d="M9 3h6v4l-1 14h-4L9 7V3zM9 7h6"/>',
+    'Rifles': '<path d="M3 14h12l3-3h3M7 14l-1 4M11 14v3"/>',
+    'Tell police': '<path d="M12 3l2.5 5 5.5.8-4 3.9.9 5.5L12 15.6 7.1 18.2 8 12.7 4 8.8l5.5-.8L12 3z"/>'
+  };
+  function icon(k) { return '<svg viewBox="0 0 24 24" aria-hidden="true">' + (ICON[k] || '') + '</svg>'; }
+
   function bfs(a, b) {
     if (a === b) return [a];
     var prev = {}, q = [a], seen = {}; seen[a] = 1;
@@ -72,28 +93,101 @@
     return null;
   }
 
+  /* ---------- Map ---------- */
+  function toggle(c) {
+    var i = route.indexOf(c);
+    if (i > -1) route.splice(i, 1); else route.push(c);
+    refresh();
+  }
+  function buildMap() {
+    var svg = el('svg', { viewBox: '0 0 985 610', class: 'gt-svg', role: 'group', 'aria-label': 'Map of the United States. Select a state to add it to your route.' });
+    var gS = el('g', { class: 'gt-states' }), gL = el('g', { class: 'gt-labels', 'aria-hidden': 'true' });
+    Object.keys(M).forEach(function (c) {
+      if (!S[c]) return;
+      var p = el('path', { d: M[c].d, class: 'st', tabindex: NOLABEL[c] ? '-1' : '0', role: 'button' });
+      p.dataset.c = c;
+      var t = el('title', {}); p.appendChild(t);
+      p.addEventListener('click', function () { toggle(c); });
+      p.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(c); } });
+      gS.appendChild(p); shapes[c] = p;
+      if (!NOLABEL[c]) {
+        var tx = el('text', { x: M[c].c[0], y: M[c].c[1] + 5, class: 'lb' }); tx.textContent = c; gL.appendChild(tx);
+      }
+    });
+    svg.appendChild(gS);
+    svg.appendChild(el('g', { class: 'gt-route', id: 'gtRouteLayer', 'aria-hidden': 'true' }));
+    svg.appendChild(gL);
+    var gB = el('g', { class: 'gt-small' });
+    SMALL.forEach(function (c, i) {
+      var y = 96 + i * 33, g = el('g', { class: 'sb', tabindex: '0', role: 'button' });
+      g.dataset.c = c;
+      g.appendChild(el('line', { x1: 937, y1: y + 12, x2: M[c].c[0], y2: M[c].c[1], class: 'ld' }));
+      var r = el('rect', { x: 938, y: y, width: 42, height: 25, rx: 6 }); g.appendChild(r);
+      var tx = el('text', { x: 959, y: y + 17, class: 'lb' }); tx.textContent = c; g.appendChild(tx);
+      g.appendChild(el('title', {}));
+      g.addEventListener('click', function () { toggle(c); });
+      g.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(c); } });
+      gB.appendChild(g); boxes[c] = g;
+    });
+    svg.appendChild(gB);
+    svg.appendChild(el('g', { class: 'gt-marks', id: 'gtMarkLayer', 'aria-hidden': 'true' }));
+    root.innerHTML = ''; root.appendChild(svg);
+  }
+  function anchor(c) {
+    if (boxes[c]) { var i = SMALL.indexOf(c); return [959, 96 + i * 33 + 12]; }
+    return M[c].c;
+  }
   function drawMap() {
-    Object.keys(tiles).forEach(function (c) {
-      var t = tiles[c], s = status(c), i = route.indexOf(c);
-      t.className = 'gt-tile s-' + s.k + (i > -1 ? ' in' : '') + (c === you().home ? ' home' : '');
-      t.querySelector('em').textContent = i > -1 ? (i + 1) : '';
-      t.setAttribute('aria-pressed', i > -1 ? 'true' : 'false');
-      t.setAttribute('aria-label', S[c].n + ': ' + LABEL[s.k][0] + (i > -1 ? ', stop ' + (i + 1) + ' on your route' : ''));
+    var u = you();
+    Object.keys(shapes).forEach(function (c) {
+      var s = status(c), i = route.indexOf(c), cls = 'st s-' + s.k + (i > -1 ? ' in' : '') + (c === u.home ? ' home' : '');
+      shapes[c].setAttribute('class', cls);
+      var lab = S[c].n + ': ' + LABEL[s.k][0] + (i > -1 ? ', stop ' + (i + 1) + ' on your route' : '');
+      shapes[c].setAttribute('aria-label', lab); shapes[c].querySelector('title').textContent = lab;
+      shapes[c].setAttribute('aria-pressed', i > -1 ? 'true' : 'false');
+      if (boxes[c]) {
+        boxes[c].setAttribute('class', 'sb s-' + s.k + (i > -1 ? ' in' : ''));
+        boxes[c].setAttribute('aria-label', lab); boxes[c].querySelector('title').textContent = lab;
+        boxes[c].setAttribute('aria-pressed', i > -1 ? 'true' : 'false');
+      }
+    });
+    var L = $('gtRouteLayer'), K = $('gtMarkLayer'); L.innerHTML = ''; K.innerHTML = '';
+    var pts = route.filter(function (c) { return M[c]; }).map(function (c) { return { c: c, p: anchor(c) }; });
+    if (pts.length > 1) {
+      var d = '';
+      for (var k = 0; k < pts.length; k++) {
+        var a = pts[k], far = k && (a.c === 'AK' || a.c === 'HI' || pts[k - 1].c === 'AK' || pts[k - 1].c === 'HI');
+        d += (k === 0 || far ? 'M' : 'L') + a.p[0] + ' ' + (a.p[1] - (boxes[a.c] ? 0 : 22)) + ' ';
+      }
+      L.appendChild(el('path', { d: d, class: 'rl-shadow' }));
+      L.appendChild(el('path', { d: d, class: 'rl' }));
+    }
+    pts.forEach(function (o, k) {
+      var g = el('g', { class: 'rm' + (night[o.c] ? ' nt' : '') });
+      var dy = boxes[o.c] ? 0 : 22, cx = boxes[o.c] ? o.p[0] - 34 : o.p[0];
+      g.appendChild(el('circle', { cx: cx, cy: o.p[1] - dy, r: 12 }));
+      var t = el('text', { x: cx, y: o.p[1] - dy + 4.5 }); t.textContent = k + 1; g.appendChild(t);
+      K.appendChild(g);
     });
     $('gtChips').innerHTML = route.map(function (c, i) {
       return '<li><button type="button" data-c="' + c + '" title="Remove ' + esc(S[c].n) + '">' + (i + 1) + '. ' + c + ' <span aria-hidden="true">&times;</span></button></li>';
     }).join('');
   }
 
+  /* ---------- Results ---------- */
   function rule(h, t) { return t ? '<div class="gt-r"><h4>' + h + '</h4><p>' + t + '</p></div>' : ''; }
   function card(c, i) {
-    var d = S[c], s = status(c), u = you();
+    var d = S[c], s = status(c), u = you(), f = facts(c, s);
     var src = (d.src || []).map(function (x) { return x[1] ? '<a href="' + esc(x[1]) + '" target="_blank" rel="noopener">' + esc(x[0]) + '</a>' : esc(x[0]); }).join(' &middot; ');
     var lic = d.h === 'all' ? 'Honors licenses from every state.' : d.h === 'none' ? 'Honors no out-of-state license.' :
       'Honors: ' + d.h.map(function (x) { return x + (d.hc && d.hc[x] ? '*' : ''); }).join(', ') + (d.hr ? '. Holder must live in the issuing state.' : '.') + (Object.keys(d.hc || {}).length ? ' *Limits apply.' : '');
     var checked = d.v ? '<span class="gt-ck ok">Checked ' + fdate(d.v) + '</span>' : '<span class="gt-ck">In this week&rsquo;s verification queue</span>';
-    return '<article class="gt-card s-' + s.k + '"><header><span class="gt-n">' + (i + 1) + '</span><h3>' + esc(d.n) + (c === u.home ? ' <small>home</small>' : '') + '</h3><span class="gt-badge">' + LABEL[s.k][0] + '</span></header>' +
-      '<p class="gt-why">' + esc(s.why) + '</p>' +
+    var row = '<ul class="gt-icons">' + f.map(function (x) { return '<li class="lv-' + x[2] + '">' + icon(x[0]) + '<span><small>' + x[0] + '</small>' + x[1] + '</span></li>'; }).join('') + '</ul>';
+    var nightWarn = night[c] && (s.k === 'tr' || s.k === 'veh') ? '<p class="gt-alert">You plan to stay overnight here. Federal safe passage protects travelers passing through, and an overnight stop can fall outside it. Keep the firearm unloaded and locked, and check this state&rsquo;s rules before you stop, or plan your overnight somewhere else.</p>' : '';
+    return '<article class="gt-card s-' + s.k + '" id="gt-c-' + c + '"><header><span class="gt-n">' + (i + 1) + '</span><h3>' + esc(d.n) + (c === u.home ? ' <small>home</small>' : '') + '</h3><span class="gt-badge">' + LABEL[s.k][0] + '</span></header>' +
+      row +
+      '<p class="gt-why">' + esc(s.why) + '</p>' + nightWarn +
+      '<label class="gt-night"><input type="checkbox" data-night="' + c + '"' + (night[c] ? ' checked' : '') + '> I&rsquo;m staying overnight in ' + esc(d.n) + '</label>' +
       '<details><summary>Full rules for ' + esc(d.n) + '</summary>' +
       rule('Permitless carry', d.pc ? esc(d.pc.t) : 'Not available. A license is needed to carry a loaded handgun on your person.') +
       rule('Out-of-state licenses', esc(lic) + (d.ht ? ' ' + esc(d.ht) : '')) +
@@ -105,16 +199,33 @@
       rule('Also know', esc(d.x)) +
       '<p class="gt-src">' + checked + (src ? ' Sources: ' + src : '') + ' <a href="/resources/gun-travel-guide/' + d.n.toLowerCase().replace(/[^a-z0-9]+/g, '-') + '">Open the ' + esc(d.n) + ' page</a></p></details></article>';
   }
+  function summary() {
+    var counts = { permit: 0, pc: 0, veh: 0, tr: 0 }, worst = 'permit', alerts = [];
+    route.forEach(function (c) {
+      var k = status(c).k; counts[k]++; if (RANK[k] > RANK[worst]) worst = k;
+      var d = S[c];
+      if (gear.m && d.mag && !/not in effect/i.test(d.mag)) alerts.push('<b>' + esc(d.n) + ':</b> magazine limit. ' + esc(d.mag));
+      if (gear.r && d.aw) alerts.push('<b>' + esc(d.n) + ':</b> rifle restrictions. ' + esc(d.aw));
+      if (night[c] && (k === 'tr' || k === 'veh')) alerts.push('<b>' + esc(d.n) + ':</b> overnight stop where you cannot carry. Federal safe passage may not cover it.');
+    });
+    var head = { permit: 'You can carry on this whole route.', pc: 'You can carry on this whole route, partly without a permit.', veh: 'Mostly yes, but in at least one state the gun stays in the vehicle.', tr: 'At least one state on this route does not let you carry.' }[worst];
+    var sub = { permit: 'Follow each state&rsquo;s rules on where you can carry.', pc: 'Check each state&rsquo;s age limit and off-limits places.', veh: 'Read the orange stops before you leave the car.', tr: 'Unload and lock the firearm, out of reach, before you cross into the red states.' }[worst];
+    var pills = Object.keys(counts).filter(function (k) { return counts[k]; }).map(function (k) { return '<span class="gt-pill k-' + k + '"><i></i>' + counts[k] + ' ' + PILL[k] + '</span>'; }).join('');
+    var gearTxt = gear.r || gear.m ? '<p class="gt-gearnote">Checked for: handgun' + (gear.r ? ', rifle or shotgun' : '') + (gear.m ? ', magazines over 10 rounds' : '') + '.</p>' : '';
+    return '<div class="gt-sum s-' + worst + '"><div class="gt-sum-main"><p class="eyebrow">' + route.length + ' state' + (route.length > 1 ? 's' : '') + ' on your route</p><h2>' + head + '</h2><p>' + sub + '</p><div class="gt-pills">' + pills + '</div>' + gearTxt +
+      (alerts.length ? '<ul class="gt-alerts">' + alerts.map(function (a) { return '<li>' + a + '</li>'; }).join('') + '</ul>' : '') +
+      '</div><div class="gt-sum-act"><button type="button" class="btn sm" id="gtShare">Share this trip</button><button type="button" class="btn sm ghost" id="gtPrint">Print trip sheet</button><p class="sm" id="gtShareMsg" role="status"></p></div></div>';
+  }
   function drawOut() {
     var o = $('gtOut');
     if (!route.length) {
-      o.innerHTML = '<div class="gt-empty"><p class="eyebrow">How it works</p><ol><li>Pick your home state, license and age.</li><li>Choose a destination, or tap states in order.</li><li>Read each stop. Tap a card for the full rules and sources.</li></ol></div>';
+      o.innerHTML = '<div class="gt-empty"><p class="eyebrow">How it works</p><ol><li>Tell us where you live, what license you hold and what you are carrying.</li><li>Choose where you start and where you are going, or tap states on the map in order.</li><li>Read each stop. Mark overnight stays, then share or print your trip sheet.</li></ol></div>';
       return;
     }
-    var worst = route.reduce(function (w, c) { var k = status(c).k, r = { permit: 0, pc: 1, veh: 2, tr: 3 }; return r[k] > r[w] ? k : w; }, 'permit');
-    var sum = { permit: 'Good news: you can carry on this whole route as you normally would, following each state\'s rules.', pc: 'You can carry on this route, partly without needing a license. Read each state\'s rules.', veh: 'Heads up: in at least one state you can only keep the gun in your vehicle or carry openly.', tr: 'Heads up: at least one state on this route does not let you carry. Unload and lock it up before you cross.' }[worst];
-    o.innerHTML = '<div class="gt-sum s-' + worst + '"><b>' + route.length + ' state' + (route.length > 1 ? 's' : '') + '.</b> ' + sum + '</div>' + route.map(card).join('');
+    o.innerHTML = summary() + '<div class="gt-cards">' + route.map(card).join('') + '</div>';
   }
+
+  /* ---------- Modes and federal rules ---------- */
   var MODES = {
     drive: ['Driving', [
       ['Federal safe passage', 'Under 18 U.S.C. 926A, if you may lawfully have the firearm where your trip starts and where it ends, you may drive through other states with it <b>unloaded</b>, and with the firearm and ammunition <b>not readily accessible</b> from the passenger area. No trunk? Use a <b>locked container other than the glove box or console</b>. Courts read this narrowly: stopping overnight or for errands can lose the protection in strict states.'],
@@ -123,7 +234,7 @@
     fly: ['Flying', [
       ['TSA rules', 'Firearms go in <b>checked baggage only</b>, <b>unloaded</b>, in a <b>locked hard-sided container</b>, and you must <b>declare</b> them at the airline counter each time. Only you keep the key or combination. A firearm with accessible ammunition counts as loaded for TSA penalties.'],
       ['Ammunition and magazines', 'Ammunition must be in a box made for ammunition (fiber, wood, plastic or metal) and is checked only. Magazines, loaded or empty, must be boxed or in the locked case. Each airline sets its own ammunition weight limits.'],
-      ['Where you land matters', 'The law at your destination and any layover airport applies when you claim your bag. New York and New Jersey airports have arrested travelers who were legal at home. Check your destination state below.']],
+      ['Where you land matters', 'The law at your destination and any layover airport applies when you claim your bag. New York and New Jersey airports have arrested travelers who were legal at home. Pick the state you fly into as your starting point above, and plan the drive from there.']],
       ['TSA: Transporting Firearms and Ammunition', 'https://www.tsa.gov/travel/transporting-firearms-and-ammunition']],
     train: ['Amtrak', [
       ['Reserve ahead', 'Call 1-800-USA-RAIL at least 6 hours before departure. Firearms can travel only between stations that have checked-baggage service and a ticket office, and never on Amtrak Thruway buses.'],
@@ -133,7 +244,7 @@
       ['Not allowed', 'Greyhound and FlixBus do not allow firearms, ammunition, gun parts, gunpowder, or replicas, in carry-on <b>or</b> checked bags. Pepper spray and stun guns are also banned. Ship the firearm through a licensed dealer or pick another way to travel.']],
       ['Greyhound: Permitted and Prohibited Items', 'https://cdn-cf.cms.flixbus.com/drupal-assets/2023-01/Permitted%20and%20Prohibited%20Items%20List%20(JAN%202023)%20-%20Co-branded_GLI%20%20FBI.pdf']],
     transit: ['Local transit', [
-      ['City by city', 'Subways, buses and light rail are run by local agencies. Some states ban carry on public transit (New York, New Jersey, Maryland, Illinois and California among them), while others let license holders or permitless carriers ride armed. Check the state cards below and the transit agency\'s rules before you board.'],
+      ['City by city', 'Subways, buses and light rail are run by local agencies. Some states ban carry on public transit (New York, New Jersey, Maryland, Illinois and California among them), while others let license holders or permitless carriers ride armed. Check the state cards above and the transit agency\'s rules before you board.'],
       ['Stations and airports', 'An airport train that runs past the security checkpoint is a secured area where firearms are banned everywhere (49 C.F.R. 1540.111).']]]
   };
   function drawMode() {
@@ -145,38 +256,90 @@
     ['Who can travel armed', 'Federal law bars certain people from having guns anywhere, such as people convicted of felonies or domestic violence misdemeanors (18 U.S.C. 922(g)). A carry license does not change that.'],
     ['School zones', 'Within 1,000 feet of a K-12 school, federal law exempts only licenses issued by <b>that</b> state. Out-of-state license holders and permitless carriers should keep the firearm unloaded and in a locked container or locked rack while passing a school (18 U.S.C. 922(q)(2)(B)).'],
     ['National parks', 'You may carry in a national park if it is legal under the law of the state the park is in (54 U.S.C. 104906). Federal buildings in parks, like visitor centers, are still off limits.'],
-    ['Federal buildings and post offices', 'Federal facilities ban firearms (18 U.S.C. 930). Postal Service rules bar firearms on postal property, including parking lots (39 C.F.R. 232.1), though that rule is being challenged in court.'],
+    ['Federal buildings and post offices', 'Federal facilities ban firearms (18 U.S.C. 930), and Postal Service rules still bar firearms on postal property, including parking lots (39 C.F.R. 232.1). A federal court in Texas has permanently blocked enforcement of the post office ban against members of the Firearms Policy Coalition and the Second Amendment Foundation (FPC v. Bondi, N.D. Tex. 2025), and the government dropped its appeal. Everyone else should assume the ban still applies.'],
     ['Army Corps of Engineers land', 'Many lakes and campgrounds are Corps land, where loaded firearms are generally banned unless you have written permission or are hunting (36 C.F.R. 327.13).'],
     ['Crossing a border', 'Canada and Mexico strictly limit firearms. Bringing a gun or even ammunition into Mexico can mean prison. Do not drive across with one.']
   ];
-  function save() { store.set({ h: $('gtHome').value, l: $('gtLic').value, a: $('gtAge').value, r: route, m: mode }); }
-  function refresh() { drawMap(); drawOut(); save(); }
-  function setRoute(r) { route = r; refresh(); }
 
-  function init(data) {
-    D = data; S = D.states;
+  /* ---------- State, sharing, printing ---------- */
+  function state() {
+    return { h: $('gtHome').value, f: $('gtFrom').value, t: $('gtTo').value, l: $('gtLic').value, a: $('gtAge').value, r: route, m: mode, g: gear, n: Object.keys(night) };
+  }
+  function save() { store.set(state()); }
+  function shareURL() {
+    var s = state(), q = [];
+    q.push('home=' + s.h, 'from=' + s.f, 'lic=' + s.l, 'age=' + s.a);
+    if (s.t) q.push('to=' + s.t);
+    if (route.length) q.push('r=' + route.join('-'));
+    var g = (gear.r ? 'r' : '') + (gear.m ? 'm' : ''); if (g) q.push('g=' + g);
+    if (s.n.length) q.push('n=' + s.n.join('-'));
+    if (mode !== 'drive') q.push('m=' + mode);
+    return location.origin + location.pathname + '?' + q.join('&');
+  }
+  function share() {
+    var url = shareURL(), msg = $('gtShareMsg');
+    var done = function () { msg.textContent = 'Link copied. Anyone who opens it sees this same trip.'; };
+    var fallback = function () { msg.innerHTML = 'Copy this link: <input class="gt-link" readonly value="' + esc(url) + '">'; var i = msg.querySelector('input'); i.focus(); i.select(); };
+    if (navigator.share && window.matchMedia('(pointer:coarse)').matches) {
+      navigator.share({ title: 'My gun travel route', text: 'Carry laws on my route, from the GFA LAW Gun Travel Guide', url: url }).catch(function () {});
+      return;
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done, fallback); else fallback();
+  }
+  function printSheet() {
+    var old = $('gtPrintRoot'); if (old) old.remove();
+    $('gtPrintDate').textContent = 'Printed ' + fdate(new Date().toISOString().slice(0, 10)) + '. Each state shows the date its rules were last checked.';
+    var c = document.querySelector('.gt-printable').cloneNode(true);
+    c.querySelectorAll('[id]').forEach(function (x) { x.removeAttribute('id'); });
+    c.querySelectorAll('details').forEach(function (x) { x.open = true; });
+    var r = document.createElement('div'); r.id = 'gtPrintRoot'; r.className = 'gt'; r.appendChild(c);
+    document.body.appendChild(r); document.documentElement.classList.add('gt-print');
+    window.print();
+  }
+  window.addEventListener('afterprint', function () {
+    document.documentElement.classList.remove('gt-print'); var r = $('gtPrintRoot'); if (r) r.remove();
+  });
+  function drawGear() {
+    document.querySelectorAll('.gt-gear [data-g]').forEach(function (b) { var on = !!gear[b.dataset.g]; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+  }
+  function refresh() { drawMap(); drawOut(); drawGear(); save(); }
+  function planRoute() {
+    var a = $('gtFrom').value, b = $('gtTo').value;
+    if (!b) return;
+    var r = bfs(a, b);
+    if (!r) { route = a === b ? [a] : [a, b]; $('gtHint').textContent = 'Alaska and Hawaii are reached by air or sea: see the Fly tab. We added your start and destination.'; }
+    else { route = r; $('gtHint').textContent = 'We drew the shortest route by state lines. Tap states to add or remove any your trip actually crosses.'; }
+    night = {};
+    refresh();
+  }
+
+  function init(data, map) {
+    D = data; S = D.states; M = map;
     var codes = Object.keys(S).sort(function (a, b) { return S[a].n < S[b].n ? -1 : 1; });
     var opts = codes.map(function (c) { return '<option value="' + c + '">' + esc(S[c].n) + '</option>'; }).join('');
-    $('gtHome').innerHTML = opts; $('gtLic').innerHTML += opts; $('gtTo').innerHTML += opts;
+    $('gtHome').innerHTML = opts; $('gtFrom').innerHTML = opts; $('gtLic').innerHTML += opts; $('gtTo').innerHTML += opts;
     $('gtUpd').textContent = fdate(D.updated);
-    Object.keys(GRID).forEach(function (c) {
-      var b = document.createElement('button');
-      b.type = 'button'; b.dataset.c = c;
-      b.style.gridColumn = GRID[c][0] + 1; b.style.gridRow = GRID[c][1] + 1;
-      b.innerHTML = '<span>' + c + '</span><em></em>';
-      b.addEventListener('click', function () {
-        var i = route.indexOf(c);
-        if (i > -1) route.splice(i, 1); else route.push(c);
-        refresh();
-      });
-      root.appendChild(b); tiles[c] = b;
-    });
-    var p = store.get();
+    buildMap();
+    var p = store.get(), qs = {};
+    try { new URLSearchParams(location.search).forEach(function (v, k) { qs[k] = v; }); } catch (e) {}
+    var fromURL = !!(qs.r || qs.to || qs.home);
+    if (fromURL) {
+      p = { h: qs.home, f: qs.from, t: qs.to, l: qs.lic, a: qs.age, m: qs.m,
+        r: qs.r ? qs.r.split('-') : null, g: { r: /r/.test(qs.g || ''), m: /m/.test(qs.g || '') }, n: qs.n ? qs.n.split('-') : [] };
+      ['h', 'f', 't', 'l'].forEach(function (k) { if (p[k]) p[k] = p[k].toUpperCase(); });
+      if (p.l === 'NONE') p.l = 'none';
+    }
     $('gtHome').value = p.h && S[p.h] ? p.h : 'TX';
+    $('gtFrom').value = p.f && S[p.f] ? p.f : $('gtHome').value;
     $('gtLic').value = p.l && (p.l === 'none' || S[p.l]) ? p.l : 'TX';
-    if (p.a) $('gtAge').value = p.a;
+    if (p.a === '18' || p.a === '21') $('gtAge').value = p.a;
+    if (p.t && S[p.t]) $('gtTo').value = p.t;
     if (Array.isArray(p.r)) route = p.r.filter(function (c) { return S[c]; });
     if (p.m && MODES[p.m]) mode = p.m;
+    if (p.g) gear = { r: !!p.g.r, m: !!p.g.m };
+    (p.n || []).forEach(function (c) { if (S[c]) night[c] = 1; });
+    if (fromURL && !route.length && p.t) { var keep = night; planRoute(); night = keep; }
+
     document.querySelectorAll('.gt-mode').forEach(function (b) {
       var on = b.dataset.m === mode; b.classList.toggle('on', on); b.setAttribute('aria-selected', on);
       b.addEventListener('click', function () {
@@ -185,29 +348,54 @@
         drawMode(); save();
       });
     });
-    ['gtHome', 'gtLic', 'gtAge'].forEach(function (id) { $(id).addEventListener('change', refresh); });
-    $('gtTo').addEventListener('change', function () {
-      var a = $('gtHome').value, b = this.value;
-      if (!b) return;
-      var r = bfs(a, b);
-      if (!r) { route = a === b ? [a] : [a, b]; $('gtHint').textContent = 'Alaska and Hawaii are reached by air or sea: see the Fly tab. We added your home state and destination.'; }
-      else { route = r; $('gtHint').textContent = 'We drew the shortest route by state lines. Tap states to add or remove any your trip actually crosses.'; }
-      refresh();
-      if (window.innerWidth < 900) $('gtOut').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    var lastHome = $('gtHome').value;
+    $('gtHome').addEventListener('change', function () {
+      if ($('gtFrom').value === lastHome) $('gtFrom').value = this.value;
+      lastHome = this.value; refresh();
+    });
+    ['gtLic', 'gtAge'].forEach(function (id) { $(id).addEventListener('change', refresh); });
+    ['gtFrom', 'gtTo'].forEach(function (id) {
+      $(id).addEventListener('change', function () {
+        planRoute();
+        if (id === 'gtTo' && window.innerWidth < 900 && route.length) $('gtOut').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+    document.querySelectorAll('.gt-gear [data-g]').forEach(function (b) {
+      b.addEventListener('click', function () { gear[b.dataset.g] = !gear[b.dataset.g]; refresh(); });
     });
     $('gtChips').addEventListener('click', function (e) {
       var b = e.target.closest('button'); if (!b) return;
-      route.splice(route.indexOf(b.dataset.c), 1); refresh();
+      var c = b.dataset.c; route.splice(route.indexOf(c), 1); delete night[c]; refresh();
     });
-    $('gtClear').addEventListener('click', function () { $('gtTo').value = ''; setRoute([]); });
+    $('gtClear').addEventListener('click', function () { $('gtTo').value = ''; night = {}; route = []; refresh(); });
+    $('gtOut').addEventListener('change', function (e) {
+      var c = e.target.dataset && e.target.dataset.night; if (!c) return;
+      if (e.target.checked) night[c] = 1; else delete night[c];
+      var y = window.scrollY; refresh(); window.scrollTo(0, y);
+    });
+    $('gtOut').addEventListener('click', function (e) {
+      if (e.target.id === 'gtShare') share();
+      if (e.target.id === 'gtPrint') printSheet();
+    });
     $('gtFed').innerHTML = '<div class="gt-mgrid">' + FED.map(function (x) { return '<article class="lcard"><h3>' + x[0] + '</h3><p>' + x[1] + '</p></article>'; }).join('') + '</div>';
     drawMode(); refresh();
-    try {
-      var q = new URLSearchParams(location.search).get('to');
-      if (q && S[q.toUpperCase()]) { var sel = $('gtTo'); sel.value = q.toUpperCase(); sel.dispatchEvent(new Event('change')); }
-    } catch (e) {}
   }
-  fetch('/assets/travel/states.json?v=' + Date.now().toString().slice(0, 6)).then(function (r) { return r.json(); }).then(init).catch(function () {
+
+  /* State index search (works without the map data). */
+  var q = $('gtStateQ');
+  if (q) q.addEventListener('input', function () {
+    var v = q.value.trim().toLowerCase(), n = 0;
+    document.querySelectorAll('#gtStateList .gt-scard').forEach(function (a) {
+      var hit = !v || a.dataset.n.indexOf(v) > -1 || a.dataset.c === v; a.hidden = !hit; if (hit) n++;
+    });
+    $('gtStateCount').textContent = v ? n + ' match' + (n === 1 ? '' : 'es') : '';
+  });
+
+  var ver = Date.now().toString().slice(0, 6);
+  Promise.all([
+    fetch('/assets/travel/states.json?v=' + ver).then(function (r) { return r.json(); }),
+    fetch('/assets/travel/usmap.json?v=1').then(function (r) { return r.json(); })
+  ]).then(function (x) { init(x[0], x[1]); }).catch(function () {
     $('gtOut').innerHTML = '<p>Sorry, the travel data did not load. Please refresh the page.</p>';
   });
 })();
