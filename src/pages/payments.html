@@ -12,13 +12,19 @@ short: Payments
 <div class="pay">
 <div class="pay-h"><h2>Written Legal Review</h2><p>GFA LAW, PLLC</p></div>
 <div class="pay-b">
-<div class="req"><b style="color:#14301b">Required:</b> confirm both statements to unlock payment.</div>
-<label><input type="checkbox"> <span>I have <b style="color:#14301b">submitted my request form</b> (step 1), using the same name I will pay under.</span></label>
+<div class="req"><b style="color:#14301b">Required:</b> answer and confirm each item to unlock payment.</div>
+<label for="pay-st" style="display:block;cursor:default"><span><b style="color:#14301b">Where is your matter?</b></span>
+<select id="pay-st" style="display:block;width:100%;margin-top:8px;padding:10px 12px;font:inherit;border:1px solid #cfc8b4;border-radius:8px;background:#fff;color:#14301b"><option value="">Choose one</option><option value="TX">Texas</option><option value="MD">Maryland</option><option value="other">Somewhere else</option></select></label>
+<input type="checkbox" id="pay-st-ok" hidden aria-hidden="true" tabindex="-1">
+<div class="req" id="pay-st-no" hidden style="background:#fbe4e0;border-color:#e2a69b"><b style="color:#7a1c10">We cannot accept this payment.</b> GFA LAW reviews Texas and Maryland matters only. Please do not pay. Your state bar's lawyer referral service can help you find a lawyer where your matter is.</div>
+<label><input type="checkbox"> <span>I have <b style="color:#14301b">submitted my request form</b> (step 1). If this payment comes from a different name or email than the one on my request, I said so on the form or emailed info@gfalaw.us.</span></label>
 <label><input type="checkbox"> <span>I understand the fee is <b style="color:#14301b">$350</b>, is held in GFA LAW's client trust account, and is earned only when my memo is delivered. If GFA LAW cannot take my matter, I receive a full refund.</span></label>
+<label><input type="checkbox"> <span>I understand the Written Legal Review is a <b style="color:#14301b">limited written consultation</b>: a licensed attorney's written analysis of my matter, with one optional follow-up call. It is not ongoing representation, GFA LAW will not appear in court, file anything or protect any deadline for me, and any further work needs a separate signed agreement.</span></label>
 <div class="pay-total"><span>Total due</span><span>$350.00</span></div>
 <a class="btn pay-btn" href="https://secure.lawpay.com/pages/gfalaw/trust?amount=350.00&amp;reference=Written%20Legal%20Review&amp;readOnlyFields=amount" target="_blank" rel="noopener" aria-disabled="true">{{icon:card}} Pay $350 Securely</a>
 <p class="pay-note">Card or eCheck, securely processed by LawPay for GFA LAW, PLLC, into the firm's client trust account.</p>
 </div></div>
 </div>
+<script>(function(){var s=document.getElementById('pay-st'),k=document.getElementById('pay-st-ok'),n=document.getElementById('pay-st-no');if(!s)return;s.addEventListener('change',function(){k.checked=(s.value==='TX'||s.value==='MD');n.hidden=s.value!=='other';k.dispatchEvent(new Event('change',{bubbles:true}));});})();</script>
 <p class="sm" style="margin-top:18px">Paying an existing invoice or a payment request from your client portal? Use the link in your GFA client portal.</p>
 </div></section>
