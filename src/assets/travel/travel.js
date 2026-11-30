@@ -286,14 +286,52 @@
     }
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done, fallback); else fallback();
   }
+  function firstSentence(t, max) {
+    t = String(t || '').replace(/\s+/g, ' ').trim();
+    var re = /[.!?](?=\s+[A-Z(]|$)/g, m, cut = -1;
+    while ((m = re.exec(t))) { var w = t.slice(0, m.index).split(' ').pop(); if (!/^\(?([A-Z][a-z]?|[A-Z]\.[A-Z]|U\.S|No|Sec|Stat|Ann|Va|Pa|Md|Fla|Ga|Tex|Ky)$/.test(w)) { cut = m.index + 1; break; } }
+    if (cut > 0) t = t.slice(0, cut);
+    return t.length > max ? t.slice(0, max - 1).replace(/\s+\S*$/, '') + '…' : t;
+  }
   function printSheet() {
     var old = $('gtPrintRoot'); if (old) old.remove();
-    $('gtPrintDate').textContent = 'Printed ' + fdate(new Date().toISOString().slice(0, 10)) + '. Each state shows the date its rules were last checked.';
-    var c = document.querySelector('.gt-printable').cloneNode(true);
-    c.querySelectorAll('[id]').forEach(function (x) { x.removeAttribute('id'); });
-    c.querySelectorAll('details').forEach(function (x) { x.open = true; });
-    var r = document.createElement('div'); r.id = 'gtPrintRoot'; r.className = 'gt'; r.appendChild(c);
+    var u = you(), counts = { permit: 0, pc: 0, veh: 0, tr: 0 }, worst = 'permit', alerts = [];
+    route.forEach(function (c) {
+      var k = status(c).k, d = S[c]; counts[k]++; if (RANK[k] > RANK[worst]) worst = k;
+      if (gear.m && d.mag && !/not in effect/i.test(d.mag)) alerts.push(d.n + ': ' + firstSentence(d.mag, 110));
+      if (gear.r && d.aw) alerts.push(d.n + ': ' + firstSentence(d.aw, 110));
+      if (night[c] && (k === 'tr' || k === 'veh')) alerts.push(d.n + ': overnight stop where you cannot carry; federal safe passage may not cover it.');
+    });
+    var head = { permit: 'You can carry on this whole route.', pc: 'You can carry on this whole route, partly without a permit.', veh: 'Mostly yes, but in at least one state the gun stays in the vehicle.', tr: 'At least one state on this route does not let you carry.' }[worst];
+    var modeName = { drive: 'Driving', fly: 'Flying', train: 'Amtrak', bus: 'Bus', transit: 'Local transit' }[mode];
+    var carry = 'Handgun' + (gear.r ? ', rifle or shotgun' : '') + (gear.m ? ', magazines over 10 rounds' : '');
+    var trip = S[route[0]].n + ' to ' + S[route[route.length - 1]].n;
+    var mk = function (lv, txt) { return '<td class="tv lv-' + lv + '">' + esc(txt) + '</td>'; };
+    var rows = route.map(function (c, i) {
+      var d = S[c], st = status(c), f = facts(c, st);
+      return '<tr><td class="tn">' + (i + 1) + '</td><td class="ts"><b>' + esc(d.n) + '</b>' + (c === u.home ? ' <small>home</small>' : '') + (night[c] ? ' <small class="pnt">overnight</small>' : '') + '</td>' +
+        '<td><span class="pst k-' + st.k + '">' + LABEL[st.k][0] + '</span></td>' + mk(f[1][2], f[1][1]) + mk(f[2][2], f[2][1]) + mk(f[3][2], f[3][1]) + mk(f[4][2], f[4][1]) +
+        '<td class="tk">' + esc(firstSentence(st.why, 150)) + '</td><td class="td8">' + (d.v ? d.v.slice(5).replace('-', '/') : '') + '</td></tr>';
+    }).join('');
+    var pills = Object.keys(counts).filter(function (k) { return counts[k]; }).map(function (k) { return '<span class="pp k-' + k + '"><i></i>' + counts[k] + ' ' + PILL[k] + '</span>'; }).join('');
+    var map = root.querySelector('svg').cloneNode(true); map.removeAttribute('id');
+    map.querySelectorAll('[id]').forEach(function (x) { x.removeAttribute('id'); });
+    var html = '<div class="ps-sheet">' +
+      '<header class="ps-head"><div><b>GFA LAW</b> <span>Gun Travel Trip Sheet</span></div><div>Printed ' + fdate(new Date().toISOString().slice(0, 10)) + '</div></header>' +
+      '<p class="ps-trip"><b>' + esc(trip) + '</b> &middot; ' + modeName + ' &middot; Home: ' + esc(S[u.home].n) + ' &middot; License: ' + (u.lic === 'none' ? 'none' : esc(S[u.lic].n)) + ' &middot; Age: ' + (u.age >= 21 ? '21+' : '18 to 20') + ' &middot; Carrying: ' + carry + '</p>' +
+      '<div class="ps-top"><div class="ps-map"></div><div class="ps-verdict s-' + worst + '"><h2>' + head + '</h2><div class="pps">' + pills + '</div>' +
+      (alerts.length ? '<ul>' + alerts.slice(0, 5).map(function (a) { return '<li>' + esc(a) + '</li>'; }).join('') + (alerts.length > 5 ? '<li>' + (alerts.length - 5) + ' more: see the state pages.</li>' : '') + '</ul>' : '<p class="ok">No magazine, rifle or overnight conflicts for what you told us you are carrying.</p>') +
+      '<div class="ps-key"><span><i class="k-permit"></i>Your license works</span><span><i class="k-pc"></i>No permit needed</span><span><i class="k-veh"></i>Vehicle only</span><span><i class="k-tr"></i>Unload and lock</span></div></div></div>' +
+      '<table class="ps-tbl"><thead><tr><th>#</th><th>State</th><th>Carry</th><th>In the car</th><th>Magazines</th><th>Rifles</th><th>Tell police</th><th>What to know</th><th>Checked</th></tr></thead><tbody>' + rows + '</tbody></table>' +
+      '<div class="ps-fed"><b>Federal rules on every route.</b> Safe passage (18 U.S.C. 926A) protects travel through a state only if you may lawfully have the gun where the trip starts and ends: unloaded, with gun and ammunition out of reach (locked case, not the glove box or console), and keep moving. Within 1,000 feet of a K-12 school, only a license from that state counts. No guns in federal buildings or past airport security.</div>' +
+      '<footer class="ps-foot">General information, not legal advice. Laws change and cities add their own rules; confirm with each state&rsquo;s official sources before you go. Full rules and sources for every state: gfalaw.us/resources/gun-travel-guide. GFA LAW, PLLC &middot; Temple, Texas &middot; 254-405-1726 &middot; gfalaw.us</footer></div>';
+    var r = document.createElement('div'); r.id = 'gtPrintRoot'; r.className = 'gt'; r.innerHTML = html;
+    r.querySelector('.ps-map').appendChild(map);
     document.body.appendChild(r); document.documentElement.classList.add('gt-print');
+    /* Fit to one Letter page: usable area about 7.7 x 10.2 inches at 96 px per inch. */
+    var sheet = r.querySelector('.ps-sheet'); sheet.style.zoom = 1;
+    var h = sheet.scrollHeight, maxH = 975;
+    if (h > maxH) sheet.style.zoom = Math.max(0.55, maxH / h).toFixed(3);
     window.print();
   }
   window.addEventListener('afterprint', function () {
