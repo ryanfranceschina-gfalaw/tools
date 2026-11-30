@@ -48,6 +48,18 @@ ICON = {
  'book': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>',
 }
 
+def phone_notice(path):
+    """Site-wide notice (added 2026-11-30 at Ryan's direction). Remove this call to take it down."""
+    if path.startswith('/es'):
+        t = ('<b>Aviso:</b> Por ahora no estamos atendiendo la l&iacute;nea telef&oacute;nica de la oficina, incluidos los mensajes de texto. '
+             'Para comunicarse con GFA LAW, escriba a <a href="mailto:info@gfalaw.us">info@gfalaw.us</a>. '
+             'Los clientes actuales pueden escribir directamente a su abogado o enviar un mensaje por el portal de clientes.')
+    else:
+        t = ('<b>Notice:</b> Our office phone line, including text messages, is not being monitored at this time. '
+             'To reach GFA LAW, please email <a href="mailto:info@gfalaw.us">info@gfalaw.us</a>. '
+             'Current clients may email their attorney directly or send a message through the client portal.')
+    return '<div class="site-notice" role="status"><p>' + t + '</p></div>'
+
 NAV = [
  ('Practice Areas', [('All Practice Areas', '/about-the-firm/practice-areas', 'Everything we handle, in one place', 0),
    ('Section 1983 Civil Rights Lawsuits', '/about-the-firm/practice-areas/section-1983-civil-rights-lawsuits', '', 1),
@@ -390,6 +402,7 @@ def render(meta, body):
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+{phone_notice(path)}
 <header class="hdr"><div class="hdr-in">
 <a class="brand" href="/"><img src="/assets/img/seal-300.png" alt="" width="44" height="44"><span class="brand-t"><b>GFA LAW</b><span>Attorneys-at-Law, PLLC</span></span></a>
 <nav class="nav" id="nav" aria-label="Main">{nav_html(path)}</nav>
