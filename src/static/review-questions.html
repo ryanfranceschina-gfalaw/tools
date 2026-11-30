@@ -30,15 +30,20 @@ ul.docs{margin:0 0 12px;padding-left:20px}
 <div class="card" id="docsCard" style="display:none"><h2>Documents we still need</h2><p class="why">Upload these in your GFA client portal if you have them. If you do not have one, say so in the box.</p><ul class="docs" id="docs"></ul>
 <div class="q"><label class="t" for="docnote">Anything to tell us about these documents?</label><textarea id="docnote" data-k="docnote"></textarea></div></div>
 <div class="card" id="done"><h2>Send your answers to GFA LAW</h2>
-<p class="why"><b>Easiest:</b> press "Copy my answers", open your GFA client portal, start a message to GFA LAW, paste, and send. Or press "Download my answers" and upload that file in your portal under Documents. Do not email your answers.</p>
+<p class="why"><b>Easiest:</b> press "Copy my answers", then reply to the email we sent you, paste, and send. You can also paste them into a message in your GFA client portal, or press "Download my answers" and attach that file to your reply.</p>
 <textarea id="out" readonly></textarea></div>
 <p style="color:var(--mut);font-size:14px">Your answers are saved only on this device until you send them. This page does not send anything by itself. These questions gather facts for your Written Legal Review. They are not legal advice.</p>
 </main>
 <div class="bar"><div class="w"><span id="prog"></span><button class="ghost" id="bDl">Download my answers</button><button id="bCopy">Copy my answers</button></div></div>
 <script>
-var DATA=null;(function(){try{var h=location.hash.slice(1);if(h){h=h.replace(/-/g,'+').replace(/_/g,'/');while(h.length%4)h+='=';var bin=atob(h),u=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);DATA=JSON.parse(new TextDecoder().decode(u))}}catch(e){DATA=null}})();
-if(!DATA||!DATA.sections){document.querySelector('main').innerHTML='<div class="note"><b>This link is incomplete.</b> Please open the full link from the message in your GFA client portal. If it still does not work, reply to that message and we will send your questions another way.</div>';document.querySelector('.bar').style.display='none';throw new Error('no module data')}
-(function(){var K='gfa-mod-'+DATA.id,S={};try{S=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}
+var DATA=null;
+function gfaFail(){document.querySelector('main').innerHTML='<div class="note"><b>This link is incomplete.</b> Please open the full link from the email GFA LAW sent you. If it still does not work, reply to that email and answer the questions listed in it.</div>';document.querySelector('.bar').style.display='none'}
+function gfaB64(h){h=h.replace(/-/g,'+').replace(/_/g,'/');while(h.length%4)h+='=';var bin=atob(h),u=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return u}
+function gfaLoad(){var h=location.hash.slice(1);if(!h)return Promise.reject();
+ if(h.slice(0,2)==='z.'){if(typeof DecompressionStream==='undefined')return Promise.reject();var ds=new DecompressionStream('deflate-raw'),w=ds.writable.getWriter();w.write(gfaB64(h.slice(2)));w.close();return new Response(ds.readable).text().then(function(t){return JSON.parse(t)})}
+ return Promise.resolve(JSON.parse(new TextDecoder().decode(gfaB64(h))))}
+gfaLoad().then(function(d){if(!d||!d.sections)throw 0;DATA=d;gfaStart()}).catch(gfaFail);
+function gfaStart(){(function(){var K='gfa-mod-'+DATA.id,S={};try{S=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}
 function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 document.getElementById('sub').textContent=DATA.client+' · '+DATA.matter;
 document.getElementById('intro').innerHTML='Hello '+esc(DATA.client.split(' ')[0])+'. To give you the fullest review we can, we need a few more details. Answer what you can and write "I do not know" where you do not. More detail is better.'+(DATA.due?' <b>Please send your answers by '+esc(DATA.due)+'.</b> If we do not hear from you, we will finish your review with the information we have.':'');
@@ -59,8 +64,8 @@ function build(){var L=['GFA LAW FOLLOW-UP ANSWERS','Client: '+DATA.client,'Matt
 DATA.sections.forEach(function(s){L.push('== '+s.title+' ==');s.questions.forEach(function(q){n++;var a=[S[q.k],S[q.k+'_more']].filter(function(x){return x&&String(x).trim()}).join(' | ');L.push(n+'. '+q.t);L.push('   ANSWER: '+(a||'(no answer)'));L.push('')})});
 if(DATA.docs&&DATA.docs.length){L.push('== Documents ==');L.push('   NOTE: '+(S.docnote||'(none)'))}return L.join('\n')}
 function show(){var t=build();document.getElementById('done').style.display='block';document.getElementById('out').value=t;return t}
-document.getElementById('bCopy').onclick=function(){var t=show(),b=this;function ok(){b.textContent='Copied. Paste into a portal message';setTimeout(function(){b.textContent='Copy my answers'},4000)}
+document.getElementById('bCopy').onclick=function(){var t=show(),b=this;function ok(){b.textContent='Copied. Paste into your reply email';setTimeout(function(){b.textContent='Copy my answers'},4000)}
 if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,function(){document.getElementById('out').select();document.execCommand('copy');ok()});else{document.getElementById('out').select();document.execCommand('copy');ok()}document.getElementById('done').scrollIntoView({behavior:'smooth'})};
 document.getElementById('bDl').onclick=function(){var t=show(),a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/plain'}));a.download='GFA LAW follow-up answers - '+DATA.client+'.txt';document.body.appendChild(a);a.click();a.remove();document.getElementById('done').scrollIntoView({behavior:'smooth'})};
-prog()})();
+prog()})();}
 </script></body></html>
