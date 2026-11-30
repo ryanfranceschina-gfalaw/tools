@@ -38,7 +38,20 @@
   // ---- pictures ----
   var FOUNDERS = [['washington', 'George Washington'], ['franklin', 'Benjamin Franklin'], ['jefferson', 'Thomas Jefferson'],
     ['adams', 'John Adams'], ['hamilton', 'Alexander Hamilton'], ['jay', 'John Jay'], ['madison', 'James Madison']];
-  var SPECIALS = [['lasereyes', 'Laser Eyes', 'a7/pfp/lasereyes.jpg'], ['sadie', 'Sadie', 'a7/pfp/sadie.jpg']];
+  var SPECIALS = [['lasereyes', 'Laser Eyes', 'a7/pfp/lasereyes.jpg'], ['sadie', 'Sadie', 'a7/pfp/sadie.jpg'],
+    ['gwshades', 'Deal With It George', 'a7/pfp/fun-gwshades.jpg'],
+    ['bfaviators', 'Cool Ben', 'a7/pfp/fun-bfaviators.jpg'],
+    ['eagle', 'Freedom Eagle', 'a7/pfp/fun-eagle.jpg'],
+    ['gadsden', 'Don\'t Tread', 'a7/pfp/fun-gadsden.jpg'],
+    ['molonlabe', 'Molon Labe', 'a7/pfp/fun-molonlabe.jpg'],
+    ['objection', 'Objection!', 'a7/pfp/fun-objection.jpg'],
+    ['plead5', 'I Plead the 5th', 'a7/pfp/fun-plead5.jpg'],
+    ['popcorn', 'Here for the Drama', 'a7/pfp/fun-popcorn.jpg'],
+    ['galaxybrain', 'Big Brain', 'a7/pfp/fun-galaxybrain.jpg'],
+    ['tinfoil', 'They\'re Listening', 'a7/pfp/fun-tinfoil.jpg'],
+    ['skull', 'I\'m Dead', 'a7/pfp/fun-skull.jpg'],
+    ['crylaugh', 'Crying Laughing', 'a7/pfp/fun-crylaugh.jpg'],
+    ['touchgrass', 'Touch Grass', 'a7/pfp/fun-touchgrass.jpg']];
   var EXCL = { sadie: 'sadiegirl216' };   // pictures only one member may pick
   function ukOf(n) { return String(n || '').toLowerCase().replace(/[^a-z0-9]/g, ''); }
   function canUse(k) { var o = EXCL[k]; return !o || ukOf(ME ? ME.name : $('j-name').value) === o; }
