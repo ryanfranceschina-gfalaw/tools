@@ -147,7 +147,7 @@ def nav_html(cur):
                 small = f'<small>{esc(sm)}</small>' if sm else ''
                 out.append(f'<li><a class="{"in" if ind else ""}" href="{p}"{ac}><span>{esc(n)}{small}</span></a></li>')
             out.append('</ul></li>')
-    out.append('<li class="m-cta"><a class="btn" href="/contact/contact-gfa-law">Request a Case Review</a></li>')
+    out.append('<li class="m-cta"><a class="btn" href="/contact/contact-gfa-law#review">Request a Case Review</a></li>')
     out.append('<li class="m-cta"><a class="btn ghost" href="tel:+12544051726">Call 254-405-1726</a></li>')
     out.append('<li class="m-cta"><a class="btn ghost" href="sms:+12544051726">Text 254-405-1726</a></li>')
     out.append('</ul>')
@@ -223,7 +223,7 @@ FIRM = {"@type": ["LegalService", "LocalBusiness", "Attorney"], "@id": FIRM_ID, 
 
 FOOT = '''<section class="band sec tight"><div class="wrap band-in">
 <div><h2>Request a case review</h2><p>Every new matter starts with a $350 written legal review: a lawyer's written analysis of your matter, with no meeting required. Submitting a request does not create an attorney-client relationship.</p></div>
-<div class="btns" style="margin:0"><a class="btn" href="/contact/contact-gfa-law">Request a Case Review</a><a class="btn ghost" href="tel:+12544051726">CALLICON 254-405-1726</a></div>
+<div class="btns" style="margin:0"><a class="btn" href="/contact/contact-gfa-law#review">Request a Case Review</a><a class="btn ghost" href="tel:+12544051726">CALLICON 254-405-1726</a></div>
 </div></section>'''
 
 FOOTER = '''<footer class="ftr"><div class="wrap">
@@ -233,18 +233,18 @@ FOOTER = '''<footer class="ftr"><div class="wrap">
 <p><a href="tel:+12544051726">254-405-1726</a> (call or <a href="sms:+12544051726">text</a>)<br><a href="mailto:intake@gfalaw.us">intake@gfalaw.us</a><br>Media: <a href="mailto:press@gfalaw.us">press@gfalaw.us</a></p></div>
 <div><p class="fh">Practice</p><ul><li><a href="/about-the-firm/practice-areas/section-1983-civil-rights-lawsuits">Civil Rights Lawsuits</a></li><li><a href="/about-the-firm/practice-areas/innocent-defense">Innocent Defense</a></li><li><a href="/about-the-firm/practice-areas/firearm-rights-and-expunction">Firearm Rights and Expunction</a></li><li><a href="/about-the-firm/practice-areas/federal-firearm-rights-restoration">Federal Rights Restoration</a></li><li><a href="/about-the-firm/practice-areas">All Practice Areas</a></li></ul></div>
 <div><p class="fh">Firm</p><ul><li><a href="/about-the-firm">About the Firm</a></li><li><a href="/about-the-firm/cj-grisham">CJ Grisham</a></li><li><a href="/about-the-firm/ryan-franceschina">Ryan Franceschina</a></li><li><a href="/press-releases">Press Releases</a></li><li><a href="/about-the-firm/david-t-amad-1791-scholarship-application">1791 Scholarship</a></li><li><a href="/merch">Merch</a></li></ul></div>
-<div><p class="fh">Get Help</p><ul><li><a href="/contact/contact-gfa-law">Request a Case Review</a></li><li><a href="/tools/case-review-finder">Case Review Finder</a></li><li><a href="/payments">Payments</a></li><li><a href="/contact/faq">FAQ</a></li><li><a href="/es">Español</a></li><li><a href="/contact/socials">Socials</a></li><li><a href="/videos">Videos</a></li><li><a href="/complaints">Complaints</a></li></ul></div>
+<div><p class="fh">Get Help</p><ul><li><a href="/contact/contact-gfa-law#review">Request a Case Review</a></li><li><a href="/tools/case-review-finder">Case Review Finder</a></li><li><a href="/payments">Payments</a></li><li><a href="/contact/faq">FAQ</a></li><li><a href="/es">Español</a></li><li><a href="/contact/socials">Socials</a></li><li><a href="/videos">Videos</a></li><li><a href="/complaints">Complaints</a></li></ul></div>
 </div>
 <div class="legal">
 <p>Lawyers responsible for the content of this website are Ryan Franceschina and CJ Grisham. Primary practice location: Temple, Texas. The attorneys of GFA LAW, PLLC are not certified by the Texas Board of Legal Specialization.</p>
 <p>The information provided on this website is for general informational purposes only and does not constitute legal advice. No attorney-client relationship is formed by viewing this site or contacting the firm through this website. Past results do not guarantee future outcomes.</p>
 <p>&copy; YEAR GFA LAW, PLLC. All rights reserved. <a href="/privacy-policy">Privacy Policy</a></p>
 </div></div></footer>
-<nav class="callbar" aria-label="Quick contact"><a class="btn" href="tel:+12544051726">CALLICON Call</a><a class="btn ghost" href="sms:+12544051726">SMSICON Text</a><a class="btn ghost" href="/contact/contact-gfa-law">Case Review</a></nav>'''
+<nav class="callbar" aria-label="Quick contact"><a class="btn" href="tel:+12544051726">CALLICON Call</a><a class="btn ghost" href="sms:+12544051726">SMSICON Text</a><a class="btn ghost" href="/contact/contact-gfa-law#review">Case Review</a></nav>'''
 
 SIDE_PRACTICE = '''<aside class="side">
 <div class="side-card"><h3>Talk to GFA LAW</h3><p>Every new matter starts with a $350 written legal review: a lawyer's written analysis of your matter, with no meeting required.</p>
-<a class="btn" href="/contact/contact-gfa-law">Request a Case Review</a><a class="btn ghost" href="tel:+12544051726">Call 254-405-1726</a></div>
+<a class="btn" href="/contact/contact-gfa-law#review">Request a Case Review</a><a class="btn ghost" href="tel:+12544051726">Call 254-405-1726</a></div>
 <div class="side-card"><h3 style="font-size:18px">Practice Areas</h3><ul>
 <li><a href="/about-the-firm/practice-areas/section-1983-civil-rights-lawsuits">Section 1983 Civil Rights Lawsuits</a></li>
 <li><a href="/about-the-firm/practice-areas/innocent-defense">Innocent Defense</a></li>
@@ -263,7 +263,7 @@ def foot_for(meta):
     if meta.get('lang') == 'es':
         f = f.replace('<div class="legal">', LEGAL_ES + '\n<div class="legal">', 1)
         f = f.replace('<nav class="callbar" aria-label="Quick contact">', '<nav class="callbar" aria-label="Contacto rápido" lang="es">')
-        f = f.replace(ICON['phone'] + ' Call</a><a class="btn ghost" href="sms:+12544051726">' + ICON['sms'] + ' Text</a><a class="btn ghost" href="/contact/contact-gfa-law">Case Review</a>', ICON['phone'] + ' Llamar</a><a class="btn ghost" href="sms:+12544051726">' + ICON['sms'] + ' Texto</a><a class="btn ghost" href="/es/contacto">Revisión de caso</a>')
+        f = f.replace(ICON['phone'] + ' Call</a><a class="btn ghost" href="sms:+12544051726">' + ICON['sms'] + ' Text</a><a class="btn ghost" href="/contact/contact-gfa-law#review">Case Review</a>', ICON['phone'] + ' Llamar</a><a class="btn ghost" href="sms:+12544051726">' + ICON['sms'] + ' Texto</a><a class="btn ghost" href="/es/contacto">Revisión de caso</a>')
     return f
 
 def expand(body, meta):
@@ -405,7 +405,7 @@ def render(meta, body):
 <header class="hdr"><div class="hdr-in">
 <a class="brand" href="/"><img src="/assets/img/seal-300.png" alt="" width="44" height="44"><span class="brand-t"><b>GFA LAW</b><span>Attorneys-at-Law, PLLC</span></span></a>
 <nav class="nav" id="nav" aria-label="Main">{nav_html(path)}</nav>
-<a class="btn sm hdr-cta" href="/contact/contact-gfa-law">Request a Case Review</a>
+<a class="btn sm hdr-cta" href="/contact/contact-gfa-law#review">Request a Case Review</a>
 <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu"><span></span></button>
 </div></header>
 <main id="main"{'' if (meta.get('noindex') or meta.get('hidden')) else ' data-pagefind-body'}>
@@ -471,7 +471,7 @@ def release_pages(R):
 {pn}
 </article>
 <aside class="side"><div class="side-card"><h2 class="h3">Media inquiries</h2><p>Reporters can reach the firm at <a href="mailto:press@gfalaw.us">press@gfalaw.us</a> or 254-405-1726.</p><a class="btn ghost" href="/press-releases">All press releases</a></div>
-<div class="side-card"><h2 class="h3">Need help with a case?</h2><p>Every new matter starts with a $350 written legal review: a lawyer's written analysis of your matter, with no meeting required.</p><a class="btn" href="/contact/contact-gfa-law">Request a Case Review</a></div></aside>
+<div class="side-card"><h2 class="h3">Need help with a case?</h2><p>Every new matter starts with a $350 written legal review: a lawyer's written analysis of your matter, with no meeting required.</p><a class="btn" href="/contact/contact-gfa-law#review">Request a Case Review</a></div></aside>
 </div></section>'''
         meta = {'path': f'/press-releases/{r["id"]}', 'title': f'{r["title"]} | GFA LAW, PLLC', 'short': r['title'],
                 'desc': r.get('summary') or r['sub'], 'ogtype': 'article', 'schema': 'WebPage',
@@ -869,7 +869,7 @@ def travel_pages():
                 '<h2 style="margin-top:34px">Federal rules that still apply</h2>'
                 '<p>Federal law bars guns in federal buildings and post offices, limits carry within 1,000 feet of a school to licenses issued by that state, and sets the rules for flying (checked bag only, unloaded, locked hard case, declared at the counter). See the <a href="%s#gt-fed">federal rules, flying, Amtrak and Greyhound</a> in the full guide.</p>'
                 '<p class="sm" style="margin-top:24px"><b>General information, not legal advice.</b> Gun laws change often and cities can add their own rules. Sources: %s</p>'
-                '<div class="btns"><a class="btn" href="%s?to=%s">Plan a route through %s</a><a class="btn ghost" href="/contact/contact-gfa-law">Request a Case Review</a></div>'
+                '<div class="btns"><a class="btn" href="%s?to=%s">Plan a route through %s</a><a class="btn ghost" href="/contact/contact-gfa-law#review">Request a Case Review</a></div>'
                 '</div></section>{{band}}') % (
             esc(fdate(s['v']) if s.get('v') else 'Updated weekly'), esc(n), esc(n), esc(pc), esc(n + ' ' + hon), TRAVEL_BASE, c, esc(n), TRAVEL_BASE,
             tbl, checked, 'We re-verify every state weekly.',
@@ -954,7 +954,7 @@ if __name__ == '__main__':
     b404 = '''<section class="sec"><div class="wrap center"><p class="eyebrow">Error 404</p><h1>This page is exercising its right to remain silent</h1><p class="lede">We searched, but without a warrant we could not find the page you asked for. It may have moved, or it never existed.</p>
 <p>While you are here: try the <a href="/daily-game">Daily Game</a>, check the <a href="/resources/gun-bill-tracker">Gun Bill Tracker</a>, or <a href="/games">visit the game room</a>.</p>
 <div data-seal-slot="lost" style="margin:6px 0 0"></div>
-<div class="btns"><a class="btn" href="/">Go to the home page</a><a class="btn ghost" href="/contact/contact-gfa-law">Request a Case Review</a></div>
+<div class="btns"><a class="btn" href="/">Go to the home page</a><a class="btn ghost" href="/contact/contact-gfa-law#review">Request a Case Review</a></div>
 <form class="hsearch" action="/search/" method="get" role="search"><label class="vh" for="q404">Search the site</label><input id="q404" name="q" type="search" placeholder="Search the site"><button class="btn" type="submit">Search</button></form></div></section>'''
     d404 = render(m404, b404).replace('href="../', 'href="/').replace('src="../', 'src="/')
     open(os.path.join(OUT, '404.html'), 'w', encoding='utf-8').write(d404)
