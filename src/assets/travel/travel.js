@@ -12,11 +12,17 @@
     tr: ['Unloaded and locked', 'tr']
   };
   var RANK = { permit: 0, pc: 1, veh: 2, tr: 3 };
+  /* Long-gun-only mode (handgun switched off): same four colors, different meaning. */
+  var LLABEL = { permit: 'No permit needed', pc: 'No permit needed', veh: 'Rifle restrictions', tr: 'Permit or registration' };
+  var LPILL = { permit: 'no permit needed', pc: 'no permit needed', veh: 'rifle restrictions', tr: 'permit or registration' };
+  function longOnly() { return !gear.h; }
+  function lab(k) { return longOnly() ? LLABEL[k] : LABEL[k][0]; }
+  function pill(k) { return longOnly() ? LPILL[k] : PILL[k]; }
   var PILL = { permit: 'carry on your license', pc: 'no permit needed', veh: 'vehicle only', tr: 'unload and lock' };
   /* Small Northeast states get a labeled button beside the map. */
   var SMALL = ['VT', 'NH', 'MA', 'RI', 'CT', 'NJ', 'DE', 'MD', 'DC'];
   var NOLABEL = { VT: 1, NH: 1, MA: 1, RI: 1, CT: 1, NJ: 1, DE: 1, MD: 1, DC: 1 };
-  var D, S, M, route = [], mode = 'drive', gear = { r: false, m: false }, night = {}, shapes = {}, boxes = {};
+  var D, S, M, route = [], mode = 'drive', gear = { h: true, r: false, m: false }, night = {}, shapes = {}, boxes = {};
   var store = {
     get: function () { try { return JSON.parse(localStorage.getItem('gfa-travel') || '{}'); } catch (e) { return {}; } },
     set: function (o) { try { localStorage.setItem('gfa-travel', JSON.stringify(o)); } catch (e) {} }
@@ -31,7 +37,15 @@
   function you() { return { home: $('gtHome').value, lic: $('gtLic').value, age: +$('gtAge').value }; }
 
   /* What can this traveler do in state c? */
+  function lstatus(c) {
+    var d = S[c];
+    if (d.lg) return { k: 'tr', why: d.lg };
+    var base = d.lgt || 'No permit, license or registration is needed to possess or transport an ordinary rifle or shotgun. Transport it unloaded and cased; many states require that in a vehicle.';
+    if (d.aw) return { k: 'veh', why: base + ' Restricted rifles: ' + d.aw };
+    return { k: 'pc', why: base };
+  }
   function status(c) {
+    if (longOnly()) return lstatus(c);
     var d = S[c], u = you(), lic = u.lic !== 'none' ? u.lic : '', why = '';
     if (lic) {
       var ok = false, cond = '';
@@ -55,8 +69,13 @@
   /* Short facts for the icon row: [label, value, level ok|warn|bad|info] */
   function facts(c, s) {
     var d = S[c], out = [];
+    if (longOnly()) {
+      out.push(['Carry', lab(s.k), s.k === 'tr' ? 'bad' : s.k === 'veh' ? 'warn' : 'ok']);
+      out.push(['In the car', s.k === 'tr' ? 'Unload and lock' : 'Unloaded, cased', s.k === 'tr' ? 'bad' : 'ok']);
+    } else {
     out.push(['Carry', LABEL[s.k][0], s.k === 'tr' ? 'bad' : s.k === 'veh' ? 'warn' : 'ok']);
     out.push(['In the car', d.veh === 'loaded' ? 'Loaded OK' : d.veh === 'home' ? 'Residents only' : 'Unload and lock', d.veh === 'loaded' ? 'ok' : d.veh === 'home' ? 'warn' : 'bad']);
+    }
     var mg = d.mag ? ((d.mag.match(/over (\d+)/i) || [])[1] ? 'Over ' + d.mag.match(/over (\d+)/i)[1] + ' limited' : 'Limits apply') : 'No limit';
     if (/not in effect/i.test(d.mag || '')) mg = 'Pending law';
     out.push(['Magazines', mg, !d.mag || /not in effect/i.test(d.mag) ? 'ok' : gear.m ? 'bad' : 'warn']);
@@ -142,12 +161,12 @@
     Object.keys(shapes).forEach(function (c) {
       var s = status(c), i = route.indexOf(c), cls = 'st s-' + s.k + (i > -1 ? ' in' : '') + (c === u.home ? ' home' : '');
       shapes[c].setAttribute('class', cls);
-      var lab = S[c].n + ': ' + LABEL[s.k][0] + (i > -1 ? ', stop ' + (i + 1) + ' on your route' : '');
-      shapes[c].setAttribute('aria-label', lab); shapes[c].querySelector('title').textContent = lab;
+      var albl = S[c].n + ': ' + lab(s.k) + (i > -1 ? ', stop ' + (i + 1) + ' on your route' : '');
+      shapes[c].setAttribute('aria-label', albl); shapes[c].querySelector('title').textContent = albl;
       shapes[c].setAttribute('aria-pressed', i > -1 ? 'true' : 'false');
       if (boxes[c]) {
         boxes[c].setAttribute('class', 'sb s-' + s.k + (i > -1 ? ' in' : ''));
-        boxes[c].setAttribute('aria-label', lab); boxes[c].querySelector('title').textContent = lab;
+        boxes[c].setAttribute('aria-label', albl); boxes[c].querySelector('title').textContent = albl;
         boxes[c].setAttribute('aria-pressed', i > -1 ? 'true' : 'false');
       }
     });
@@ -184,7 +203,7 @@
     var checked = d.v ? '<span class="gt-ck ok">Checked ' + fdate(d.v) + '</span>' : '<span class="gt-ck">In this week&rsquo;s verification queue</span>';
     var row = '<ul class="gt-icons">' + f.map(function (x) { return '<li class="lv-' + x[2] + '">' + icon(x[0]) + '<span><small>' + x[0] + '</small>' + x[1] + '</span></li>'; }).join('') + '</ul>';
     var nightWarn = night[c] && (s.k === 'tr' || s.k === 'veh') ? '<p class="gt-alert">You plan to stay overnight here. Federal safe passage protects travelers passing through, and an overnight stop can fall outside it. Keep the firearm unloaded and locked, and check this state&rsquo;s rules before you stop, or plan your overnight somewhere else.</p>' : '';
-    return '<article class="gt-card s-' + s.k + '" id="gt-c-' + c + '"><header><span class="gt-n">' + (i + 1) + '</span><h3>' + esc(d.n) + (c === u.home ? ' <small>home</small>' : '') + '</h3><span class="gt-badge">' + LABEL[s.k][0] + '</span></header>' +
+    return '<article class="gt-card s-' + s.k + '" id="gt-c-' + c + '"><header><span class="gt-n">' + (i + 1) + '</span><h3>' + esc(d.n) + (c === u.home ? ' <small>home</small>' : '') + '</h3><span class="gt-badge">' + lab(s.k) + '</span></header>' +
       row +
       '<p class="gt-why">' + esc(s.why) + '</p>' + nightWarn +
       '<label class="gt-night"><input type="checkbox" data-night="' + c + '"' + (night[c] ? ' checked' : '') + '> I&rsquo;m staying overnight in ' + esc(d.n) + '</label>' +
@@ -193,6 +212,7 @@
       rule('Out-of-state licenses', esc(lic) + (d.ht ? ' ' + esc(d.ht) : '')) +
       rule('In a vehicle', esc(d.vt || (d.veh === 'loaded' ? 'A person who may lawfully possess a handgun may keep it in a private vehicle.' : ''))) +
       rule('Magazines', esc(d.mag || 'No statewide capacity limit.')) +
+      rule('Rifles and shotguns: permits and transport', esc(d.lg || d.lgt || 'No permit, license or registration is needed to possess or transport an ordinary rifle or shotgun. Transport it unloaded and cased; many states require that in a vehicle.')) +
       rule('Rifles and assault-weapon laws', esc(d.aw || 'No statewide assault-weapon ban. Long guns travel under the same carry and vehicle rules; keep them unloaded when in doubt.')) +
       rule('Telling an officer', esc(d.it || (d.inf ? 'Required.' : 'No general duty to inform; answer truthfully if asked.'))) +
       rule('Stops and off-limits places', esc(d.pl || 'Schools, courthouses, government buildings, airports past security, and posted private property are commonly off limits. Federal rules below also apply.')) +
@@ -208,13 +228,62 @@
       if (gear.r && d.aw) alerts.push('<b>' + esc(d.n) + ':</b> rifle restrictions. ' + esc(d.aw));
       if (night[c] && (k === 'tr' || k === 'veh')) alerts.push('<b>' + esc(d.n) + ':</b> overnight stop where you cannot carry. Federal safe passage may not cover it.');
     });
-    var head = { permit: 'You can carry on this whole route.', pc: 'You can carry on this whole route, partly without a permit.', veh: 'Mostly yes, but in at least one state the gun stays in the vehicle.', tr: 'At least one state on this route does not let you carry.' }[worst];
-    var sub = { permit: 'Follow each state&rsquo;s rules on where you can carry.', pc: 'Check each state&rsquo;s age limit and off-limits places.', veh: 'Read the orange stops before you leave the car.', tr: 'Unload and lock the firearm, out of reach, before you cross into the red states.' }[worst];
-    var pills = Object.keys(counts).filter(function (k) { return counts[k]; }).map(function (k) { return '<span class="gt-pill k-' + k + '"><i></i>' + counts[k] + ' ' + PILL[k] + '</span>'; }).join('');
-    var gearTxt = gear.r || gear.m ? '<p class="gt-gearnote">Checked for: handgun' + (gear.r ? ', rifle or shotgun' : '') + (gear.m ? ', magazines over 10 rounds' : '') + '.</p>' : '';
+    if (longOnly()) {
+      var lh = { permit: 'No permit needed for a rifle or shotgun on this route.', pc: 'No permit needed for a rifle or shotgun on this route.', veh: 'No permit needed, but some rifles are restricted on this route.', tr: 'At least one state on this route requires a permit or registration for long guns.' }[worst];
+      var ls = { permit: 'Keep it unloaded and cased in the vehicle.', pc: 'Keep it unloaded and cased in the vehicle.', veh: 'Read the orange stops: rifles that fall under an assault-weapon law may be illegal to bring in at all.', tr: 'Without that state&rsquo;s permit, rely on federal safe passage: unloaded, locked, out of reach, and keep moving.' }[worst];
+    }
+    var head = longOnly() ? lh : { permit: 'You can carry on this whole route.', pc: 'You can carry on this whole route, partly without a permit.', veh: 'Mostly yes, but in at least one state the gun stays in the vehicle.', tr: 'At least one state on this route does not let you carry.' }[worst];
+    var sub = mode !== 'drive' && worst === 'tr' ? 'Follow the steps above. Where you cannot carry, the firearm stays unloaded and locked in its case.' : longOnly() ? ls : { permit: 'Follow each state&rsquo;s rules on where you can carry.', pc: 'Check each state&rsquo;s age limit and off-limits places.', veh: 'Read the orange stops before you leave the car.', tr: 'Unload and lock the firearm, out of reach, before you cross into the red states.' }[worst];
+    var pills = Object.keys(counts).filter(function (k) { return counts[k]; }).map(function (k) { return '<span class="gt-pill k-' + k + '"><i></i>' + counts[k] + ' ' + pill(k) + '</span>'; }).join('');
+    var gl = [gear.h ? 'handgun' : '', gear.r ? 'rifle or shotgun' : '', gear.m ? 'magazines over 10 rounds' : ''].filter(Boolean);
+    var gearTxt = '<p class="gt-gearnote">Checked for: ' + gl.join(', ') + '.' + (longOnly() ? ' Handgun carry rules are not shown.' : '') + '</p>';
     return '<div class="gt-sum s-' + worst + '"><div class="gt-sum-main"><p class="eyebrow">' + route.length + ' state' + (route.length > 1 ? 's' : '') + ' on your route</p><h2>' + head + '</h2><p>' + sub + '</p><div class="gt-pills">' + pills + '</div>' + gearTxt +
       (alerts.length ? '<ul class="gt-alerts">' + alerts.map(function (a) { return '<li>' + a + '</li>'; }).join('') + '</ul>' : '') +
       '</div><div class="gt-sum-act"><button type="button" class="btn sm" id="gtShare">Share this trip</button><button type="button" class="btn sm ghost" id="gtPrint">Print trip sheet</button><p class="sm" id="gtShareMsg" role="status"></p></div></div>';
+  }
+  /* Step-by-step plan for flying, Amtrak, bus and transit trips. */
+  function step(t, b) { return '<li><b>' + t + '</b><span>' + b + '</span></li>'; }
+  function destLine(c, s) {
+    var d = S[c];
+    if (longOnly()) return esc(s.why);
+    if (d.arr) return esc(d.arr);
+    var k = s.k;
+    if (k === 'permit' || k === 'pc') return 'Once you leave the airport you may carry in ' + esc(d.n) + ': ' + esc(s.why);
+    if (k === 'veh') return 'You may not carry on your person in ' + esc(d.n) + ', but ' + esc(s.why);
+    return esc(d.n) + ' does not let you carry or keep the gun loaded. ' + esc(s.why);
+  }
+  function originLine(c, s) {
+    var d = S[c], ok = s.k === 'permit' || s.k === 'pc';
+    return (ok ? 'You may have it with you on the way to the airport or station in ' + esc(d.n) + '. ' : 'On the way there, follow ' + esc(d.n) + ' law: ' + esc(s.why) + ' ') + 'Before you walk into the terminal, unload it and lock it in its case: everything past airport security is off limits in every state.';
+  }
+  function plan() {
+    if (mode === 'drive' || route.length < 1) return '';
+    var a = route[0], b = route[route.length - 1], A = S[a], B = S[b], sa = status(a), sb = status(b), mids = route.slice(1, -1);
+    var what = longOnly() ? 'rifle or shotgun' : (gear.r ? 'firearms' : 'handgun');
+    var hard = sb.k === 'tr';
+    var warn = hard ? '<p class="gt-alert"><b>Read this before you book.</b> ' + (B.arr && !longOnly() ? esc(B.n) + ' has its own rules for anyone who arrives with a firearm (see the landing step below). Follow them exactly, or do not bring the firearm.' : esc(B.n) + ' does not let you carry with your current license, and federal safe passage (18 U.S.C. 926A) protects only a trip that ends where you may lawfully have the gun. Arriving in ' + esc(B.n) + ' with a firearm you may not lawfully possess there can be a crime.') + ' If you are not sure you can lawfully have it there, leave it home or ship it to a licensed dealer.</p>' : '';
+    var steps = '';
+    if (mode === 'fly') {
+      steps += step('Before you book', 'Pick a nonstop if you can. If you must connect, avoid airports in states that do not honor your license (New York and New Jersey airports have arrested travelers). If your bag is rerouted or you must reclaim it to change airlines or stay overnight, that state&rsquo;s law applies to you.' + (mids.length ? ' Your layovers: ' + mids.map(function (c) { return esc(S[c].n) + ' (' + lab(status(c).k).toLowerCase() + ')'; }).join(', ') + '.' : ''));
+      steps += step('Getting to the ' + esc(A.n) + ' airport', originLine(a, sa));
+      steps += step('Pack it', 'Unload the ' + what + '. Lock it in a hard-sided case that cannot be pulled open; only you keep the key or combination. Ammunition goes in a box made for ammunition (fiber, wood, plastic or metal) in checked baggage only; magazines, loaded or empty, must be boxed or inside the locked case. Check your airline&rsquo;s ammunition weight limit. Nothing gun-related in your carry-on.');
+      steps += step('At the airline counter', 'Tell the agent you are checking a firearm before they tag the bag. Sign the declaration tag, which goes inside the case. Stay nearby in case TSA asks you to open it. Declare it every time you fly, including the trip home.');
+      steps += step('When you land in ' + esc(B.n), 'Firearm cases often come to the baggage service office instead of the carousel. Claim it promptly and keep it locked until you are where you may lawfully open it. ' + destLine(b, sb));
+      steps += step('While you are in ' + esc(B.n), 'Rental cars, hotels and stops follow ' + esc(B.n) + ' law. ' + (B.vt ? esc(B.vt) : '') + (B.pl ? ' Off limits: ' + esc(B.pl) : ''));
+      steps += step('Flying home', 'Same steps in reverse: unloaded, locked hard-sided case, declared at the counter. Getting to the ' + esc(B.n) + ' airport follows ' + esc(B.n) + ' law.');
+    } else if (mode === 'train') {
+      steps += step('Reserve ahead', 'Call Amtrak at 1-800-USA-RAIL at least 6 hours before departure to reserve checked space for the firearm. Both stations must offer checked baggage and have a ticket office, you must ride the same train as the firearm, and firearms never ride Amtrak connecting buses.');
+      steps += step('Getting to the station in ' + esc(A.n), originLine(a, sa).replace(' Before you walk into the terminal, unload it and lock it in its case: everything past airport security is off limits in every state.', ' Pack it unloaded and locked before you reach the station.'));
+      steps += step('Pack it', 'Unloaded, in a locked hard-sided case no larger than 62 x 17 x 7 inches and 50 pounds; a small handgun case goes inside a checked suitcase. Ammunition in a proper ammunition box, up to 11 pounds total. Nothing in carry-on.');
+      steps += step('At check-in', 'Arrive at least 30 minutes early, declare the firearm and sign Amtrak&rsquo;s declaration form.');
+      steps += step('When you get off in ' + esc(B.n), destLine(b, sb));
+    } else if (mode === 'bus') {
+      steps += step('Firearms are not allowed', 'Greyhound and FlixBus do not carry firearms, ammunition or gun parts in carry-on or checked bags. Ship the firearm through a licensed dealer, or drive, fly or take Amtrak instead.');
+    } else {
+      steps += step('Check the transit agency', 'Local transit rules vary. Several states ban carry on public transit. Read the state cards below for ' + esc(B.n) + ' and the agency&rsquo;s own rules before you board.');
+    }
+    var title = { fly: 'How to fly with it', train: 'How to take it on Amtrak', bus: 'Bus travel', transit: 'Local transit' }[mode];
+    return '<section class="gt-plan"><p class="eyebrow">' + esc(A.n) + (route.length > 1 ? ' to ' + esc(B.n) : '') + '</p><h2>' + title + '</h2>' + warn + '<ol class="gt-steps">' + steps + '</ol></section>';
   }
   function drawOut() {
     var o = $('gtOut');
@@ -222,7 +291,7 @@
       o.innerHTML = '<div class="gt-empty"><p class="eyebrow">How it works</p><ol><li>Tell us where you live, what license you hold and what you are carrying.</li><li>Choose where you start and where you are going, or tap states on the map in order.</li><li>Read each stop. Mark overnight stays, then share or print your trip sheet.</li></ol></div>';
       return;
     }
-    o.innerHTML = summary() + '<div class="gt-cards">' + route.map(card).join('') + '</div>';
+    o.innerHTML = plan() + summary() + '<div class="gt-cards">' + route.map(card).join('') + '</div>';
   }
 
   /* ---------- Modes and federal rules ---------- */
@@ -237,7 +306,7 @@
       ['Where you land matters', 'The law at your destination and any layover airport applies when you claim your bag. New York and New Jersey airports have arrested travelers who were legal at home. Pick the state you fly into as your starting point above, and plan the drive from there.']],
       ['TSA: Transporting Firearms and Ammunition', 'https://www.tsa.gov/travel/transporting-firearms-and-ammunition']],
     train: ['Amtrak', [
-      ['Reserve ahead', 'Call 1-800-USA-RAIL at least 6 hours before departure. Firearms can travel only between stations that have checked-baggage service and a ticket office, and never on Amtrak Thruway buses.'],
+      ['Reserve ahead', 'Call 1-800-USA-RAIL at least 6 hours before departure. Firearms can travel only between stations that have checked-baggage service and a ticket office, and never on Amtrak connecting buses.'],
       ['Packing', 'Unloaded, in a locked hard-sided case no larger than 62 x 17 x 7 inches and 50 pounds; only you hold the key. Ammunition in its original box or a proper ammo box, up to 11 pounds total. Check in at least 30 minutes early and sign the declaration form. Nothing in carry-on.']],
       ['Amtrak: Firearms in Checked Baggage', 'https://www.amtrak.com/firearms-in-checked-baggage']],
     bus: ['Greyhound and FlixBus', [
@@ -271,7 +340,7 @@
     q.push('home=' + s.h, 'from=' + s.f, 'lic=' + s.l, 'age=' + s.a);
     if (s.t) q.push('to=' + s.t);
     if (route.length) q.push('r=' + route.join('-'));
-    var g = (gear.r ? 'r' : '') + (gear.m ? 'm' : ''); if (g) q.push('g=' + g);
+    var g = (gear.h ? '' : 'x') + (gear.r ? 'r' : '') + (gear.m ? 'm' : ''); if (g) q.push('g=' + g);
     if (s.n.length) q.push('n=' + s.n.join('-'));
     if (mode !== 'drive') q.push('m=' + mode);
     return location.origin + location.pathname + '?' + q.join('&');
@@ -302,18 +371,18 @@
       if (gear.r && d.aw) alerts.push(d.n + ': ' + firstSentence(d.aw, 110));
       if (night[c] && (k === 'tr' || k === 'veh')) alerts.push(d.n + ': overnight stop where you cannot carry; federal safe passage may not cover it.');
     });
-    var head = { permit: 'You can carry on this whole route.', pc: 'You can carry on this whole route, partly without a permit.', veh: 'Mostly yes, but in at least one state the gun stays in the vehicle.', tr: 'At least one state on this route does not let you carry.' }[worst];
+    var head = longOnly() ? { permit: 'No permit needed for a rifle or shotgun on this route.', pc: 'No permit needed for a rifle or shotgun on this route.', veh: 'No permit needed, but some rifles are restricted on this route.', tr: 'At least one state on this route requires a permit or registration for long guns.' }[worst] : { permit: 'You can carry on this whole route.', pc: 'You can carry on this whole route, partly without a permit.', veh: 'Mostly yes, but in at least one state the gun stays in the vehicle.', tr: 'At least one state on this route does not let you carry.' }[worst];
     var modeName = { drive: 'Driving', fly: 'Flying', train: 'Amtrak', bus: 'Bus', transit: 'Local transit' }[mode];
-    var carry = 'Handgun' + (gear.r ? ', rifle or shotgun' : '') + (gear.m ? ', magazines over 10 rounds' : '');
+    var carry = [gear.h ? 'Handgun' : '', gear.r ? 'rifle or shotgun' : '', gear.m ? 'magazines over 10 rounds' : ''].filter(Boolean).join(', ');
     var trip = S[route[0]].n + ' to ' + S[route[route.length - 1]].n;
     var mk = function (lv, txt) { return '<td class="tv lv-' + lv + '">' + esc(txt) + '</td>'; };
     var rows = route.map(function (c, i) {
       var d = S[c], st = status(c), f = facts(c, st);
       return '<tr><td class="tn">' + (i + 1) + '</td><td class="ts"><b>' + esc(d.n) + '</b>' + (c === u.home ? ' <small>home</small>' : '') + (night[c] ? ' <small class="pnt">overnight</small>' : '') + '</td>' +
-        '<td><span class="pst k-' + st.k + '">' + LABEL[st.k][0] + '</span></td>' + mk(f[1][2], f[1][1]) + mk(f[2][2], f[2][1]) + mk(f[3][2], f[3][1]) + mk(f[4][2], f[4][1]) +
+        '<td><span class="pst k-' + st.k + '">' + lab(st.k) + '</span></td>' + mk(f[1][2], f[1][1]) + mk(f[2][2], f[2][1]) + mk(f[3][2], f[3][1]) + mk(f[4][2], f[4][1]) +
         '<td class="tk">' + esc(firstSentence(st.why, 150)) + '</td><td class="td8">' + (d.v ? d.v.slice(5).replace('-', '/') : '') + '</td></tr>';
     }).join('');
-    var pills = Object.keys(counts).filter(function (k) { return counts[k]; }).map(function (k) { return '<span class="pp k-' + k + '"><i></i>' + counts[k] + ' ' + PILL[k] + '</span>'; }).join('');
+    var pills = Object.keys(counts).filter(function (k) { return counts[k]; }).map(function (k) { return '<span class="pp k-' + k + '"><i></i>' + counts[k] + ' ' + pill(k) + '</span>'; }).join('');
     var map = root.querySelector('svg').cloneNode(true); map.removeAttribute('id');
     map.querySelectorAll('[id]').forEach(function (x) { x.removeAttribute('id'); });
     var html = '<div class="ps-sheet">' +
@@ -321,7 +390,8 @@
       '<p class="ps-trip"><b>' + esc(trip) + '</b> &middot; ' + modeName + ' &middot; Home: ' + esc(S[u.home].n) + ' &middot; License: ' + (u.lic === 'none' ? 'none' : esc(S[u.lic].n)) + ' &middot; Age: ' + (u.age >= 21 ? '21+' : '18 to 20') + ' &middot; Carrying: ' + carry + '</p>' +
       '<div class="ps-top"><div class="ps-map"></div><div class="ps-verdict s-' + worst + '"><h2>' + head + '</h2><div class="pps">' + pills + '</div>' +
       (alerts.length ? '<ul>' + alerts.slice(0, 5).map(function (a) { return '<li>' + esc(a) + '</li>'; }).join('') + (alerts.length > 5 ? '<li>' + (alerts.length - 5) + ' more: see the state pages.</li>' : '') + '</ul>' : '<p class="ok">No magazine, rifle or overnight conflicts for what you told us you are carrying.</p>') +
-      '<div class="ps-key"><span><i class="k-permit"></i>Your license works</span><span><i class="k-pc"></i>No permit needed</span><span><i class="k-veh"></i>Vehicle only</span><span><i class="k-tr"></i>Unload and lock</span></div></div></div>' +
+      (longOnly() ? '<div class="ps-key"><span><i class="k-pc"></i>No permit needed</span><span><i class="k-veh"></i>Rifle restrictions</span><span><i class="k-tr"></i>Permit or registration</span></div></div></div>' : '<div class="ps-key"><span><i class="k-permit"></i>Your license works</span><span><i class="k-pc"></i>No permit needed</span><span><i class="k-veh"></i>Vehicle only</span><span><i class="k-tr"></i>Unload and lock</span></div></div></div>') +
+      (mode !== 'drive' ? '<div class="ps-plan">' + plan() + '</div>' : '') +
       '<table class="ps-tbl"><thead><tr><th>#</th><th>State</th><th>Carry</th><th>In the car</th><th>Magazines</th><th>Rifles</th><th>Tell police</th><th>What to know</th><th>Checked</th></tr></thead><tbody>' + rows + '</tbody></table>' +
       '<div class="ps-fed"><b>Federal rules on every route.</b> Safe passage (18 U.S.C. 926A) protects travel through a state only if you may lawfully have the gun where the trip starts and ends: unloaded, with gun and ammunition out of reach (locked case, not the glove box or console), and keep moving. Within 1,000 feet of a K-12 school, only a license from that state counts. No guns in federal buildings or past airport security.</div>' +
       '<footer class="ps-foot">General information, not legal advice. Laws change and cities add their own rules; confirm with each state&rsquo;s official sources before you go. Full rules and sources for every state: gfalaw.us/resources/gun-travel-guide. GFA LAW, PLLC &middot; Temple, Texas &middot; 254-405-1726 &middot; gfalaw.us</footer></div>';
@@ -338,12 +408,20 @@
     document.documentElement.classList.remove('gt-print'); var r = $('gtPrintRoot'); if (r) r.remove();
   });
   function drawGear() {
+    var lg = document.querySelectorAll('.gt-legend li');
+    var LT = longOnly() ? ['No permit needed', 'No permit needed', 'Rifle restrictions apply', 'Permit or registration required'] : ['Your license works', 'No permit needed', 'Vehicle or open carry only', 'Unloaded and locked'];
+    lg.forEach(function (li, i) { var ic = li.querySelector('i'); li.textContent = LT[i]; if (ic) li.insertBefore(ic, li.firstChild); li.hidden = longOnly() && i === 0; });
     document.querySelectorAll('.gt-gear [data-g]').forEach(function (b) { var on = !!gear[b.dataset.g]; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
   }
   function refresh() { drawMap(); drawOut(); drawGear(); save(); }
   function planRoute() {
     var a = $('gtFrom').value, b = $('gtTo').value;
     if (!b) return;
+    if (mode !== 'drive') {
+      route = a === b ? [a] : [a, b];
+      $('gtHint').textContent = mode === 'fly' ? 'Your trip is where you fly from and where you land. Connecting through another state? Tap it on the map to add the layover.' : 'Your trip is where you board and where you get off. Tap any state where you will get off along the way.';
+      night = {}; refresh(); return;
+    }
     var r = bfs(a, b);
     if (!r) { route = a === b ? [a] : [a, b]; $('gtHint').textContent = 'Alaska and Hawaii are reached by air or sea: see the Fly tab. We added your start and destination.'; }
     else { route = r; $('gtHint').textContent = 'We drew the shortest route by state lines. Tap states to add or remove any your trip actually crosses.'; }
@@ -363,7 +441,7 @@
     var fromURL = !!(qs.r || qs.to || qs.home);
     if (fromURL) {
       p = { h: qs.home, f: qs.from, t: qs.to, l: qs.lic, a: qs.age, m: qs.m,
-        r: qs.r ? qs.r.split('-') : null, g: { r: /r/.test(qs.g || ''), m: /m/.test(qs.g || '') }, n: qs.n ? qs.n.split('-') : [] };
+        r: qs.r ? qs.r.split('-') : null, g: { h: !/x/.test(qs.g || ''), r: /r/.test(qs.g || ''), m: /m/.test(qs.g || '') }, n: qs.n ? qs.n.split('-') : [] };
       ['h', 'f', 't', 'l'].forEach(function (k) { if (p[k]) p[k] = p[k].toUpperCase(); });
       if (p.l === 'NONE') p.l = 'none';
     }
@@ -374,7 +452,8 @@
     if (p.t && S[p.t]) $('gtTo').value = p.t;
     if (Array.isArray(p.r)) route = p.r.filter(function (c) { return S[c]; });
     if (p.m && MODES[p.m]) mode = p.m;
-    if (p.g) gear = { r: !!p.g.r, m: !!p.g.m };
+    if (p.g) gear = { h: p.g.h !== false, r: !!p.g.r, m: !!p.g.m };
+    if (!gear.h && !gear.r) gear.r = true;
     (p.n || []).forEach(function (c) { if (S[c]) night[c] = 1; });
     if (fromURL && !route.length && p.t) { var keep = night; planRoute(); night = keep; }
 
@@ -383,7 +462,7 @@
       b.addEventListener('click', function () {
         mode = b.dataset.m;
         document.querySelectorAll('.gt-mode').forEach(function (x) { var o = x === b; x.classList.toggle('on', o); x.setAttribute('aria-selected', o); });
-        drawMode(); save();
+        drawMode(); if ($('gtTo').value) planRoute(); else refresh();
       });
     });
     var lastHome = $('gtHome').value;
@@ -399,7 +478,7 @@
       });
     });
     document.querySelectorAll('.gt-gear [data-g]').forEach(function (b) {
-      b.addEventListener('click', function () { gear[b.dataset.g] = !gear[b.dataset.g]; refresh(); });
+      b.addEventListener('click', function () { var g = b.dataset.g; gear[g] = !gear[g]; if (!gear.h && !gear.r) { if (g === 'h') gear.r = true; else gear.h = true; } refresh(); });
     });
     $('gtChips').addEventListener('click', function (e) {
       var b = e.target.closest('button'); if (!b) return;
