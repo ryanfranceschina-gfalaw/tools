@@ -1,23 +1,39 @@
 path: /payments
-title: Payments | Written Legal Review | GFA LAW, PLLC
-desc: Pay for a GFA LAW Written Legal Review ($350) right after you submit your request. Held in trust until your memo is delivered.
+title: Payments | GFA LAW, PLLC
+desc: Pay the $350 GFA LAW criminal defense consultation fee or civil Written Legal Review fee right after you submit your form. Held in client trust.
 short: Payments
 ---
 <section class="phero"><div class="wrap">{{crumbs}}
-<p class="eyebrow">Payments</p><h1>Pay for Your Written Legal Review</h1>
-<p class="lede">Pay right after you submit your <a href="/contact/contact-gfa-law#review">request form</a>. Your payment goes into our client trust account and is earned only when we deliver your memo. If we cannot take your matter (a conflict of interest, a matter outside Texas or Maryland, or a deadline within 14 days), we refund you in full. Questions? Email <a href="mailto:info@gfalaw.us">info@gfalaw.us</a>. If someone else is paying for you, or the payment will come from a different name or email than the one on your request, say so on the form or email <a href="mailto:info@gfalaw.us">info@gfalaw.us</a> so we can match it.</p>
+<p class="eyebrow">Payments</p><h1>Pay Your $350 Review Fee</h1>
+<p class="lede">Pay right after you submit your form. Criminal cases pay the <a href="/criminal">criminal defense consultation</a> fee; civil cases pay the <a href="/civil">Written Legal Review</a> fee. Your payment goes into our client trust account. If we cannot take your matter (for example, a conflict of interest or a matter outside the states we serve), we refund you in full. Questions? Email <a href="mailto:info@gfalaw.us">info@gfalaw.us</a>. If someone else is paying for you, or the payment will come from a different name or email than the one on your form, say so on the form or email <a href="mailto:info@gfalaw.us">info@gfalaw.us</a> so we can match it.</p>
 </div></section>
 <section class="sec"><div class="wrap">
-<div class="grid g3">
-<div class="pay">
-<div class="pay-h"><h2>Written Legal Review</h2><p>GFA LAW, PLLC</p></div>
+<div class="grid g2" style="align-items:start">
+<div class="pay" id="criminal">
+<div class="pay-h"><h2>Criminal Defense Consultation</h2><p>Criminal cases</p></div>
 <div class="pay-b">
 <div class="req"><b style="color:#14301b">Required:</b> answer and confirm each item to unlock payment.</div>
-<label for="pay-st" style="display:block;cursor:default"><span><b style="color:#14301b">Where is your matter?</b></span>
-<select id="pay-st" style="display:block;width:100%;margin-top:8px;padding:10px 12px;font:inherit;border:1px solid #cfc8b4;border-radius:8px;background:#fff;color:#14301b"><option value="">Choose one</option><option value="TX">Texas</option><option value="MD">Maryland</option><option value="other">Somewhere else</option></select></label>
-<input type="checkbox" id="pay-st-ok" hidden aria-hidden="true" tabindex="-1">
-<div class="req" id="pay-st-no" hidden style="background:#fbe4e0;border-color:#e2a69b"><b style="color:#7a1c10">We cannot accept this payment.</b> GFA LAW reviews Texas and Maryland matters only. Please do not pay. Your state bar's lawyer referral service can help you find a lawyer where your matter is.</div>
-<label><input type="checkbox"> <span>I have <b style="color:#14301b">submitted my request form</b> (step 1). If this payment comes from a different name or email than the one on my request, I said so on the form or emailed info@gfalaw.us.</span></label>
+<label style="display:block;cursor:default"><span><b style="color:#14301b">Where is the criminal case?</b></span>
+<select class="pay-st" data-ok="TX" style="display:block;width:100%;margin-top:8px;padding:10px 12px;font:inherit;border:1px solid #cfc8b4;border-radius:8px;background:#fff;color:#14301b"><option value="">Choose one</option><option value="TX">Texas</option><option value="other">Somewhere else</option></select></label>
+<input type="checkbox" class="pay-st-ok" hidden aria-hidden="true" tabindex="-1">
+<div class="req pay-st-no" hidden style="background:#fbe4e0;border-color:#e2a69b"><b style="color:#7a1c10">We cannot accept this payment.</b> GFA LAW's criminal defense consultations are for Texas cases only. Please do not pay.</div>
+<label><input type="checkbox"> <span>I have <b style="color:#14301b">submitted the criminal intake form</b> (step 1). If this payment comes from a different name or email than the one on the intake, I said so on the form or emailed info@gfalaw.us.</span></label>
+<label><input type="checkbox"> <span>I understand the consultation fee is <b style="color:#14301b">$350</b>, is held in GFA LAW's client trust account, and is earned when my consultation is held. If GFA LAW cannot take my matter, I receive a full refund.</span></label>
+<label><input type="checkbox"> <span>I understand this is a <b style="color:#14301b">consultation only</b>. It is separate from any fee to represent me. Until I sign an engagement agreement, GFA LAW does not represent me, appear in court for me or protect any court date.</span></label>
+<label><input type="checkbox"> <span>I have read the <a href="/criminal#fees" style="color:#7a5c12;text-decoration:underline">criminal defense starting fees</a> (misdemeanors from $4,000, felonies from $7,500) and understand GFA LAW does not take pro bono or court-appointed criminal cases.</span></label>
+<div class="pay-total"><span>Total due</span><span>$350.00</span></div>
+<a class="btn pay-btn" href="https://secure.lawpay.com/pages/gfalaw/trust?amount=350.00&amp;reference=Criminal%20Defense%20Consultation&amp;readOnlyFields=amount" target="_blank" rel="noopener" aria-disabled="true">{{icon:card}} Pay $350 Securely</a>
+<p class="pay-note">Card or eCheck, securely processed by LawPay for GFA LAW, PLLC, into the firm's client trust account.</p>
+</div></div>
+<div class="pay" id="civil">
+<div class="pay-h"><h2>Written Legal Review</h2><p>Civil cases</p></div>
+<div class="pay-b">
+<div class="req"><b style="color:#14301b">Required:</b> answer and confirm each item to unlock payment.</div>
+<label style="display:block;cursor:default"><span><b style="color:#14301b">Where is your matter?</b></span>
+<select class="pay-st" style="display:block;width:100%;margin-top:8px;padding:10px 12px;font:inherit;border:1px solid #cfc8b4;border-radius:8px;background:#fff;color:#14301b"><option value="">Choose one</option><option value="TX">Texas</option><option value="MD">Maryland</option><option value="other">Somewhere else</option></select></label>
+<input type="checkbox" class="pay-st-ok" hidden aria-hidden="true" tabindex="-1">
+<div class="req" class="pay-st-no" hidden style="background:#fbe4e0;border-color:#e2a69b"><b style="color:#7a1c10">We cannot accept this payment.</b> GFA LAW reviews Texas and Maryland matters only. Please do not pay. Your state bar's lawyer referral service can help you find a lawyer where your matter is.</div>
+<label><input type="checkbox"> <span>I have <b style="color:#14301b">submitted my civil request form</b> (step 1). If this payment comes from a different name or email than the one on my request, I said so on the form or emailed info@gfalaw.us.</span></label>
 <label><input type="checkbox"> <span>I understand the fee is <b style="color:#14301b">$350</b>, is held in GFA LAW's client trust account, and is earned only when my memo is delivered. If GFA LAW cannot take my matter, I receive a full refund.</span></label>
 <label><input type="checkbox"> <span>I understand the Written Legal Review is a <b style="color:#14301b">limited written consultation</b>: a licensed attorney's written analysis of my matter, with one optional follow-up call. It is not ongoing representation, GFA LAW will not appear in court, file anything or protect any deadline for me, and any further work needs a separate signed agreement.</span></label>
 <div class="pay-total"><span>Total due</span><span>$350.00</span></div>
@@ -25,6 +41,6 @@ short: Payments
 <p class="pay-note">Card or eCheck, securely processed by LawPay for GFA LAW, PLLC, into the firm's client trust account.</p>
 </div></div>
 </div>
-<script>(function(){var s=document.getElementById('pay-st'),k=document.getElementById('pay-st-ok'),n=document.getElementById('pay-st-no');if(!s)return;s.addEventListener('change',function(){k.checked=(s.value==='TX'||s.value==='MD');n.hidden=s.value!=='other';k.dispatchEvent(new Event('change',{bubbles:true}));});})();</script>
+<script>(function(){document.querySelectorAll('.pay').forEach(function(p){var s=p.querySelector('.pay-st'),k=p.querySelector('.pay-st-ok'),n=p.querySelector('.pay-st-no');if(!s)return;var ok=(s.dataset.ok||'TX MD').split(' ');s.addEventListener('change',function(){k.checked=ok.indexOf(s.value)>-1;n.hidden=s.value!=='other';k.dispatchEvent(new Event('change',{bubbles:true}));});});})();</script>
 <p class="sm" style="margin-top:18px">Paying an existing invoice or a payment request from your client portal? Use the link in your GFA client portal.</p>
 </div></section>
