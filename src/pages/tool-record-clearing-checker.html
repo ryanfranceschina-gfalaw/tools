@@ -1,0 +1,62 @@
+path: /tools/record-clearing-checker
+title: Texas Record Clearing Checker: Expunction or Nondisclosure? | GFA LAW, PLLC
+desc: Free tool: answer a few questions about how your Texas case ended and see whether expunction, an order of nondisclosure, or neither is likely available yet.
+short: Record Clearing Checker
+---
+<style>
+.rc{max-width:760px;margin:0 auto}
+.rc .q{background:#fff;border:1px solid #e3d6b4;border-top:4px solid #c9a54b;border-radius:14px;padding:22px 24px;color:#22301f}
+.rc h2{color:#14301b;margin:0 0 14px;font-size:clamp(21px,2.4vw,26px)}
+.rc .opt{display:block;width:100%;text-align:left;background:#faf8f1;border:1px solid #ddd3b8;border-radius:10px;padding:12px 14px;margin:0 0 10px;font:inherit;color:#22301f;cursor:pointer}
+.rc .opt:hover,.rc .opt:focus-visible{border-color:#c9a54b;background:#fff8e3}
+.rc .res{border-left:5px solid #3fa45a;background:#eef7f0;border-radius:10px;padding:14px 18px;margin:0 0 14px;color:#1d3a24}
+.rc .res.mid{border-color:#c9a54b;background:#fbf5e2;color:#3d3416}
+.rc .res.no{border-color:#b8443c;background:#fbeeec;color:#3a2420}
+.rc .res b{display:block;font-size:18px;margin-bottom:4px}
+.rc p,.rc li{color:#33402f}
+.rc input[type=date]{font:inherit;padding:10px 12px;border:1px solid #cfc8b4;border-radius:8px;margin:0 0 12px}
+.rc .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.rc .pill{display:inline-block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#8a6d1f;margin-bottom:6px}
+</style>
+<section class="phero"><div class="wrap">{{crumbs}}
+<p class="eyebrow">Free Tool &middot; Texas</p><h1>Record Clearing Checker</h1>
+<p class="lede">Texas offers two ways to clear a criminal record: an <b>expunction</b>, which destroys the records, and an <b>order of nondisclosure</b>, which seals them from most of the public. Which one you can get, and when, depends on how your case ended. Answer a few questions to see where you likely stand.</p>
+</div></section>
+<section class="sec cream"><div class="wrap"><div class="rc">
+<div class="q" id="rc" aria-live="polite"></div>
+<p class="sm" style="margin-top:16px">This tool gives general information about Texas law, not legal advice. It does not cover every exception: other arrests, offenses in the same episode, juvenile records and the details of your case can change the answer. Nothing you enter is sent or saved. An attorney confirms eligibility in a consultation.</p>
+</div></div></section>
+<section class="sec"><div class="wrap layout"><div class="prose">
+<h2>Expunction and nondisclosure in plain English</h2>
+<p><b>Expunction</b> erases the arrest and court records, and you may generally deny the arrest happened. It is usually available when you were acquitted, pardoned for actual innocence, or never convicted and not placed on probation, including cases that were never filed or were dismissed, after the required waiting period.</p>
+<p>For a case that was never charged, the waiting periods run from the date of arrest: 180 days for a Class C misdemeanor, one year for a Class B or A misdemeanor, and three years for a felony, unless the prosecutor certifies the records are no longer needed.</p>
+<p><b>An order of nondisclosure</b> seals the records from employers, landlords and the public, while police, courts and certain licensing agencies can still see them. It is the usual path after successfully completing deferred adjudication, and it is available for some first-time misdemeanor convictions. Certain offenses, including those requiring sex offender registration and offenses involving family violence, are not eligible.</p>
+<p>Once you know which applies, the filing itself has to be right: the correct court, every agency that holds records, and the right supporting documents. <a href="/criminal">GFA LAW can handle it</a>; record clearing is quoted after your consultation.</p>
+</div>
+<aside class="side"><div class="card"><h3>Ready to clear your record?</h3><p>Start with a criminal defense consultation. We confirm eligibility and quote the petition.</p><a class="btn" href="/criminal">Criminal Defense Consultation</a></div></aside>
+</div></section>
+<script>
+(function(){
+var el=document.getElementById('rc'),lvl='',CTA='<div class="row"><a class="btn" href="/criminal">Start a consultation</a><button class="btn ghost" type="button" id="rcR">Start over</button></div>';
+function ask(q,opts){var h='<span class="pill">Question</span><h2>'+q+'</h2>';opts.forEach(function(o,i){h+='<button class="opt" type="button" data-i="'+i+'">'+o[0]+'</button>';});el.innerHTML=h;el.querySelectorAll('.opt').forEach(function(b){b.onclick=function(){opts[+b.dataset.i][1]();};});}
+function res(cls,title,txt){el.innerHTML='<span class="pill">Your likely answer</span><div class="res '+cls+'"><b>'+title+'</b>'+txt+'</div><p>An attorney confirms this in a consultation. Other arrests, related charges and the details of your file can change the answer.</p>'+CTA;document.getElementById('rcR').onclick=start;}
+function fmt(d){return d.toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});}
+function waitCheck(){var days={C:180,AB:365,F:1095}[lvl];el.innerHTML='<span class="pill">Question</span><h2>When were you arrested (or cited)?</h2><input type="date" id="rcD" aria-label="Arrest date"><div class="row"><button class="btn" type="button" id="rcGo">Check</button><button class="btn ghost" type="button" id="rcSkip">I am not sure</button></div>';
+document.getElementById('rcGo').onclick=function(){var v=document.getElementById('rcD').value;if(!v)return;var d=new Date(v+'T12:00:00'),due=new Date(d.getTime()+days*864e5);if(due<=new Date())res('','Likely eligible for expunction now','The waiting period from your arrest date has passed, and your case did not end in a conviction or probation. Expunction erases the records.');else res('mid','Likely eligible for expunction after '+fmt(due),'Your case did not end in a conviction or probation, but the waiting period runs until '+fmt(due)+'. The prosecutor can certify the records are no longer needed to allow an earlier expunction.');};
+document.getElementById('rcSkip').onclick=function(){res('mid','Likely eligible for expunction after the waiting period','From the date of arrest: 180 days for a Class C misdemeanor, one year for a Class B or A misdemeanor, three years for a felony.');};}
+function level(next){ask('What was the most serious charge from that arrest?',[['Class C misdemeanor (fine only, like most tickets)',function(){lvl='C';next();}],['Class B or Class A misdemeanor',function(){lvl='AB';next();}],['A felony',function(){lvl='F';next();}],['I am not sure',function(){lvl='F';res('mid','Possibly eligible for expunction','It depends on the level of the charge and how long ago the arrest was. An attorney can pull the record and tell you.');}]]);}
+function excluded(yes,no){ask('Did the case involve family violence, stalking, or an offense that requires sex offender registration?',[['Yes',yes],['No',no],['I am not sure',no]]);}
+function start(){ask('How did your case end?',[
+['I was found not guilty at trial',function(){res('','Likely eligible for expunction','An acquittal generally qualifies for expunction. It can be filed in the trial court soon after the acquittal.');}],
+['I was pardoned, or a court found I was actually innocent',function(){res('','Likely eligible for expunction','A pardon or a finding of actual innocence generally qualifies for expunction.');}],
+['I was never charged, or the charge was dismissed (no probation or deferred)',function(){level(waitCheck);}],
+['I completed pretrial diversion or a pretrial intervention program',function(){res('','Likely eligible for expunction','Completing pretrial diversion and having the case dismissed generally qualifies for expunction.');}],
+['A ticket was dismissed after I completed deferred disposition (Class C)',function(){res('','Likely eligible for expunction','Completing deferred disposition on a Class C misdemeanor generally qualifies for expunction.');}],
+['I completed deferred adjudication probation',function(){excluded(function(){res('no','Probably not eligible for record clearing','Offenses involving family violence, stalking or sex offender registration are generally excluded from nondisclosure. An attorney can check whether any exception applies.');},function(){ask('Was it a misdemeanor or a felony?',[['Misdemeanor',function(){res('','Likely eligible for an order of nondisclosure','Deferred adjudication on most misdemeanors can be sealed right after discharge; certain misdemeanors (such as some assault and weapons offenses) require a two-year wait. Deferred adjudication is not eligible for expunction.');}],['Felony',function(){res('mid','Possibly eligible for an order of nondisclosure','A felony deferred adjudication usually requires a five-year wait after discharge, and some felonies are excluded entirely. Deferred adjudication is not eligible for expunction.');}]]);});}],
+['I was convicted (fine, jail or probation)',function(){excluded(function(){res('no','Probably not eligible for record clearing','A conviction cannot be expunged, and these offenses are generally excluded from nondisclosure.');},function(){ask('Was it your first offense, and a misdemeanor?',[['Yes, a first-time misdemeanor (including a first DWI)',function(){res('mid','Possibly eligible for an order of nondisclosure','A conviction cannot be expunged, but certain first-time misdemeanor convictions, including some first-offense DWIs, can be sealed after a waiting period.');}],['No',function(){res('no','Probably not eligible for record clearing yet','A conviction cannot be expunged, and most felony and repeat convictions cannot be sealed. A pardon is the main remaining path.');}]]);});}],
+['My case is still pending',function(){el.innerHTML='<span class="pill">Your likely answer</span><div class="res mid"><b>Not yet: focus on the case first</b>Record clearing depends on how the case ends. How the case is resolved can decide whether you can ever clear it.</div><div class="row"><a class="btn" href="/criminal">Criminal Defense Consultation</a><button class="btn ghost" type="button" id="rcR">Start over</button></div>';document.getElementById('rcR').onclick=start;}]
+]);}
+start();
+})();
+</script>
+{{band}}

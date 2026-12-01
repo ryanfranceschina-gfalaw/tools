@@ -167,7 +167,7 @@ function route(n){var S=steps();if(S[n])return ask(n);var md=ST==='MD';
   case 'govForm':return result('Written Legal Review','Use the government agencies, records and schools request form. Have the date on any notice or decision ready, because appeal deadlines can be short.','https://gfa-law-pllc.mycase.com/contact_us/aYLyubUTk79oMPoZH77hPBdS','Open the government request form',false);
   case 'empForm':return result('Written Legal Review','Use the employment and workplace request form. Have the date of the most recent action against you ready. Agency filing deadlines can be as short as 180 days.','https://gfa-law-pllc.mycase.com/contact_us/k4fEWk2DABDzDAo7C2CuBDGE','Open the employment request form',false);
   case 'other':return result('Written Legal Review','Use the general request form. Tell us what happened, who is on the other side, and any deadlines. If GFA LAW does not handle your type of matter, we will tell you and refund the fee.','https://gfa-law-pllc.mycase.com/contact_us/cWTQ8ouhC61zdqTNAq3vUXuo','Open the general request form',false);
-  default:return result('Contact the office','Tell us briefly what is going on and the best way to reach you. If GFA LAW does not handle your type of matter, we will try to point you in the right direction.',null,'',false);
+  default:return result('Contact the office','Tell us briefly what is going on and the best way to reach you. If GFA LAW does not handle your type of matter, see <a href="https://www.gfalaw.us/not-a-fit">where to find the right help</a>.',null,'',false);
  }}
 onState(function(){ask('start');});ask('start');
 
