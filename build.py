@@ -48,8 +48,71 @@ ICON = {
  'book': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>',
 }
 
+# ---- Office phone switch -------------------------------------------------
+# The office line is temporarily not monitored (since 2026-11-30). While PHONE_ON is
+# False: the site-wide notice shows, every Call/Text button becomes an email button,
+# Text buttons and "(call or text)" are removed, and phone numbers stay as plain text.
+# When the line is staffed again, set PHONE_ON = True and rebuild: everything returns.
+# Mark page text with <span data-phone-off>...</span> (shown only while off) or
+# <span data-phone-on>...</span> (shown only while on).
+PHONE_ON = False
+EMAIL = 'info@gfalaw.us'
+
+PHONE_OFF_TEXT = [  # prose that tells people to call; rewritten only while PHONE_ON is False
+    (r'Call 254-405-1726 or (<a [^>]*>)request a case review online', r'\1Request a case review online'),
+    (r'call the office at 254-405-1726 or email', 'email'),
+    (r'Call 254-405-1726 or email', 'Email'),
+    (r'Read our FAQ or call 254-405-1726', 'Read our FAQ or email ' + 'info@gfalaw.us'),
+    (r' or call the office(?=\s*[.<])', ''),
+    (r'Call the office now at 254-405-1726, then', 'Email info@gfalaw.us now, then'),
+    (r'Call the office now(?! at)', 'Email info@gfalaw.us now'),
+    (r'the finder will tell you to call the office right away at 254-405-1726', 'the finder will tell you to email the office right away at info@gfalaw.us'),
+    (r'\s*Call 254-405-1726\.', ''),
+]
+
+def phone_switch(doc, es=False):
+    if PHONE_ON:
+        doc = re.sub(r'<span data-phone-off>.*?</span>', '', doc, flags=re.S)
+        return doc.replace('<span data-phone-on>', '<span>')
+    doc = re.sub(r'<span data-phone-on>.*?</span>', '', doc, flags=re.S)
+    mail = ICON['mail']
+    def btn(m):
+        cls = m.group(1)
+        short = 'callbar' in m.group(0) or m.group(2).strip().endswith('Call') or m.group(2).strip().endswith('Llamar')
+        label = ('Correo' if es else 'Email') if short else ('Escr&iacute;banos' if es else 'Email ' + EMAIL)
+        return '<a class="%s" href="mailto:%s">%s %s</a>' % (cls, EMAIL, mail, label)
+    # buttons: tel -> email, sms -> removed
+    T, S = r'tel:(?:\+1)?2544051726', r'sms:(?:\+1)?2544051726'
+    doc = re.sub(r'<a class="([^"]*\bbtn\b[^"]*)" href="' + T + r'">(.*?)</a>', btn, doc, flags=re.S)
+    doc = re.sub(r'<a class="[^"]*\bbtn\b[^"]*" href="' + S + r'">.*?</a>', '', doc, flags=re.S)
+    # footer "(call or text)" and plain links: keep the number as text
+    doc = re.sub(r'\s*\(call or <a href="' + S + r'">text</a>\)', '', doc)
+    doc = re.sub(r'\s*\(llamada o <a href="' + S + r'">texto</a>\)', '', doc)
+    doc = re.sub(r'<a href="' + S + r'">[^<]*</a>(<br>)?', '', doc)
+    doc = re.sub(r'<a href="' + T + r'">(?:<b>)?([^<]*)(?:</b>)?</a>', r'\1', doc)
+    # anything else that still dials the office becomes an email link
+    doc = re.sub(r'<a ([^>]*?)href="' + T + r'"([^>]*)>.*?</a>',
+                 lambda m: '<a %shref="mailto:%s"%s>%s</a>' % (m.group(1), EMAIL, m.group(2), 'Escr&iacute;banos' if es else 'Email us'), doc, flags=re.S)
+    doc = re.sub(r'<a [^>]*href="' + S + r'"[^>]*>.*?</a>', '', doc, flags=re.S)
+    for a, b in PHONE_OFF_TEXT:
+        doc = re.sub(a, b, doc)
+    return doc
+
+# Pages on the path to hiring the firm, and pages people read when they are in trouble,
+# stay serious: no holiday themes, toasts, terminal, 1791 Hunt seals or other easter eggs
+# (fun.js is not loaded). Games and fun live on the Free Tools pages instead.
+SERIOUS = ('/criminal', '/civil', '/contact', '/pay', '/payments', '/status', '/portal', '/legal-review', '/legal-services',
+           '/about-the-firm', '/areas-we-serve', '/resources/texas-criminal-charges', '/resources/know-your-rights',
+           '/tools/case-review-finder', '/tools/record-clearing-checker', '/tools/texas-public-records-request',
+           '/tools/restore-my-rights', '/not-a-fit', '/complaints', '/es', '/results', '/press-releases', '/learn',
+           '/privacy-policy', '/faq')
+
+def serious(path):
+    return path == '/' or any(path == p or path.startswith(p + '/') for p in SERIOUS)
+
 def phone_notice(path):
-    """Site-wide notice (added 2026-11-30 at Ryan's direction). Remove this call to take it down."""
+    if PHONE_ON: return ''
+
     if path.startswith('/es'):
         t = ('<b>Aviso:</b> Por ahora no estamos atendiendo la l&iacute;nea telef&oacute;nica de la oficina, incluidos los mensajes de texto. '
              'Para comunicarse con GFA LAW, escriba a <a href="mailto:info@gfalaw.us">info@gfalaw.us</a>. '
@@ -70,27 +133,23 @@ NAV = [
    ('Written Legal Review', '/legal-review', 'Written analysis, no meeting', 0)]),
  ('Free Tools', [('Gun Travel Guide', '/resources/gun-travel-guide', 'Carry laws on your route', 0),
    ('Gun Bill Tracker', '/resources/gun-bill-tracker', 'Firearm bills in Texas, Congress and Maryland', 0),
-   ('Daily Game', '/daily-game', 'Founding-era puzzles, new every day', 0),
    ('Know Your Rights', '/resources/know-your-rights', 'Plain-English guides to Texas law', 0),
    ('Texas Criminal Charges', '/resources/texas-criminal-charges', 'Penalties and defenses, charge by charge', 0),
-   ('Record Clearing Checker', '/tools/record-clearing-checker', 'Expunction or nondisclosure?', 0),
    ('Public Records Request', '/tools/texas-public-records-request', 'Get body camera video and police reports', 0),
-   ('Section 1983 Lawsuits Explained', '/learn/42-usc-1983', '', 1),
-   ('Warrant Requirements', '/learn/warrant-requirements', '', 1),
-   ('Pocket Constitution', '/constitution', 'Every article and amendment', 0),
-   ('Videos', '/videos', 'Lessons, case updates and testimony', 0),
-   ('Widgets for Your Website', '/resources/embed-our-tools', 'Put our gun law tools on your site', 0),
-   ('Search the Site', '/search', 'Find any page, guide or tool', 0)]),
+   ('Record Clearing Checker', '/tools/record-clearing-checker', 'Expunction or nondisclosure?', 0),
+   ('All Free Tools', '/tools', 'Videos, the Daily Game, widgets and more', 0)]),
  ('About', [('About the Firm', '/about-the-firm', 'Our partnership and the people behind it', 0),
    ('CJ Grisham', '/about-the-firm/cj-grisham', 'Senior Partner', 0),
    ('Ryan Franceschina', '/about-the-firm/ryan-franceschina', 'Managing Partner', 0),
-   ('On the Radio', '/about-the-firm/on-the-radio', 'Hear us on KMIL 105.1 FM', 0),
-   ('Press', '/press-releases', 'News coverage and press releases', 0),
    ('Our Cases and Coverage', '/results', 'Case announcements and news', 0),
-   ('David T. Amad 1791 Scholarship', '/about-the-firm/david-t-amad-1791-scholarship-application', '', 0),
-   ('Merch', '/merch', 'Shirts, hats and more', 0)]),
- ('Contact', [('Request a Case Review', '/contact/contact-gfa-law', 'Tell us what happened', 0), ('Criminal Defense Consultation', '/criminal', 'Fees and intake', 0), ('Civil Case Review', '/civil', 'Written Legal Review', 0), ('Where Is My Case Review?', '/status', 'Stages and timing', 0), ('Client Portal Help', '/portal', 'Documents, messages, payments', 0), ('What Happens Next', '/contact/what-happens-next', 'Review and fees', 0), ('FAQ', '/contact/faq', '', 0),
-   ('Payments', '/payments', 'Consultation and review fees', 0), ('Socials', '/contact/socials', '', 0), ('Español', '/es', '', 0),
+   ('Press', '/press-releases', 'News coverage and press releases', 0),
+   ('On the Radio', '/about-the-firm/on-the-radio', 'Hear us on KMIL 105.1 FM', 0)]),
+ ('Contact', [('Criminal Defense Consultation', '/criminal', 'Fees and intake', 0),
+   ('Civil Case Review', '/civil', 'Written Legal Review', 0),
+   ('Payments', '/payments', 'Consultation and review fees', 0),
+   ('Where Is My Case Review?', '/status', 'Stages and timing', 0),
+   ('Client Portal Help', '/portal', 'Documents, messages, payments', 0),
+   ('FAQ', '/contact/faq', '', 0),
    ('Complaints', '/complaints', 'GFA HR Department Portal', 0)]),
  ('Client Login', 'https://www.mycase.com/login'),
 ]
@@ -114,7 +173,7 @@ for name, tgt in NAV:
     if isinstance(tgt, str): TITLES[tgt] = name
     else:
         for n, p, _, _ in tgt: TITLES[p] = n
-TITLES.update({'/about-the-firm': 'About the Firm', '/contact': 'Contact', '/press-releases': 'Press Releases', '/tools': 'Tools', '/resources': 'Resources'})
+TITLES.update({'/contact/contact-gfa-law': 'Request a Case Review', '/contact/what-happens-next': 'What Happens Next', '/contact/socials': 'Socials', '/es': 'Español', '/merch': 'Merch', '/daily-game': 'Daily Game', '/videos': 'Videos', '/constitution': 'Pocket Constitution', '/search': 'Search', '/resources/embed-our-tools': 'Widgets for Your Website', '/about-the-firm/david-t-amad-1791-scholarship-application': '1791 Scholarship', '/about-the-firm': 'About the Firm', '/contact': 'Contact', '/press-releases': 'Press Releases', '/tools': 'Free Tools', '/resources': 'Resources'})
 
 esc = html.escape
 KNOWN = set()
@@ -251,8 +310,8 @@ FOOTER = '''<footer class="ftr"><div class="wrap">
 <p>Grisham Franceschina Attorneys-at-Law, PLLC<br>4970 E. Business 190<br>Temple, TX 76501</p>
 <p><a href="tel:+12544051726">254-405-1726</a> (call or <a href="sms:+12544051726">text</a>)<br><a href="mailto:intake@gfalaw.us">intake@gfalaw.us</a><br>Media: <a href="mailto:press@gfalaw.us">press@gfalaw.us</a></p></div>
 <div><p class="fh">Practice</p><ul><li><a href="/about-the-firm/practice-areas/section-1983-civil-rights-lawsuits">Civil Rights Lawsuits</a></li><li><a href="/about-the-firm/practice-areas/innocent-defense">Innocent Defense</a></li><li><a href="/about-the-firm/practice-areas/firearm-rights-and-expunction">Firearm Rights and Expunction</a></li><li><a href="/about-the-firm/practice-areas/federal-firearm-rights-restoration">Federal Rights Restoration</a></li><li><a href="/about-the-firm/practice-areas">All Practice Areas</a></li></ul></div>
-<div><p class="fh">Firm</p><ul><li><a href="/about-the-firm">About the Firm</a></li><li><a href="/about-the-firm/cj-grisham">CJ Grisham</a></li><li><a href="/about-the-firm/ryan-franceschina">Ryan Franceschina</a></li><li><a href="/press-releases">Press Releases</a></li><li><a href="/about-the-firm/david-t-amad-1791-scholarship-application">1791 Scholarship</a></li><li><a href="/merch">Merch</a></li></ul></div>
-<div><p class="fh">Get Help</p><ul><li><a href="/contact/contact-gfa-law#review">Request a Case Review</a></li><li><a href="/tools/case-review-finder">Case Review Finder</a></li><li><a href="/payments">Payments</a></li><li><a href="/contact/faq">FAQ</a></li><li><a href="/es">Español</a></li><li><a href="/contact/socials">Socials</a></li><li><a href="/videos">Videos</a></li><li><a href="/complaints">Complaints</a></li></ul></div>
+<div><p class="fh">Firm</p><ul><li><a href="/about-the-firm">About the Firm</a></li><li><a href="/about-the-firm/cj-grisham">CJ Grisham</a></li><li><a href="/about-the-firm/ryan-franceschina">Ryan Franceschina</a></li><li><a href="/results">Our Cases and Coverage</a></li><li><a href="/press-releases">Press Releases</a></li><li><a href="/about-the-firm/david-t-amad-1791-scholarship-application">1791 Scholarship</a></li><li><a href="/tools">Free Tools</a></li><li><a href="/merch">Merch</a></li></ul></div>
+<div><p class="fh">Get Help</p><ul><li><a href="/contact/contact-gfa-law#review">Request a Case Review</a></li><li><a href="/tools/case-review-finder">Case Review Finder</a></li><li><a href="/contact/what-happens-next">What Happens Next</a></li><li><a href="/payments">Payments</a></li><li><a href="/contact/faq">FAQ</a></li><li><a href="/es">Español</a></li><li><a href="/contact/socials">Socials</a></li><li><a href="/complaints">Complaints</a></li></ul></div>
 </div>
 <div class="legal">
 <p>Lawyers responsible for the content of this website are Ryan Franceschina and CJ Grisham. Primary practice location: Temple, Texas. The attorneys of GFA LAW, PLLC are not certified by the Texas Board of Legal Specialization.</p>
@@ -442,10 +501,11 @@ def render(meta, body):
 </main>
 {foot_for(meta)}
 <script src="/assets/site.js?v={V}" defer></script>
-{'' if meta.get('exempt') else '<script src="/assets/fun.js?v=' + V + '" defer></script>'}
+{'' if (meta.get('exempt') or serious(path)) else '<script src="/assets/fun.js?v=' + V + '" defer></script>'}
 </body>
 </html>
 '''
+    doc = phone_switch(doc, path.startswith('/es'))
     doc = fix_links(doc, prefix).replace('@@CANON@@', canon).replace('@@SITE@@', SITE)
     return doc
 
@@ -1012,6 +1072,12 @@ if __name__ == '__main__':
     open(os.path.join(OUT, 'press-releases', 'feed.xml'), 'w', encoding='utf-8').write(feed(R))
     today = NOW.date().isoformat()
     import widgets; widgets.build(SRC, OUT, bill_tab)
+    for fn in os.listdir(os.path.join(SRC, 'static')):
+        if fn.endswith('.html'):
+            fp = os.path.join(OUT, fn)
+            if os.path.exists(fp):
+                d = open(fp, encoding='utf-8').read(); d2 = phone_switch(d, fn.startswith('espanol'))
+                if d2 != d: open(fp, 'w', encoding='utf-8').write(d2)
     sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for u in urls:
         loc = SITE + ('/' if u == '/' else u + '/')
