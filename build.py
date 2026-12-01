@@ -90,6 +90,21 @@ NAV = [
    ('Complaints', '/complaints', 'GFA HR Department Portal', 0)]),
  ('Client Login', 'https://www.mycase.com/login'),
 ]
+# Homepage menu: limited to the information Texas Rule 7.05(i) exempts from filing
+# (names, contact information, practice areas, fees for initial consultations, languages).
+# Keep the homepage to these items so it does not need to be filed with the State Bar.
+NAV_EXEMPT = [
+ ('Practice Areas', [('All Practice Areas', '/about-the-firm/practice-areas', '', 0),
+   ('Section 1983 Civil Rights Lawsuits', '/about-the-firm/practice-areas/section-1983-civil-rights-lawsuits', '', 1),
+   ('Criminal Defense', '/about-the-firm/practice-areas/innocent-defense', '', 1),
+   ('Firearm Rights and Expunction', '/about-the-firm/practice-areas/firearm-rights-and-expunction', '', 1),
+   ('Federal Firearm Rights Restoration', '/about-the-firm/practice-areas/federal-firearm-rights-restoration', '', 1)]),
+ ('Attorneys', [('CJ Grisham', '/about-the-firm/cj-grisham', 'Senior Partner', 0),
+   ('Ryan Franceschina', '/about-the-firm/ryan-franceschina', 'Managing Partner', 0)]),
+ ('Contact', [('Criminal Defense Consultation', '/criminal', '$350 initial consultation', 0), ('Civil Case Review', '/civil', '$350 initial review', 0),
+   ('Contact the Firm', '/contact/contact-gfa-law', '', 0), ('Payments', '/payments', 'Credit cards accepted', 0), ('Español', '/es', '', 0)]),
+ ('Client Login', 'https://www.mycase.com/login'),
+]
 TITLES = {}  # path -> short name, for breadcrumbs
 for name, tgt in NAV:
     if isinstance(tgt, str): TITLES[tgt] = name
@@ -131,14 +146,14 @@ def picture(src, alt, w, h, cls='', eager=False, sizes=None):
     if not has_webp: return img
     return f'<picture><source srcset="{webp}" type="image/webp">{img}</picture>'
 
-def nav_html(cur):
+def nav_html(cur, exempt=False):
     out = ['<ul>']
-    for name, tgt in NAV:
+    for name, tgt in (NAV_EXEMPT if exempt else NAV):
         if isinstance(tgt, str):
             ac = ' aria-current="page"' if tgt == cur else ''
             if tgt.startswith('http'):
                 ac = ' class="ext" target="_blank" rel="noopener"'
-            hot = ' class="hot"' if tgt == '/resources/gun-bill-tracker' else ''
+            hot = ' class="hot"' if tgt == '/resources/gun-bill-tracker' and not exempt else ''
             out.append(f'<li><a href="{tgt}"{hot}{ac}>{esc(name)}</a></li>')
         else:
             out.append(f'<li><button type="button" aria-haspopup="true" aria-expanded="false">{esc(name)}{ICON["chev"]}</button><ul class="sub">')
@@ -214,7 +229,7 @@ FIRM = {"@type": ["LegalService", "LocalBusiness", "Attorney"], "@id": FIRM_ID, 
             {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Criminal defense (Innocent Defense)", "url": SITE + "/about-the-firm/practice-areas/innocent-defense"}},
             {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Firearm rights, firearm return and expunction", "url": SITE + "/about-the-firm/practice-areas/firearm-rights-and-expunction"}},
             {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Federal firearm rights restoration (18 U.S.C. 925(c))", "url": SITE + "/tools/restore-my-rights"}}]},
-        "priceRange": "Free case review; $350 written legal review",
+        "priceRange": "$350 initial consultation",
         "knowsAbout": ["Civil rights litigation", "42 U.S.C. 1983", "First Amendment", "Second Amendment",
                        "Criminal defense", "Expunction", "Firearm return", "Federal firearm rights restoration"],
         "founder": [{"@id": SITE + "/about-the-firm/cj-grisham#person"}, {"@id": SITE + "/about-the-firm/ryan-franceschina#person"}],
@@ -258,8 +273,18 @@ LEGAL_ES = '''<div class="legal" lang="es">
 <p>La información de este sitio web es solo de carácter general y no constituye asesoría legal. Ver este sitio o comunicarse con la firma no crea una relación abogado-cliente. Los resultados anteriores no garantizan resultados futuros.</p>
 </div>'''
 
+FOOTER_EXEMPT = FOOTER.split('<div class="ftr-grid">')[0] + '''<div class="ftr-grid">
+<div><a class="brand" href="/"><img src="/assets/img/seal-300.png" alt="" width="44" height="44"><span class="brand-t"><b>GFA LAW, PLLC</b><span>Attorneys-at-Law</span></span></a>
+<p>Grisham Franceschina Attorneys-at-Law, PLLC<br>4970 E. Business 190<br>Temple, TX 76501</p>
+<p><a href="tel:+12544051726">254-405-1726</a> (call or <a href="sms:+12544051726">text</a>)<br><a href="mailto:intake@gfalaw.us">intake@gfalaw.us</a><br>Media: <a href="mailto:press@gfalaw.us">press@gfalaw.us</a></p></div>
+<div><p class="fh">Practice</p><ul><li><a href="/about-the-firm/practice-areas/section-1983-civil-rights-lawsuits">Civil Rights Lawsuits</a></li><li><a href="/about-the-firm/practice-areas/innocent-defense">Criminal Defense</a></li><li><a href="/about-the-firm/practice-areas/firearm-rights-and-expunction">Firearm Rights and Expunction</a></li><li><a href="/about-the-firm/practice-areas/federal-firearm-rights-restoration">Federal Rights Restoration</a></li><li><a href="/about-the-firm/practice-areas">All Practice Areas</a></li></ul></div>
+<div><p class="fh">Attorneys</p><ul><li><a href="/about-the-firm/cj-grisham">CJ Grisham</a></li><li><a href="/about-the-firm/ryan-franceschina">Ryan Franceschina</a></li></ul></div>
+<div><p class="fh">Contact</p><ul><li><a href="/criminal">Criminal Defense Consultation</a></li><li><a href="/civil">Civil Case Review</a></li><li><a href="/contact/contact-gfa-law">Contact the Firm</a></li><li><a href="/payments">Payments</a></li><li><a href="/es">Español</a></li></ul></div>
+</div>
+<div class="legal">''' + FOOTER.split('<div class="legal">',1)[1]
+
 def foot_for(meta):
-    f = expand(FOOTER, meta).replace('YEAR', str(NOW.year))
+    f = expand(FOOTER_EXEMPT if meta.get('exempt') else FOOTER, meta).replace('YEAR', str(NOW.year))
     if meta.get('lang') == 'es':
         f = f.replace('<div class="legal">', LEGAL_ES + '\n<div class="legal">', 1)
         f = f.replace('<nav class="callbar" aria-label="Quick contact">', '<nav class="callbar" aria-label="Contacto rápido" lang="es">')
@@ -404,7 +429,7 @@ def render(meta, body):
 {phone_notice(path)}
 <header class="hdr"><div class="hdr-in">
 <a class="brand" href="/"><img src="/assets/img/seal-300.png" alt="" width="44" height="44"><span class="brand-t"><b>GFA LAW</b><span>Attorneys-at-Law, PLLC</span></span></a>
-<nav class="nav" id="nav" aria-label="Main">{nav_html(path)}</nav>
+<nav class="nav" id="nav" aria-label="Main">{nav_html(path, bool(meta.get("exempt")))}</nav>
 <a class="btn sm hdr-cta" href="/contact/contact-gfa-law#review">Request a Case Review</a>
 <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu"><span></span></button>
 </div></header>
@@ -413,7 +438,7 @@ def render(meta, body):
 </main>
 {foot_for(meta)}
 <script src="/assets/site.js?v={V}" defer></script>
-<script src="/assets/fun.js?v={V}" defer></script>
+{'' if meta.get('exempt') else '<script src="/assets/fun.js?v=' + V + '" defer></script>'}
 </body>
 </html>
 '''

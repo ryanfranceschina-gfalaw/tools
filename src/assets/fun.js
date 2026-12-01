@@ -117,7 +117,7 @@ GFA.fx=function(k){if(!reduce)fx(k)};
 
 /* ---------- the 1791 Hunt ---------- */
 var SEALS=[
- {id:'home',hint:'Every journey starts at home. Look near the bottom of the opening section.'},
+ {id:'home',hint:'Every firm has a home base. Look near the bottom of the opening section of the About the Firm page.'},
  {id:'lost',hint:'Get lost. Visit a page that does not exist.'},
  {id:'term',hint:'Open the case file terminal with the ~ key and find the secret file.'},
  {id:'y1791',hint:'Turn back the clock. Type the year the Bill of Rights was ratified, anywhere on the site.'},
@@ -142,7 +142,7 @@ function sealBtn(id){var b=d.createElement('button');b.type='button';b.className
 GFA.sealBtn=sealBtn;
 var path=location.pathname.replace(/\/+$/,'')||'/';
 function placeIn(sel,id){var el=d.querySelector(sel);if(!el)return;var w=d.createElement('div');w.className='seal-row';w.appendChild(sealBtn(id));el.appendChild(w)}
-if(path==='/'){var hs=d.querySelector('main > section');if(hs){hs.style.position=hs.style.position||'relative';var sp=d.createElement('span');sp.className='seal-spot';sp.appendChild(sealBtn('home'));hs.appendChild(sp)}}
+if(path==='/about-the-firm'){var hs=d.querySelector('main > section');if(hs){hs.style.position=hs.style.position||'relative';var sp=d.createElement('span');sp.className='seal-spot';sp.appendChild(sealBtn('home'));hs.appendChild(sp)}}
 if(path==='/resources/know-your-rights')placeIn('main > section:nth-of-type(2) .wrap','kyr');
 if(path==='/videos')placeIn('main > section:last-of-type .wrap','video');
 d.querySelectorAll('[data-seal-slot]').forEach(function(s){s.appendChild(sealBtn(s.getAttribute('data-seal-slot')))});
