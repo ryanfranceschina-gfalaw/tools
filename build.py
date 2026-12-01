@@ -70,6 +70,7 @@ NAV = [
    ('Written Legal Review', '/legal-review', 'Written analysis, no meeting', 0)]),
  ('Free Tools', [('Gun Travel Guide', '/resources/gun-travel-guide', 'Carry laws on your route', 0),
    ('Gun Bill Tracker', '/resources/gun-bill-tracker', 'Firearm bills in Texas, Congress and Maryland', 0),
+   ('Daily Game', '/daily-game', 'Founding-era puzzles, new every day', 0),
    ('Know Your Rights', '/resources/know-your-rights', 'Plain-English guides to Texas law', 0),
    ('Record Clearing Checker', '/tools/record-clearing-checker', 'Expunction or nondisclosure?', 0),
    ('Section 1983 Lawsuits Explained', '/learn/42-usc-1983', '', 1),
