@@ -1,0 +1,133 @@
+path: /tools/texas-public-records-request
+title: Texas Public Records Request Letter Generator | Body Camera, 911 and Police Reports | GFA LAW, PLLC
+desc: Free tool: write a Texas Public Information Act request for body camera video, dash camera video, 911 calls and police reports in minutes, with the details the law requires and the deadlines agencies must meet.
+short: Public Records Request Generator
+ld: [{"@type":"WebApplication","name":"Texas Public Records Request Letter Generator","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://www.gfalaw.us/#firm"}}]
+---
+<style>
+.rr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:30px;align-items:start}
+@media(max-width:980px){.rr{grid-template-columns:1fr}}
+.rr form{display:grid;gap:14px;min-width:0}
+.rr fieldset{border:1px solid var(--line);border-radius:14px;padding:14px 16px 16px;margin:0;display:grid;gap:12px;min-width:0}
+.rr legend{font:700 13px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--gold2);padding:0 6px}
+.rr label{display:grid;gap:5px;font-size:14.5px;font-weight:600}
+.rr label small{font-weight:400;color:var(--dim)}
+.rr input,.rr select,.rr textarea{font:inherit;font-weight:400;padding:9px 11px;border-radius:9px;border:1px solid var(--line);background:rgba(0,0,0,.22);color:inherit;width:100%;box-sizing:border-box}
+.rr .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:520px){.rr .two{grid-template-columns:1fr}}
+.rr .checks{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px}@media(max-width:520px){.rr .checks{grid-template-columns:1fr}}
+.rr .checks label{display:flex;gap:8px;align-items:flex-start;font-weight:500}
+.rr .checks input{width:auto;margin-top:4px}
+.rr-out{position:sticky;top:calc(var(--hdr) + 14px);min-width:0}
+.rr-letter{background:#fbf8f0;color:#1d2a1b;border-radius:12px;padding:22px 24px;font:14.5px/1.55 Georgia,"Times New Roman",serif;white-space:pre-wrap;word-wrap:break-word;max-height:70vh;overflow:auto;box-shadow:0 14px 36px rgba(0,0,0,.35)}
+.rr-warn{border-left:4px solid var(--gold);padding:10px 14px;margin:12px 0 0;font-size:14.5px;background:rgba(201,165,75,.08);border-radius:0 10px 10px 0}
+.rr-warn[hidden]{display:none}
+.rr-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+@media print{body *{visibility:hidden!important}.rr-letter,.rr-letter *{visibility:visible!important}.rr-letter{position:absolute;left:0;top:0;max-height:none;box-shadow:none;width:100%}}
+</style>
+<section class="phero"><div class="wrap">{{crumbs}}
+<p class="eyebrow">Free Tool &middot; Texas Public Information Act</p><h1>Texas Public Records Request Generator</h1>
+<p class="lede">Get the body camera video, dash camera video, 911 call or police report from your encounter. Fill in what you know, and this tool writes a request letter under the Texas Public Information Act with the details the law requires. Nothing you type leaves your device.</p>
+</div></section>
+<section class="sec"><div class="wrap">
+<div class="rr">
+<form id="rrf" autocomplete="on" onsubmit="return false">
+<fieldset><legend>The agency</legend>
+<label>Agency name<input id="ag" placeholder="Temple Police Department"></label>
+<label>Where to send it <small>Use the agency's designated public information email or mailing address, usually on its website or open records page.</small><input id="agaddr" placeholder="openrecords@example.gov or mailing address"></label>
+</fieldset>
+<fieldset><legend>What you want</legend>
+<div class="checks" id="types">
+<label><input type="checkbox" value="bwc" checked> Body camera video</label>
+<label><input type="checkbox" value="dash"> Dash camera video</label>
+<label><input type="checkbox" value="911"> 911 call audio</label>
+<label><input type="checkbox" value="cad"> Dispatch (CAD) logs and radio traffic</label>
+<label><input type="checkbox" value="report" checked> Incident or offense report</label>
+<label><input type="checkbox" value="arrest"> Arrest report and booking records</label>
+<label><input type="checkbox" value="photos"> Photos taken by officers</label>
+<label><input type="checkbox" value="force"> Use-of-force reports</label>
+<label><input type="checkbox" value="citation"> Citations and warnings issued</label>
+<label><input type="checkbox" value="policy"> Agency policy on the subject</label>
+</div>
+<label>Policy subject <small>Only if you checked agency policy.</small><input id="pol" placeholder="for example, recording by the public, use of force, vehicle pursuits"></label>
+</fieldset>
+<fieldset><legend>The incident</legend>
+<div class="two"><label>Date<input id="dt" type="date"></label><label>Approximate time<input id="tm" type="time"></label></div>
+<label>Specific location<input id="loc" placeholder="Street address, intersection or business name, city"></label>
+<label>People recorded or involved <small>Your name and anyone else you know was there. Body camera requests must name at least one person.</small><input id="ppl" placeholder="Your name; officer names if known"></label>
+<div class="two"><label>Case, report or citation number<input id="cn" placeholder="If you have one"></label><label>Officers or badge numbers<input id="off" placeholder="If known"></label></div>
+<label>Short description <small>Optional. One sentence is enough.</small><input id="desc" placeholder="Traffic stop of a gray pickup on Loop 363"></label>
+</fieldset>
+<fieldset><legend>You</legend>
+<label>Your full name<input id="nm" autocomplete="name"></label>
+<div class="two"><label>Email<input id="em" type="email" autocomplete="email"></label><label>Phone <small>Optional</small><input id="ph" autocomplete="tel"></label></div>
+<label>Mailing address <small>Optional; the agency needs an email, mailing or fax address to send a cost estimate.</small><input id="ad" autocomplete="street-address"></label>
+<label>How you want the records<select id="fmt"><option value="e">Electronic copies by email or download link</option><option value="m">Copies by mail</option><option value="i">Inspection in person</option></select></label>
+</fieldset>
+</form>
+<div class="rr-out">
+<h2 style="margin-top:0">Your request letter</h2>
+<div class="rr-letter" id="letter" aria-live="polite"></div>
+<p class="rr-warn" id="warn" hidden></p>
+<div class="rr-btns"><button type="button" class="btn" id="cp">Copy the letter</button><button type="button" class="btn ghost" id="dl">Download as a text file</button><button type="button" class="btn ghost" onclick="window.print()">Print</button></div>
+<p class="sm" style="margin-top:12px">Keep a copy of what you sent and the date you sent it. The agency's deadlines run in business days from the day it receives your request.</p>
+</div>
+</div>
+</div></section>
+<section class="sec alt"><div class="wrap layout"><article class="prose">
+<h2>How a Texas records request works</h2>
+<ul>
+<li><b>Put it in writing and send it the right way.</b> A request may be made by U.S. mail, email, hand delivery, or another method the agency approves, such as an online portal. If the agency has designated one email and one mailing address for requests, use them (Gov't Code 552.234).</li>
+<li><b>You do not have to say why.</b> The agency may ask you to clarify or narrow a request, but it may not ask why you want the records (Gov't Code 552.222). If it asks you to clarify in writing, answer; a request is treated as withdrawn if you do not respond within 61 days.</li>
+<li><b>Records must be produced promptly.</b> If the agency cannot produce them within 10 business days, it must tell you that in writing and set a date and hour within a reasonable time when they will be available (Gov't Code 552.221).</li>
+<li><b>To withhold anything, the agency must ask the Attorney General.</b> It must request a ruling and tell you so within 10 business days, then send its arguments to the Attorney General, with a copy to you, within 15 business days. If it misses those steps, the records are presumed public and must be released unless there is a compelling reason to withhold them (Gov't Code 552.301, 552.302).</li>
+<li><b>Body camera video has special rules.</b> The request must include the date and approximate time of the recording, the specific location, and the name of at least one person known to be in it. Missing an item does not stop you from asking again. The agency has 20 business days to ask for a ruling and respond, and 25 business days for its later submissions (Code Crim. Proc. arts. 2B.0112, 2B.0113).</li>
+<li><b>Pending cases.</b> Police can withhold some records if releasing them would interfere with an investigation or prosecution, or for investigations that did not end in a conviction or deferred adjudication. Even then, basic information about an arrested person, an arrest or a crime must be released (Gov't Code 552.108). If you are a defendant, your lawyer can usually get the evidence through discovery in the criminal case.</li>
+<li><b>Costs.</b> If copies will cost more than $40, the agency must send a written, itemized estimate first. You then have 10 business days to accept it, narrow the request or file a complaint, or the request is treated as withdrawn (Gov't Code 552.2615).</li>
+<li><b>Business days</b> do not include weekends or national and state holidays (Gov't Code 552.0031).</li>
+</ul>
+<h2>When to call a lawyer</h2>
+<p>If the video shows an unlawful stop, arrest or use of force, preserve it right away; agencies keep some recordings only for limited periods. Read <a href="/resources/know-your-rights/what-to-do-after-an-unlawful-arrest">what to do after an unlawful arrest</a>, and look up your charge in our <a href="/resources/texas-criminal-charges">Texas criminal charge guides</a>.</p>
+<p class="sm">Sources: Tex. Gov't Code 552.0031, 552.108, 552.221, 552.222, 552.234, 552.2615, 552.301, 552.302; Tex. Code Crim. Proc. arts. 2B.0112, 2B.0113. Reviewed December 2026. This tool is general information, not legal advice, and using it does not create an attorney-client relationship. Nothing you enter is sent to GFA LAW or stored.</p>
+</article>
+{{side:practice}}
+</div></section>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var L={bwc:'All body-worn camera recordings',dash:'All dash camera (in-car video) recordings',"911":'All 911 call audio recordings and call records',cad:'Computer-aided dispatch (CAD) logs, call notes and radio traffic recordings',report:'The incident or offense report, including any supplements and narratives',arrest:'The arrest report, booking records and booking photograph',photos:'All photographs taken by officers',force:'Any use-of-force or response-to-resistance reports',citation:'All citations and warnings issued',policy:'The agency\'s current written policy on '};
+function fd(s){if(!s)return'';var p=s.split('-');var m=['January','February','March','April','May','June','July','August','September','October','November','December'];return m[+p[1]-1]+' '+(+p[2])+', '+p[0]}
+function ft(s){if(!s)return'';var p=s.split(':'),h=+p[0],ap=h>=12?'p.m.':'a.m.';h=h%12||12;return h+':'+p[1]+' '+ap}
+function today(){var d=new Date();return fd(d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2))}
+function v(id){return ($(id).value||'').trim()}
+function build(){
+ var types=[].slice.call(document.querySelectorAll('#types input:checked')).map(function(c){return c.value});
+ var ag=v('ag')||'[Agency name]',nm=v('nm')||'[Your name]',dt=fd(v('dt'))||'[date]',tm=ft(v('tm')),loc=v('loc')||'[specific location]',ppl=v('ppl');
+ var items=types.map(function(t,i){return '  '+(i+1)+'. '+(t==='policy'?L.policy+(v('pol')||'[subject]')+'.':L[t]+(t==='policy'?'':' relating to the incident described below.'))});
+ var inc=['  Date: '+dt,'  Approximate time: '+(tm||'[approximate time]'),'  Location: '+loc,'  People recorded or involved: '+(ppl||'[name at least one person]')];
+ if(v('cn'))inc.push('  Case, report or citation number: '+v('cn'));
+ if(v('off'))inc.push('  Officers or badge numbers: '+v('off'));
+ if(v('desc'))inc.push('  Description: '+v('desc'));
+ var fmt={e:'Please provide electronic copies by email or a download link. If any records are available only on paper, please scan them if possible.',m:'Please mail copies to the address below.',i:'I would like to inspect the records in person. Please let me know when they will be available.'}[$('fmt').value];
+ var bwc=types.indexOf('bwc')>-1;
+ var t=[];
+ t.push(today(),'',ag,'Attn: Officer for Public Information',v('agaddr')||'[designated email or mailing address]','','Re: Public Information Act request','','Dear Officer for Public Information:','');
+ t.push('Under the Texas Public Information Act, Chapter 552 of the Texas Government Code, I request copies of the following records:','');
+ t=t.concat(items.length?items:['  [check at least one type of record]']);
+ t.push('','The incident:');t=t.concat(inc);
+ if(bwc)t.push('','For the body-worn camera recordings, this request includes the date and approximate time of the recording, the specific location where it occurred, and the name of at least one person known to be a subject of the recording, as required by Article 2B.0112 of the Texas Code of Criminal Procedure.');
+ t.push('',fmt,'','If you intend to withhold any of this information, please release all portions that are not excepted, including the basic information about any arrested person, arrest or crime described in Section 552.108(c), and tell me which exceptions you are claiming. If the cost of copies will exceed $40, please send me the itemized estimate required by Section 552.2615 before proceeding.','');
+ t.push('Thank you for your help. Please contact me if you have questions or need clarification.','','Sincerely,','',nm);
+ if(v('em'))t.push(v('em'));if(v('ph'))t.push(v('ph'));if(v('ad'))t.push(v('ad'));
+ $('letter').textContent=t.join('\n');
+ var w=[];
+ if(bwc&&(!v('dt')||!v('tm')||!v('loc')||!ppl))w.push('A body camera request must include the date, approximate time, specific location and the name of at least one person in the recording.');
+ if(!v('agaddr'))w.push('Find the agency\'s designated public information email or mailing address before you send this.');
+ $('warn').hidden=!w.length;$('warn').textContent=w.join(' ');
+}
+document.getElementById('rrf').addEventListener('input',build);document.getElementById('rrf').addEventListener('change',build);build();
+$('cp').onclick=function(){var b=this,t=$('letter').textContent;function ok(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy the letter'},1800)}
+ if(navigator.clipboard)navigator.clipboard.writeText(t).then(ok,function(){var r=document.createRange();r.selectNodeContents($('letter'));var s=getSelection();s.removeAllRanges();s.addRange(r)});};
+$('dl').onclick=function(){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([$('letter').textContent],{type:'text/plain'}));a.download='public-information-request.txt';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500)};
+})();
+</script>
+{{band}}

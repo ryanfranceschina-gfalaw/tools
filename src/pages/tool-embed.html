@@ -1,0 +1,66 @@
+path: /resources/embed-our-tools
+title: Free Gun Law Widgets for Your Website | GFA LAW, PLLC
+desc: Put the GFA LAW Gun Bill Tracker or a state-by-state carry law lookup on your range, club, store or organization website for free. Copy one line of code.
+short: Free Widgets for Your Website
+---
+<style>
+.emb-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;align-items:start}
+@media(max-width:900px){.emb-grid{grid-template-columns:1fr}}
+.emb-card{min-width:0}
+.emb-card iframe{width:100%;border:1px solid var(--line);border-radius:12px;background:#fbf8f0;display:block}
+.emb-code{position:relative;margin:12px 0 0}
+.emb-code textarea{width:100%;min-height:86px;font:12.5px/1.45 ui-monospace,Menlo,Consolas,monospace;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:rgba(0,0,0,.25);color:inherit;resize:vertical;box-sizing:border-box}
+.emb-opts{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0 0;font-size:14.5px}
+.emb-opts select{font:inherit;padding:6px 9px;border-radius:8px}
+</style>
+<section class="phero"><div class="wrap">{{crumbs}}
+<p class="eyebrow">Free Tools &middot; For Your Website</p><h1>Put Our Gun Law Tools on Your Site</h1>
+<p class="lede">Ranges, gun shops, clubs, schools, newsrooms and advocacy groups can show the newest firearm bills or a state-by-state carry law lookup on their own websites for free. Copy one line of code. The widgets update automatically whenever our tools do.</p>
+</div></section>
+<section class="sec"><div class="wrap">
+<div class="emb-grid">
+<div class="emb-card">
+<h2>Newest Gun Bills</h2>
+<p>The latest firearm bills filed in the Texas Legislature, Congress or Maryland, each marked pro-gun or anti-gun with its status, linking to the official text. No commentary.</p>
+<iframe id="pv-bills" src="/widgets/gun-bills/" title="Newest gun bills" height="560" loading="lazy"></iframe>
+<div class="emb-opts"><label>Start on <select id="o-j"><option value="TX">Texas</option><option value="US">Congress</option><option value="MD">Maryland</option></select></label>
+<label>Show <select id="o-n"><option>5</option><option selected>8</option><option>12</option></select> bills</label></div>
+<div class="emb-code"><label class="vh" for="c-bills">Code for the gun bills widget</label><textarea id="c-bills" readonly></textarea>
+<button type="button" class="btn sm" data-copy="c-bills">Copy the code</button></div>
+</div>
+<div class="emb-card">
+<h2>Carry Laws by State</h2>
+<p>Visitors pick a state and see its permitless carry rule, which out-of-state permits it honors, vehicle rules and whether you must tell an officer, with a link to the full rules and sources.</p>
+<iframe id="pv-carry" src="/widgets/carry-laws/" title="Carry laws by state" height="560" loading="lazy"></iframe>
+<div class="emb-opts"><label>Start on <select id="o-s"></select></label></div>
+<div class="emb-code"><label class="vh" for="c-carry">Code for the carry laws widget</label><textarea id="c-carry" readonly></textarea>
+<button type="button" class="btn sm" data-copy="c-carry">Copy the code</button></div>
+</div>
+</div>
+<div class="prose" style="max-width:780px;margin:44px auto 0">
+<h2>How to add a widget</h2>
+<ol>
+<li>Choose the options above and copy the code.</li>
+<li>Paste it into an HTML or "embed" block on your page. It works in WordPress, Squarespace, Wix, Shopify, Google Sites and most other site builders.</li>
+<li>That is it. The widget updates itself; you never need to change the code.</li>
+</ol>
+<p>The widgets are free and contain no ads or tracking. Please keep the credit link at the bottom of each widget. Want something different, such as a print handout? Use our free <a href="/resources/know-your-rights/wallet-card">know-your-rights wallet card</a>, or email <a href="mailto:info@gfalaw.us">info@gfalaw.us</a>.</p>
+<p class="sm">The widgets show general information, not legal advice. Laws change; each widget links to the full tool, its sources and the date it was last reviewed.</p>
+</div>
+</div></section>
+<script>
+(function(){var B='https://www.gfalaw.us';
+var states=[["AL","Alabama"],["AK","Alaska"],["AZ","Arizona"],["AR","Arkansas"],["CA","California"],["CO","Colorado"],["CT","Connecticut"],["DE","Delaware"],["DC","District of Columbia"],["FL","Florida"],["GA","Georgia"],["HI","Hawaii"],["ID","Idaho"],["IL","Illinois"],["IN","Indiana"],["IA","Iowa"],["KS","Kansas"],["KY","Kentucky"],["LA","Louisiana"],["ME","Maine"],["MD","Maryland"],["MA","Massachusetts"],["MI","Michigan"],["MN","Minnesota"],["MS","Mississippi"],["MO","Missouri"],["MT","Montana"],["NE","Nebraska"],["NV","Nevada"],["NH","New Hampshire"],["NJ","New Jersey"],["NM","New Mexico"],["NY","New York"],["NC","North Carolina"],["ND","North Dakota"],["OH","Ohio"],["OK","Oklahoma"],["OR","Oregon"],["PA","Pennsylvania"],["RI","Rhode Island"],["SC","South Carolina"],["SD","South Dakota"],["TN","Tennessee"],["TX","Texas"],["UT","Utah"],["VT","Vermont"],["VA","Virginia"],["WA","Washington"],["WV","West Virginia"],["WI","Wisconsin"],["WY","Wyoming"]];
+var os=document.getElementById('o-s');states.forEach(function(s){var o=document.createElement('option');o.value=s[0];o.textContent=s[1];if(s[0]==='TX')o.selected=true;os.appendChild(o)});
+function code(path,title){return '<iframe src="'+B+path+'" title="'+title+'" width="100%" height="560" style="border:0;max-width:760px" loading="lazy"></iframe>'}
+function upd(){var j=document.getElementById('o-j').value,n=document.getElementById('o-n').value,s=os.value;
+var pb='/widgets/gun-bills/?j='+j+'&n='+n,pc='/widgets/carry-laws/?state='+s;
+document.getElementById('c-bills').value=code(pb,'Newest gun bills from the GFA LAW Gun Bill Tracker');
+document.getElementById('c-carry').value=code(pc,'Carry laws by state from the GFA LAW Gun Travel Guide');
+var a=document.getElementById('pv-bills'),b=document.getElementById('pv-carry');if(a.getAttribute('src')!==pb)a.setAttribute('src',pb);if(b.getAttribute('src')!==pc)b.setAttribute('src',pc)}
+['o-j','o-n'].forEach(function(id){document.getElementById(id).onchange=upd});os.onchange=upd;upd();
+document.querySelectorAll('[data-copy]').forEach(function(btn){btn.onclick=function(){var t=document.getElementById(btn.dataset.copy);
+function ok(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy the code'},1800)}
+if(navigator.clipboard){navigator.clipboard.writeText(t.value).then(ok,function(){t.select();try{document.execCommand('copy');ok()}catch(e){}})}else{t.select();try{document.execCommand('copy');ok()}catch(e){}}}})})();
+</script>
+{{band}}

@@ -1,0 +1,93 @@
+"""Embeddable widgets other websites can place in an iframe.
+
+/widgets/gun-bills/   newest firearm bills (Texas 90th Legislature by default; ?j=US or ?j=MD)
+/widgets/carry-laws/  pick a state, see its carry rules from the Gun Travel Guide data
+
+Both pages are noindex, have no advertising content and link back to the full tools.
+Built from the same data files as the tools, so they update whenever the site is rebuilt.
+"""
+import json, os, re, html
+
+SITE = 'https://www.gfalaw.us'
+
+CSS = '''
+:root{--bg:#fbf8f0;--fg:#1d2a1b;--dim:#5d6657;--line:#e3d9bf;--gold:#9a7a26;--pro:#1f6b3a;--anti:#9b2c22;--card:#fff}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1a12;--fg:#efe9d8;--dim:#b3b9a8;--line:#2c3a2c;--gold:#d8b45a;--pro:#6fcf8f;--anti:#f08a7e;--card:#16241a}}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.45 -apple-system,Segoe UI,Roboto,Inter,Arial,sans-serif}
+.w{padding:14px 16px 10px;max-width:760px;margin:0 auto}
+h1{font:700 18px/1.25 Georgia,"Times New Roman",serif;margin:0 0 2px}
+.sub{color:var(--dim);font-size:13px;margin:0 0 10px}
+a{color:var(--gold)}
+.ft{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:10px;padding-top:8px;font-size:12.5px;color:var(--dim)}
+.ft a{font-weight:700;text-decoration:none}
+'''
+
+def page(title, body, script):
+    return ('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
+            '<meta name="robots" content="noindex"><title>%s</title><style>%s</style></head><body>%s<script>%s</script></body></html>') % (
+            html.escape(title), CSS, body, script)
+
+def gun_bills(src, out, lean_map, excl, bill_tab):
+    p = os.path.join(src, 'data', 'gun-bills.json')
+    D = json.load(open(p)) if os.path.exists(p) else {'bills': []}
+    rows = []
+    for b in D.get('bills', []):
+        if b['id'] in excl: continue
+        tab = bill_tab(b)
+        if tab == 'TX25': continue
+        rows.append({'j': tab, 'n': b['number'], 't': b['title'], 's': b.get('status', ''), 'l': lean_map.get(b['id'], b.get('lean', '')),
+                     'f': (b.get('filed') or b.get('lastActionDate') or '')[:10], 'u': SITE + '/resources/gun-bill-tracker/' + b['id']})
+    rows.sort(key=lambda r: r['f'], reverse=True)
+    css = ('.b{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 12px;margin:0 0 8px;display:block;text-decoration:none;color:inherit}'
+           '.b:hover{border-color:var(--gold)}.bh{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:12.5px;color:var(--dim)}'
+           '.bn{font-weight:700;color:var(--fg)}.lean{font-weight:700;font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;padding:1px 7px;border-radius:99px;border:1px solid currentColor}'
+           '.pro{color:var(--pro)}.anti{color:var(--anti)}.neutral,.unsorted{color:var(--dim)}.bt{margin:3px 0 0;font-size:14.5px}'
+           '.tabs{display:flex;gap:6px;margin:0 0 10px;flex-wrap:wrap}.tabs button{font:600 13px inherit;font-family:inherit;padding:5px 10px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer}'
+           '.tabs button[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}')
+    body = ('<style>%s</style><div class="w"><h1 id="h">New Texas Gun Bills</h1><p class="sub" id="s">Newest firearm bills filed for the 2027 Texas session</p>'
+            '<div class="tabs" role="group" aria-label="Legislature"><button type="button" data-j="TX">Texas</button><button type="button" data-j="US">Congress</button><button type="button" data-j="MD">Maryland</button></div>'
+            '<div id="list"></div><div class="ft"><span>Sorted pro-gun or anti-gun. No commentary.</span>'
+            '<a href="%s/resources/gun-bill-tracker" target="_blank" rel="noopener">Texas Gun Bill Tracker by GFA LAW, PLLC</a></div></div>') % (css, SITE)
+    js = ('var B=%s;var LB={pro:"Pro-gun",anti:"Anti-gun",neutral:"Neutral","":"Not yet sorted"};'
+          'var H={TX:["New Texas Gun Bills","Newest firearm bills filed for the 2027 Texas session"],US:["New Federal Gun Bills","Newest firearm bills in the 119th Congress"],MD:["New Maryland Gun Bills","Newest firearm bills in the Maryland General Assembly"]};'
+          'var q=new URLSearchParams(location.search),j=(q.get("j")||"TX").toUpperCase(),n=Math.min(25,Math.max(3,parseInt(q.get("n")||"8",10)||8));if(!H[j])j="TX";'
+          'function e(s){var d=document.createElement("div");d.textContent=s;return d.innerHTML}'
+          'function fd(s){if(!s)return"";var p=s.split("-");return +p[1]+"/"+ +p[2]+"/"+p[0]}'
+          'function draw(){document.getElementById("h").textContent=H[j][0];document.getElementById("s").textContent=H[j][1];'
+          'document.querySelectorAll(".tabs button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.j===j)});'
+          'var r=B.filter(function(x){return x.j===j}).slice(0,n);'
+          'document.getElementById("list").innerHTML=r.length?r.map(function(x){var c=x.l||"unsorted";return \'<a class="b" target="_blank" rel="noopener" href="\'+x.u+\'"><div class="bh"><span class="bn">\'+e(x.n)+\'</span><span class="lean \'+c+\'">\'+LB[x.l||""]+\'</span><span>\'+e(x.s)+(x.f?" &middot; "+fd(x.f):"")+\'</span></div><p class="bt">\'+e(x.t)+\'</p></a>\'}).join(""):"<p>No bills yet.</p>"}'
+          'document.querySelectorAll(".tabs button").forEach(function(b){b.onclick=function(){j=b.dataset.j;draw()}});'
+          'if(q.get("tabs")==="0")document.querySelector(".tabs").hidden=true;draw();') % json.dumps(rows, separators=(',', ':'))
+    d = os.path.join(out, 'widgets', 'gun-bills'); os.makedirs(d, exist_ok=True)
+    open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(page('Gun Bill Tracker widget | GFA LAW, PLLC', body, js))
+
+def carry_laws(src, out):
+    S = json.load(open(os.path.join(src, 'assets', 'travel', 'states.json')))
+    st = {}
+    for c, d in S['states'].items():
+        pc = d.get('pc') or {}
+        st[c] = {'n': d['n'], 'pc': pc.get('t', ''), 'h': d.get('ht', ''), 'v': d.get('vt', ''), 'i': d.get('it', ''),
+                 'd': d.get('v', ''), 'u': SITE + '/resources/gun-travel-guide/' + re.sub(r'[^a-z]+', '-', d['n'].lower()).strip('-')}
+    opts = ''.join('<option value="%s">%s</option>' % (c, html.escape(v['n'])) for c, v in sorted(st.items(), key=lambda x: x[1]['n']))
+    css = ('label{font-weight:700;font-size:13px;display:block;margin:0 0 4px}select{font:inherit;padding:7px 10px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--fg);width:100%;max-width:320px}'
+           '.r{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 13px;margin:12px 0 0}.r h2{font:700 16px Georgia,serif;margin:0 0 6px}'
+           '.r dt{font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.07em;color:var(--gold);margin:8px 0 1px}.r dd{margin:0}')
+    body = ('<style>%s</style><div class="w"><h1>Carry Laws by State</h1><p class="sub">Handgun carry rules for travelers, from the GFA LAW Gun Travel Guide</p>'
+            '<label for="st">Choose a state</label><select id="st">%s</select><div class="r" id="r" aria-live="polite"></div>'
+            '<div class="ft"><span>General information, not legal advice. Laws change.</span><a href="%s/resources/gun-travel-guide" target="_blank" rel="noopener">Plan a route with the Gun Travel Guide by GFA LAW, PLLC</a></div></div>') % (css, opts, SITE)
+    js = ('var S=%s;function e(s){var d=document.createElement("div");d.textContent=s;return d.innerHTML}'
+          'var sel=document.getElementById("st"),q=new URLSearchParams(location.search),c=(q.get("state")||"TX").toUpperCase();if(!S[c])c="TX";sel.value=c;'
+          'function fd(s){if(!s)return"";var p=s.split("-");return +p[1]+"/"+ +p[2]+"/"+p[0]}'
+          'function draw(){var d=S[sel.value],h="<h2>"+e(d.n)+"</h2><dl>";'
+          '[["Carry without a permit",d.pc||"No general permitless carry. Concealed carry needs a permit or license this state honors; open carry and vehicle rules vary, so see the full rules below."],["Out-of-state permits",d.h],["In a vehicle",d.v],["Telling an officer",d.i]].forEach(function(x){if(x[1])h+="<dt>"+x[0]+"</dt><dd>"+e(x[1])+"</dd>"});'
+          'h+="</dl><p style=\\"margin:10px 0 0;font-size:13px\\"><a target=\\"_blank\\" rel=\\"noopener\\" href=\\""+d.u+"\\">Full "+e(d.n)+" rules, places you cannot carry and sources</a>"+(d.d?" &middot; reviewed "+fd(d.d):"")+"</p>";'
+          'document.getElementById("r").innerHTML=h}sel.onchange=draw;draw();') % json.dumps(st, separators=(',', ':'))
+    d = os.path.join(out, 'widgets', 'carry-laws'); os.makedirs(d, exist_ok=True)
+    open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(page('Carry Laws by State widget | GFA LAW, PLLC', body, js))
+
+def build(src, out, bill_tab):
+    cp = os.path.join(src, 'data', 'gun-bills-curated.json')
+    CU = json.load(open(cp)) if os.path.exists(cp) else {}
+    gun_bills(src, out, CU.get('lean', {}), set(CU.get('exclude', [])), bill_tab)
+    carry_laws(src, out)

@@ -72,11 +72,14 @@ NAV = [
    ('Gun Bill Tracker', '/resources/gun-bill-tracker', 'Firearm bills in Texas, Congress and Maryland', 0),
    ('Daily Game', '/daily-game', 'Founding-era puzzles, new every day', 0),
    ('Know Your Rights', '/resources/know-your-rights', 'Plain-English guides to Texas law', 0),
+   ('Texas Criminal Charges', '/resources/texas-criminal-charges', 'Penalties and defenses, charge by charge', 0),
    ('Record Clearing Checker', '/tools/record-clearing-checker', 'Expunction or nondisclosure?', 0),
+   ('Public Records Request', '/tools/texas-public-records-request', 'Get body camera video and police reports', 0),
    ('Section 1983 Lawsuits Explained', '/learn/42-usc-1983', '', 1),
    ('Warrant Requirements', '/learn/warrant-requirements', '', 1),
    ('Pocket Constitution', '/constitution', 'Every article and amendment', 0),
    ('Videos', '/videos', 'Lessons, case updates and testimony', 0),
+   ('Widgets for Your Website', '/resources/embed-our-tools', 'Put our gun law tools on your site', 0),
    ('Search the Site', '/search', 'Find any page, guide or tool', 0)]),
  ('About', [('About the Firm', '/about-the-firm', 'Our partnership and the people behind it', 0),
    ('CJ Grisham', '/about-the-firm/cj-grisham', 'Senior Partner', 0),
@@ -965,6 +968,7 @@ if __name__ == '__main__':
     pages += const_pages(CJ)
     pages.append(vault_page(M))
     pages += bill_pages()
+    import charges; pages += charges.pages()
     tp, t_index, t_upd = travel_pages()
     pages += tp
     TRIVIA_WIDGET = '<p><a class="btn" href="/daily-game">Play today&rsquo;s Daily Game</a></p>'
@@ -1007,6 +1011,7 @@ if __name__ == '__main__':
     os.makedirs(os.path.join(OUT, 'press-releases'), exist_ok=True)
     open(os.path.join(OUT, 'press-releases', 'feed.xml'), 'w', encoding='utf-8').write(feed(R))
     today = NOW.date().isoformat()
+    import widgets; widgets.build(SRC, OUT, bill_tab)
     sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for u in urls:
         loc = SITE + ('/' if u == '/' else u + '/')

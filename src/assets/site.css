@@ -977,3 +977,9 @@ span.gt-chip{cursor:default;opacity:.85}
 #gtPrintRoot .ps-foot{margin-top:6px;padding-top:5px;border-top:1px solid #ccc;font-size:8.5px;color:#555}
 
 #gtPrintRoot{display:none}
+
+/* Texas criminal charge library */
+.cl-lv li{margin-bottom:8px}.cl-r{display:block;font-size:.9em;color:var(--dim)}
+.cl-cta{border:1px solid var(--gold);border-radius:14px;padding:18px 22px;margin:30px 0 22px;background:rgba(201,165,75,.08)}.cl-cta h2{margin-top:0}
+.cl-cat{margin:34px 0 14px}.cl-cat:first-child{margin-top:0}
+.tbl-wrap{overflow-x:auto}.cl-tbl{width:100%;border-collapse:collapse;font-size:15.5px}.cl-tbl th,.cl-tbl td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}.cl-tbl thead th{font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold2)}
