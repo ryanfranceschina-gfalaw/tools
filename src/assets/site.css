@@ -983,3 +983,6 @@ span.gt-chip{cursor:default;opacity:.85}
 .cl-cta{border:1px solid var(--gold);border-radius:14px;padding:18px 22px;margin:30px 0 22px;background:rgba(201,165,75,.08)}.cl-cta h2{margin-top:0}
 .cl-cat{margin:34px 0 14px}.cl-cat:first-child{margin-top:0}
 .tbl-wrap{overflow-x:auto}.cl-tbl{width:100%;border-collapse:collapse;font-size:15.5px}.cl-tbl th,.cl-tbl td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}.cl-tbl thead th{font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold2)}
+
+/* "More" button in the homepage menu */
+.nav>ul>li>a.nav-more{border:1px solid var(--gold2);border-radius:99px;padding:7px 18px;margin-left:4px;color:var(--gold2)}.nav>ul>li>a.nav-more:hover{background:var(--gold2);color:#14301b}@media(max-width:1200px){.nav>ul>li>a.nav-more{display:inline-block;margin:8px 0}}

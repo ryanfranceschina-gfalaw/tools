@@ -137,7 +137,7 @@ NAV = [
    ('Texas Criminal Charges', '/resources/texas-criminal-charges', 'Penalties and defenses, charge by charge', 0),
    ('Public Records Request', '/tools/texas-public-records-request', 'Get body camera video and police reports', 0),
    ('Record Clearing Checker', '/tools/record-clearing-checker', 'Expunction or nondisclosure?', 0),
-   ('All Free Tools', '/tools', 'Videos, the Daily Game, widgets and more', 0)]),
+   ('More', '/tools', 'The Daily Game, 1791 Hunt, videos and everything else', 0)]),
  ('About', [('About the Firm', '/about-the-firm', 'Our partnership and the people behind it', 0),
    ('CJ Grisham', '/about-the-firm/cj-grisham', 'Senior Partner', 0),
    ('Ryan Franceschina', '/about-the-firm/ryan-franceschina', 'Managing Partner', 0),
@@ -166,6 +166,7 @@ NAV_EXEMPT = [
    ('Ryan Franceschina', '/about-the-firm/ryan-franceschina', 'Managing Partner', 0)]),
  ('Contact', [('Criminal Defense Consultation', '/criminal', '$350 initial consultation', 0), ('Civil Case Review', '/civil', '$350 initial review', 0),
    ('Contact the Firm', '/contact/contact-gfa-law', '', 0), ('Payments', '/payments', 'Credit cards accepted', 0), ('Español', '/es', '', 0)]),
+ ('More', '/tools'),
  ('Client Login', 'https://www.mycase.com/login'),
 ]
 TITLES = {}  # path -> short name, for breadcrumbs
@@ -173,7 +174,7 @@ for name, tgt in NAV:
     if isinstance(tgt, str): TITLES[tgt] = name
     else:
         for n, p, _, _ in tgt: TITLES[p] = n
-TITLES.update({'/contact/contact-gfa-law': 'Request a Case Review', '/contact/what-happens-next': 'What Happens Next', '/contact/socials': 'Socials', '/es': 'Español', '/merch': 'Merch', '/daily-game': 'Daily Game', '/videos': 'Videos', '/constitution': 'Pocket Constitution', '/search': 'Search', '/resources/embed-our-tools': 'Widgets for Your Website', '/about-the-firm/david-t-amad-1791-scholarship-application': '1791 Scholarship', '/about-the-firm': 'About the Firm', '/contact': 'Contact', '/press-releases': 'Press Releases', '/tools': 'Free Tools', '/resources': 'Resources'})
+TITLES.update({'/contact/contact-gfa-law': 'Request a Case Review', '/contact/what-happens-next': 'What Happens Next', '/contact/socials': 'Socials', '/es': 'Español', '/merch': 'Merch', '/daily-game': 'Daily Game', '/videos': 'Videos', '/constitution': 'Pocket Constitution', '/search': 'Search', '/resources/embed-our-tools': 'Widgets for Your Website', '/about-the-firm/david-t-amad-1791-scholarship-application': '1791 Scholarship', '/about-the-firm': 'About the Firm', '/contact': 'Contact', '/press-releases': 'Press Releases', '/tools': 'More', '/resources': 'Resources'})
 
 esc = html.escape
 KNOWN = set()
@@ -217,6 +218,7 @@ def nav_html(cur, exempt=False):
             if tgt.startswith('http'):
                 ac = ' class="ext" target="_blank" rel="noopener"'
             hot = ' class="hot"' if tgt == '/resources/gun-bill-tracker' and not exempt else ''
+            if tgt == '/tools': hot = ' class="nav-more"'
             out.append(f'<li><a href="{tgt}"{hot}{ac}>{esc(name)}</a></li>')
         else:
             out.append(f'<li><button type="button" aria-haspopup="true" aria-expanded="false">{esc(name)}{ICON["chev"]}</button><ul class="sub">')
@@ -310,7 +312,7 @@ FOOTER = '''<footer class="ftr"><div class="wrap">
 <p>Grisham Franceschina Attorneys-at-Law, PLLC<br>4970 E. Business 190<br>Temple, TX 76501</p>
 <p><a href="tel:+12544051726">254-405-1726</a> (call or <a href="sms:+12544051726">text</a>)<br><a href="mailto:intake@gfalaw.us">intake@gfalaw.us</a><br>Media: <a href="mailto:press@gfalaw.us">press@gfalaw.us</a></p></div>
 <div><p class="fh">Practice</p><ul><li><a href="/about-the-firm/practice-areas/section-1983-civil-rights-lawsuits">Civil Rights Lawsuits</a></li><li><a href="/about-the-firm/practice-areas/innocent-defense">Innocent Defense</a></li><li><a href="/about-the-firm/practice-areas/firearm-rights-and-expunction">Firearm Rights and Expunction</a></li><li><a href="/about-the-firm/practice-areas/federal-firearm-rights-restoration">Federal Rights Restoration</a></li><li><a href="/about-the-firm/practice-areas">All Practice Areas</a></li></ul></div>
-<div><p class="fh">Firm</p><ul><li><a href="/about-the-firm">About the Firm</a></li><li><a href="/about-the-firm/cj-grisham">CJ Grisham</a></li><li><a href="/about-the-firm/ryan-franceschina">Ryan Franceschina</a></li><li><a href="/results">Our Cases and Coverage</a></li><li><a href="/press-releases">Press Releases</a></li><li><a href="/about-the-firm/david-t-amad-1791-scholarship-application">1791 Scholarship</a></li><li><a href="/tools">Free Tools</a></li><li><a href="/merch">Merch</a></li></ul></div>
+<div><p class="fh">Firm</p><ul><li><a href="/about-the-firm">About the Firm</a></li><li><a href="/about-the-firm/cj-grisham">CJ Grisham</a></li><li><a href="/about-the-firm/ryan-franceschina">Ryan Franceschina</a></li><li><a href="/results">Our Cases and Coverage</a></li><li><a href="/press-releases">Press Releases</a></li><li><a href="/about-the-firm/david-t-amad-1791-scholarship-application">1791 Scholarship</a></li><li><a href="/tools">More</a></li><li><a href="/merch">Merch</a></li></ul></div>
 <div><p class="fh">Get Help</p><ul><li><a href="/contact/contact-gfa-law#review">Request a Case Review</a></li><li><a href="/tools/case-review-finder">Case Review Finder</a></li><li><a href="/contact/what-happens-next">What Happens Next</a></li><li><a href="/payments">Payments</a></li><li><a href="/contact/faq">FAQ</a></li><li><a href="/es">Español</a></li><li><a href="/contact/socials">Socials</a></li><li><a href="/complaints">Complaints</a></li></ul></div>
 </div>
 <div class="legal">
