@@ -23,6 +23,23 @@ schema: CollectionPage
 .mo-c .ic svg{width:22px;height:22px}
 .mo-c b{display:block;font:700 17px/1.25 var(--serif);margin:1px 0 3px}
 .mo-c span{display:block;font-size:14.5px;color:var(--dim);line-height:1.45}
+.mo-live{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin:0 0 8px}
+@media(max-width:900px){.mo-live{grid-template-columns:1fr}}
+.mo-live figure{margin:0;min-width:0}
+.mo-live iframe{width:100%;height:560px;border:1px solid var(--line2);border-radius:14px;background:#fbf8f0;display:block}
+.mo-live figcaption{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:10px 2px 0;font-size:14.5px;color:var(--dim)}
+.mo-live figcaption a{font-weight:700;color:var(--gold2);text-decoration:none}
+.mo-show{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+@media(max-width:900px){.mo-show{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.mo-show{grid-template-columns:1fr}}
+.mo-shot{display:flex;flex-direction:column;min-width:0;border:1px solid var(--line);border-radius:16px;overflow:hidden;text-decoration:none;color:inherit;background:rgba(255,255,255,.02);transition:transform .15s,border-color .15s}
+.mo-shot:hover{transform:translateY(-3px);border-color:var(--gold2)}
+.mo-shot img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:left top;border-bottom:1px solid var(--line)}
+.mo-shot.wide{grid-column:1/-1}
+.mo-shot.wide img{aspect-ratio:auto;max-height:520px;object-fit:cover}
+.mo-shot div{padding:14px 18px 16px}
+.mo-shot b{display:block;font:700 19px/1.25 var(--serif);margin:0 0 4px}
+.mo-shot span{display:block;font-size:14.5px;color:var(--dim);line-height:1.45}
 </style>
 <section class="phero"><div class="wrap">{{crumbs}}
 <p class="eyebrow">More from GFA LAW</p><h1>Play, Learn and Explore</h1>
@@ -34,10 +51,24 @@ schema: CollectionPage
 <a class="mo-big" href="/1791"><span class="tag">Treasure hunt</span><h2>The 1791 Hunt</h2><p>Ten wax seals are hidden across this website. Find them all to earn a certificate and a reward.</p><span class="go">Start hunting &rarr;</span></a>
 </div>
 
-<h2 class="mo-sec">For gun owners</h2>
+<h2 class="mo-sec">Try them right here</h2>
+<div class="mo-live">
+<figure><iframe src="/widgets/gun-bills/?j=TX&amp;n=10" title="Newest Texas gun bills" loading="lazy"></iframe><figcaption><span>The newest gun bills, live from the tracker.</span><a href="/resources/gun-bill-tracker">Open the full tracker &rarr;</a></figcaption></figure>
+<figure><iframe src="/widgets/carry-laws/?state=TX" title="Carry laws by state" loading="lazy"></iframe><figcaption><span>Pick a state to see its carry rules.</span><a href="/resources/gun-travel-guide">Plan a whole route &rarr;</a></figcaption></figure>
+</div>
+
+<h2 class="mo-sec">Explore the tools</h2>
+<div class="mo-show">
+<a class="mo-shot wide" href="/resources/gun-travel-guide"><img src="/assets/img/more/travel.webp" alt="The Gun Travel Guide map of the United States, colored by carry rules" width="1100" height="641" loading="lazy"><div><b>Gun Travel Guide</b><span>Pick a route and see the carry laws in every state you cross, by car, plane or train. Print a one-page trip sheet.</span></div></a>
+<a class="mo-shot" href="/resources/gun-bill-tracker"><img src="/assets/img/more/bills.webp" alt="The Texas Gun Bill Tracker" width="900" height="375" loading="lazy"><div><b>Gun Bill Tracker</b><span>Every firearm bill in the 2027 Texas session, Congress and Maryland, sorted pro-gun or anti-gun.</span></div></a>
+<a class="mo-shot" href="/daily-game"><img src="/assets/img/more/game.webp" alt="The Daily Game: Who Said It?" width="700" height="505" loading="lazy"><div><b>Daily Game</b><span>Who Said It?, Inkwell and Timeline. A new founders puzzle every day.</span></div></a>
+<a class="mo-shot" href="/tools/texas-public-records-request"><img src="/assets/img/more/records.webp" alt="The Public Records Request Generator" width="900" height="420" loading="lazy"><div><b>Public Records Request Generator</b><span>Write a request for body camera video, 911 calls and police reports in minutes.</span></div></a>
+<a class="mo-shot" href="/resources/texas-criminal-charges"><img src="/assets/img/more/charges.webp" alt="Texas Criminal Charges Explained" width="900" height="420" loading="lazy"><div><b>Texas Criminal Charges</b><span>What the State must prove, penalties and defenses, charge by charge.</span></div></a>
+<a class="mo-shot" href="/constitution"><img src="/assets/img/more/constitution.webp" alt="The Pocket Constitution" width="900" height="375" loading="lazy"><div><b>Pocket Constitution</b><span>Every article and all 27 amendments, easy to read on your phone.</span></div></a>
+</div>
+
+<h2 class="mo-sec">Print and share</h2>
 <div class="mo-grid">
-<a class="mo-c" href="/resources/gun-travel-guide"><span class="ic">{{icon:route}}</span><div><b>Gun Travel Guide</b><span>Pick a route and see the carry laws in every state you cross, by car, plane or train.</span></div></a>
-<a class="mo-c" href="/resources/gun-bill-tracker"><span class="ic">{{icon:doc}}</span><div><b>Gun Bill Tracker</b><span>Every firearm bill in the 2027 Texas session, Congress and Maryland, sorted pro-gun or anti-gun.</span></div></a>
 <a class="mo-c" href="/resources/know-your-rights/wallet-card"><span class="ic">{{icon:card}}</span><div><b>Know-Your-Rights Wallet Card</b><span>A free printable card for police stops, including what to say when you are carrying.</span></div></a>
 <a class="mo-c" href="/resources/embed-our-tools"><span class="ic">{{icon:star}}</span><div><b>Widgets for Your Website</b><span>Put the bill tracker or a carry law lookup on your range, club or store website.</span></div></a>
 </div>
@@ -45,15 +76,12 @@ schema: CollectionPage
 <h2 class="mo-sec">Know your rights</h2>
 <div class="mo-grid">
 <a class="mo-c" href="/resources/know-your-rights"><span class="ic">{{icon:shield}}</span><div><b>Know Your Rights Guides</b><span>Police stops, filming police, protests, handguns and what to do after an unlawful arrest.</span></div></a>
-<a class="mo-c" href="/resources/texas-criminal-charges"><span class="ic">{{icon:book}}</span><div><b>Texas Criminal Charges</b><span>What the State must prove, penalties and defenses for common charges.</span></div></a>
-<a class="mo-c" href="/tools/texas-public-records-request"><span class="ic">{{icon:mail}}</span><div><b>Public Records Request Generator</b><span>Ask for body camera video, 911 calls and police reports.</span></div></a>
 <a class="mo-c" href="/tools/record-clearing-checker"><span class="ic">{{icon:quiz}}</span><div><b>Record Clearing Checker</b><span>See whether an expunction or nondisclosure may fit your record.</span></div></a>
 <a class="mo-c" href="/tools/case-review-finder"><span class="ic">{{icon:arrow}}</span><div><b>Case Review Finder</b><span>A few questions to see which kind of review fits your situation.</span></div></a>
 </div>
 
 <h2 class="mo-sec">Learn the law</h2>
 <div class="mo-grid">
-<a class="mo-c" href="/constitution"><span class="ic">{{icon:book}}</span><div><b>Pocket Constitution</b><span>Every article and all 27 amendments, easy to read on your phone.</span></div></a>
 <a class="mo-c" href="/learn/42-usc-1983"><span class="ic">{{icon:shield}}</span><div><b>Section 1983 Lawsuits Explained</b><span>How civil rights lawsuits against officers and governments work.</span></div></a>
 <a class="mo-c" href="/learn/warrant-requirements"><span class="ic">{{icon:doc}}</span><div><b>Warrant Requirements</b><span>When police need a warrant, and the exceptions.</span></div></a>
 </div>

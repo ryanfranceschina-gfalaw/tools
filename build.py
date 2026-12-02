@@ -136,8 +136,7 @@ NAV = [
    ('Know Your Rights', '/resources/know-your-rights', 'Plain-English guides to Texas law', 0),
    ('Texas Criminal Charges', '/resources/texas-criminal-charges', 'Penalties and defenses, charge by charge', 0),
    ('Public Records Request', '/tools/texas-public-records-request', 'Get body camera video and police reports', 0),
-   ('Record Clearing Checker', '/tools/record-clearing-checker', 'Expunction or nondisclosure?', 0),
-   ('More', '/tools', 'The Daily Game, 1791 Hunt, videos and everything else', 0)]),
+   ('Record Clearing Checker', '/tools/record-clearing-checker', 'Expunction or nondisclosure?', 0)]),
  ('About', [('About the Firm', '/about-the-firm', 'Our partnership and the people behind it', 0),
    ('CJ Grisham', '/about-the-firm/cj-grisham', 'Senior Partner', 0),
    ('Ryan Franceschina', '/about-the-firm/ryan-franceschina', 'Managing Partner', 0),
@@ -151,6 +150,7 @@ NAV = [
    ('Client Portal Help', '/portal', 'Documents, messages, payments', 0),
    ('FAQ', '/contact/faq', '', 0),
    ('Complaints', '/complaints', 'GFA HR Department Portal', 0)]),
+ ('More', '/tools'),
  ('Client Login', 'https://www.mycase.com/login'),
 ]
 # Homepage menu: limited to the information Texas Rule 7.05(i) exempts from filing

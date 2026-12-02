@@ -20,9 +20,28 @@ h1{font:700 18px/1.25 Georgia,"Times New Roman",serif;margin:0 0 2px}
 a{color:var(--gold)}
 .ft{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:10px;padding-top:8px;font-size:12.5px;color:var(--dim)}
 .ft a{font-weight:700;text-decoration:none}
+/* GFA LAW branding: green bar with the seal on top, firm credit at the bottom */
+.gb{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 14px;background:linear-gradient(90deg,#0f2416,#1c3b22);border-bottom:3px solid #c9a54b}
+.gb a{display:flex;align-items:center;gap:10px;text-decoration:none;color:#f3e7c2;min-width:0}
+.gb img{width:36px;height:36px;flex:none;border-radius:50%}
+.gb b{display:block;font:700 17px/1 Georgia,"Times New Roman",serif;letter-spacing:.02em;color:#fff}
+.gb i{display:block;font:600 10px/1.3 -apple-system,Segoe UI,Arial,sans-serif;font-style:normal;letter-spacing:.16em;text-transform:uppercase;color:#d8b45a;margin-top:3px}
+.gb .ft2{font:700 10.5px/1 -apple-system,Segoe UI,Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#14301b;background:#d8b45a;padding:5px 9px;border-radius:99px;white-space:nowrap}
+.w{background:radial-gradient(70% 60% at 100% 100%,rgba(201,165,75,.10),transparent 70%)}
+.gc{display:flex;align-items:center;justify-content:center;gap:8px;padding:8px 14px 10px;font-size:11.5px;color:var(--dim);text-align:center}
+.gc img{width:18px;height:18px;border-radius:50%}
+.gc a{color:inherit;font-weight:700;text-decoration:none}
+@media(max-width:360px){.gb .ft2{display:none}}
 '''
 
+BRAND_TOP = ('<div class="gb"><a href="%s/" target="_blank" rel="noopener" aria-label="GFA LAW, PLLC website">'
+             '<img src="%s/assets/img/seal-300.png" alt="GFA LAW seal" width="36" height="36">'
+             '<span><b>GFA LAW</b><i>Attorneys-at-Law, PLLC</i></span></a><span class="ft2">Free tool</span></div>') % (SITE, SITE)
+BRAND_BOTTOM = ('<div class="gc"><img src="%s/assets/img/seal-300.png" alt="" width="18" height="18">'
+                '<span>Provided free by <a href="%s/" target="_blank" rel="noopener">GFA LAW, PLLC</a> &middot; Temple, Texas &middot; gfalaw.us</span></div>') % (SITE, SITE)
+
 def page(title, body, script):
+    body = BRAND_TOP + body + BRAND_BOTTOM
     return ('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
             '<meta name="robots" content="noindex"><title>%s</title><style>%s</style></head><body>%s<script>%s</script></body></html>') % (
             html.escape(title), CSS, body, script)
