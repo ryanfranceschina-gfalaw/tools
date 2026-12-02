@@ -115,6 +115,7 @@ def phone_switch(doc, es=False):
 # (fun.js is not loaded). Games and fun live on the Free Tools pages instead.
 SERIOUS = ('/criminal', '/civil', '/contact', '/pay', '/payments', '/status', '/portal', '/legal-review', '/legal-services',
            '/about-the-firm', '/areas-we-serve', '/resources/texas-criminal-charges', '/resources/know-your-rights',
+           '/resources/what-happens-if', '/resources/do-i-have-a-case',
            '/tools/case-review-finder', '/tools/record-clearing-checker', '/tools/texas-public-records-request',
            '/tools/restore-my-rights', '/not-a-fit', '/complaints', '/es', '/results', '/press-releases', '/learn',
            '/privacy-policy', '/faq')
@@ -186,7 +187,7 @@ for name, tgt in NAV:
     if isinstance(tgt, str): TITLES[tgt] = name
     else:
         for n, p, _, _ in tgt: TITLES[p] = n
-TITLES.update({'/contact/contact-gfa-law': 'Request a Case Review', '/contact/what-happens-next': 'What Happens Next', '/contact/socials': 'Socials', '/es': 'Español', '/merch': 'Merch', '/daily-game': 'Daily Game', '/videos': 'Videos', '/constitution': 'Pocket Constitution', '/search': 'Search', '/resources/embed-our-tools': 'Widgets for Your Website', '/about-the-firm/david-t-amad-1791-scholarship-application': '1791 Scholarship', '/about-the-firm': 'About the Firm', '/contact': 'Contact', '/press-releases': 'Press Releases', '/tools': 'More', '/resources': 'Resources'})
+TITLES.update({'/contact/contact-gfa-law': 'Request a Case Review', '/contact/what-happens-next': 'What Happens Next', '/contact/socials': 'Socials', '/es': 'Español', '/merch': 'Merch', '/daily-game': 'Daily Game', '/videos': 'Videos', '/constitution': 'Pocket Constitution', '/search': 'Search', '/resources/embed-our-tools': 'Widgets for Your Website', '/about-the-firm/david-t-amad-1791-scholarship-application': '1791 Scholarship', '/about-the-firm': 'About the Firm', '/contact': 'Contact', '/press-releases': 'Press Releases', '/tools': 'More', '/resources': 'Resources', '/resources/what-happens-if': 'What Happens If'})
 
 esc = html.escape
 KNOWN = set()
@@ -1044,6 +1045,7 @@ if __name__ == '__main__':
     pages.append(vault_page(M))
     pages += bill_pages()
     import charges; pages += charges.pages()
+    import whi; pages += whi.pages()
     tp, t_index, t_upd = travel_pages()
     pages += tp
     TRIVIA_WIDGET = '<p><a class="btn" href="/daily-game">Play today&rsquo;s Daily Game</a></p>'

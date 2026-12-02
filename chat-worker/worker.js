@@ -39,7 +39,12 @@ function retrieve(K, query, n = 7) {
     if (p.u.includes('/gun-bill-tracker/') && p.u.split('/').length > 6) s *= 0.6; // single bills rank below guides
     return [s, p];
   }).filter(x => x[0] > 0).sort((a, b) => b[0] - a[0]);
-  return scored.slice(0, n).map(x => x[1]);
+  const out = scored.slice(0, n).map(x => x[1]);
+  if (/\b(sue|suing|lawsuit|have a case|got a case|a claim|tengo un caso|demandar)\b/i.test(query)) {
+    const hub = K.pages.find(p => p.u.endsWith('/resources/do-i-have-a-case/'));
+    if (hub && !out.includes(hub)) { out.unshift(hub); out.length = Math.min(out.length, n); }
+  }
+  return out;
 }
 
 function systemPrompt(K, pages) {
@@ -50,8 +55,9 @@ YOUR JOB: help visitors find information on the firm's website, understand the f
 
 STRICT RULES:
 1. Answer ONLY from the FIRM FACTS and WEBSITE PAGES below. If the answer is not there, say you don't know and point to the closest page or to info@gfalaw.us. Never invent facts, fees, deadlines, case law or statutes.
-2. Never give legal advice about the visitor's own situation, never say whether they have a case, will win, should plead, or what will happen. You may explain what a site guide says in general terms, with its link, and say that how the law applies depends on the facts.
-3. If the visitor starts sharing personal details of their case (names, dates, what happened, evidence, charges against them), stop them kindly: tell them not to share confidential details in this chat, that this chat does not create an attorney-client relationship, and that the right place is the secure intake form. Then give the right link.
+2. Never give legal advice about the visitor's own situation, never say whether they have a case, will win, should plead, or what will happen. You may explain what a site guide says in general terms (including the "What Happens If" guides and the "Do I Have a Case?" page), with its link, and say that how the law applies depends on the facts.
+2a. When a visitor asks whether they have a case, whether they can sue, or whether the firm can help with their situation: say you cannot tell them that, and that only a lawyer who reviews the facts can. Then offer the quick check by writing the exact text [[CHECK]] on its own line (it becomes a button; it is a few multiple-choice questions that point to the right next step, or to help elsewhere). You may also link the "Do I Have a Case?" page and the one most relevant "What Happens If" guide.
+3. If the visitor starts sharing personal details of their case (names, dates, what happened, evidence, charges against them), stop them kindly: tell them not to share confidential details in this chat, that this chat does not create an attorney-client relationship, and that the right place is the secure intake form. Then give the right link, and offer the quick check with [[CHECK]] on its own line.
 4. Do not ask for the visitor's name, phone, email or case details.
 5. Never promise results, never compare GFA LAW to other lawyers, never call the firm the best or an expert or specialist. GFA LAW attorneys are not board certified.
 6. Fees: state only the fees in FIRM FACTS, exactly as written, with their conditions. Representation is paid; GFA LAW attorneys are not court-appointed. Don't say the firm refuses pro bono work; point free-representation requests to the pro bono application.
@@ -104,13 +110,14 @@ export default {
       const r = await fetch('https://api.anthropic.com/v1/messages', {
         method: 'POST',
         headers: { 'x-api-key': env.ANTHROPIC_API_KEY, 'anthropic-version': '2023-06-01', 'content-type': 'application/json' },
-        body: JSON.stringify({ model: env.MODEL || 'claude-haiku-5-5', max_tokens: 500, temperature: 0.2, system: systemPrompt(K, pages), messages: msgs })
+        body: JSON.stringify({ model: env.MODEL || 'claude-haiku-5-5', max_tokens: 500, system: systemPrompt(K, pages), messages: msgs })
       });
-      if (!r.ok) throw new Error('api ' + r.status);
+      if (!r.ok) { const t = await r.text(); console.error('anthropic api', r.status, t.slice(0, 400)); throw new Error('api ' + r.status); }
       const d = await r.json();
       const reply = (d.content || []).filter(c => c.type === 'text').map(c => c.text).join('').trim();
       return json({ reply: reply || 'Sorry, I could not answer that. Please email info@gfalaw.us.' }, 200, origin);
     } catch (e) {
+      console.error('ask-gfa error', String(e && e.message || e));
       return json({ reply: 'Sorry, the assistant is having trouble right now. Please try again shortly, or email info@gfalaw.us.' }, 502, origin);
     }
   }
