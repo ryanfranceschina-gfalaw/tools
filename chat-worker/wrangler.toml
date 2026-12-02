@@ -1,0 +1,9 @@
+name = "ask-gfa"
+main = "worker.js"
+compatibility_date = "2026-06-01"
+
+[vars]
+MODEL = "claude-haiku-5-5"
+
+# Secret (set in the Cloudflare dashboard: Workers > ask-gfa > Settings > Variables and Secrets):
+#   ANTHROPIC_API_KEY

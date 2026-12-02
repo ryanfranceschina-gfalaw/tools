@@ -48,6 +48,18 @@ ICON = {
  'book': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>',
 }
 
+# ---- Ask GFA chat assistant ----------------------------------------------
+# CHAT_URL is the ask-gfa Cloudflare Worker (chat-worker/). While CHAT_ON is False the
+# assistant appears only on pages with "chat: 1" in their front matter (the test page).
+# Never on the homepage (filing-exempt) or hidden pages.
+CHAT_ON = False
+CHAT_URL = 'https://ask-gfa.ryan-franceschina.workers.dev/'
+
+def chat_tag(meta, path):
+    if meta.get('exempt') or path == '/': return ''
+    if not (meta.get('chat') or (CHAT_ON and not meta.get('hidden') and not meta.get('noindex'))): return ''
+    return ('<script>window.GFA_CHAT={url:%s}</script><script src="/assets/chat/chat.js?v=%s" defer></script>' % (json.dumps(CHAT_URL), V))
+
 # ---- Office phone switch -------------------------------------------------
 # The office line is temporarily not monitored (since 2026-11-30). While PHONE_ON is
 # False: the site-wide notice shows, every Call/Text button becomes an email button,
@@ -504,6 +516,7 @@ def render(meta, body):
 {foot_for(meta)}
 <script src="/assets/site.js?v={V}" defer></script>
 {'' if (meta.get('exempt') or serious(path)) else '<script src="/assets/fun.js?v=' + V + '" defer></script>'}
+{chat_tag(meta, path)}
 </body>
 </html>
 '''
@@ -1074,6 +1087,21 @@ if __name__ == '__main__':
     open(os.path.join(OUT, 'press-releases', 'feed.xml'), 'w', encoding='utf-8').write(feed(R))
     today = NOW.date().isoformat()
     import widgets; widgets.build(SRC, OUT, bill_tab)
+    import chatkb
+    firm = ("GFA LAW, PLLC (Grisham Franceschina Attorneys-at-Law, PLLC). Office: 4970 E. Business 190, Temple, TX 76501. "
+            "Attorneys: CJ Grisham (Senior Partner; licensed in Texas; admitted to all four U.S. District Courts in Texas and the Fifth Circuit) and "
+            "Ryan Franceschina (Managing Partner; licensed in Texas and Maryland; admitted to the Northern and Eastern Districts of Texas). Not board certified. "
+            "Practice areas: civil rights lawsuits (Section 1983, police misconduct), First Amendment, Second Amendment and firearm rights, criminal defense, record clearing (expunction and nondisclosure), federal firearm rights restoration. "
+            "Email: info@gfalaw.us (intake questions: intake@gfalaw.us; media: press@gfalaw.us). "
+            + ("Phone: 254-405-1726 (call or text). " if PHONE_ON else "The office phone line (254-405-1726), including texts, is not being monitored right now; email info@gfalaw.us instead. ")
+            + "CRIMINAL CASES (Texas only): start with a detailed criminal intake at https://www.gfalaw.us/criminal/ and a $350 consultation with an attorney (paid at https://www.gfalaw.us/pay/criminal/; held in trust and earned when the consultation is held; refunded in full if the firm cannot take the matter). "
+            "Criminal defense starts at $4,000 for misdemeanors and $7,500 for felonies, for payment by check, cash or Zelle; card payments and payment plans cost more; cases more than about an hour from Temple include a travel fee; the exact fee is set in a written engagement agreement. "
+            "These starting fees were posted December 1, 2026 and are honored for engagements signed through February 28, 2027. Record clearing, Class C citations and appeals are quoted after the consultation. "
+            "CIVIL MATTERS (police, free speech, government, firearms, employment, general; Texas or Maryland): start with a $350 Written Legal Review at https://www.gfalaw.us/civil/ : an attorney reviews the request and answers in writing, no meeting required. "
+            "Representation is paid and GFA LAW attorneys are not court-appointed counsel. People asking for free representation can use the separate pro bono application (linked on https://www.gfalaw.us/civil/#free); pro bono places are limited and a response is not promised. People who need a court-appointed attorney should ask the court or the magistrate. "
+            "Submitting a form or paying a fee does not create an attorney-client relationship; only a signed engagement agreement does. Matters the firm refers out: https://www.gfalaw.us/not-a-fit/ . Review status: https://www.gfalaw.us/status/ . Payments: https://www.gfalaw.us/payments/ . "
+            "Free tools and guides: https://www.gfalaw.us/tools/ (Gun Travel Guide, Gun Bill Tracker, Know Your Rights, Texas Criminal Charges, Public Records Request Generator, Record Clearing Checker, Daily Game).")
+    chatkb.build(OUT, firm)
     for fn in os.listdir(os.path.join(SRC, 'static')):
         if fn.endswith('.html'):
             fp = os.path.join(OUT, fn)
