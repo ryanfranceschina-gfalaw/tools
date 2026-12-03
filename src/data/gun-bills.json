@@ -1,15 +1,37 @@
 {
- "updated": "2026-12-02T07:05Z",
+ "updated": "2026-12-03T11:47Z",
  "sourcesOk": {
   "TX": true,
   "US": true,
   "MD": true
  },
- "count": 322,
+ "count": 323,
  "unsorted": [
+  "tx-90r-hb1356",
   "us-119-s5826"
  ],
  "bills": [
+  {
+   "id": "tx-90r-hb1356",
+   "juris": "TX",
+   "jurisName": "Texas",
+   "session": "90th Legislature, Regular Session",
+   "legSession": "90R",
+   "number": "HB 1356",
+   "title": "Relating to prohibiting minors from entering firearm retail establishments without their parents or legal guardians; creating a criminal offense.",
+   "sponsor": "Sethi",
+   "status": "Prefiled",
+   "category": "proposed",
+   "lastAction": "H Filed",
+   "lastActionDate": "2026-12-02",
+   "filed": "2026-12-02",
+   "official": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB1356",
+   "textSource": "https://capitol.texas.gov/tlodocs/90R/billtext/pdf/HB01356I.pdf",
+   "textVersion": "I",
+   "lean": "",
+   "firstSeen": "2026-12-03",
+   "text": "/assets/bills/tx-90r-hb1356-I.pdf"
+  },
   {
    "id": "us-119-s5826",
    "juris": "US",
