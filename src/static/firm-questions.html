@@ -1,0 +1,50 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>GFA LAW | Quick questions</title>
+<style>
+:root{--g:#1f4d3a;--gold:#c9a24a;--ink:#1c1c1c;--mute:#666;--bg:#f4f1ea}
+*{box-sizing:border-box}body{margin:0;font-family:Georgia,'Times New Roman',serif;background:var(--bg);color:var(--ink);font-size:17px;line-height:1.45}
+header{background:var(--g);color:#fff;padding:14px 16px;border-bottom:3px solid var(--gold)}header b{letter-spacing:.06em}header span{display:block;font-size:13px;opacity:.85;font-family:Arial,sans-serif}
+main{max-width:720px;margin:0 auto;padding:14px 14px 110px}
+.case{background:#fff;border:1px solid #ddd6c6;border-left:5px solid var(--g);border-radius:8px;padding:12px 14px;margin:14px 0}
+.case h2{margin:0 0 2px;font-size:19px}.case .ctx{font-family:Arial,sans-serif;font-size:13.5px;color:var(--mute);margin:0 0 8px}
+.q{padding:10px 0;border-top:1px solid #eee}.q p{margin:0 0 7px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}.opts button{font:600 15px Arial,sans-serif;padding:10px 14px;border-radius:22px;border:1.5px solid var(--g);background:#fff;color:var(--g);min-height:44px}
+.opts button.on{background:var(--g);color:#fff}
+input[type=date],input[type=text],textarea{width:100%;font:16px Arial,sans-serif;padding:10px;border:1px solid #bbb;border-radius:6px;background:#fff}textarea{min-height:64px}
+.note{margin-top:7px}.note textarea{min-height:44px}
+.bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:2px solid var(--gold);padding:10px 12px}.bar .w{max-width:720px;margin:0 auto;display:flex;gap:8px;align-items:center}
+.bar span{flex:1;font:13px Arial,sans-serif;color:var(--mute)}.bar button{font:700 15px Arial,sans-serif;padding:12px 16px;border-radius:8px;border:0;background:var(--g);color:#fff;min-height:46px}.bar button.ghost{background:#fff;color:var(--g);border:1.5px solid var(--g)}
+#err{display:none;background:#fff;border:1px solid #c0563f;padding:14px;border-radius:8px;margin-top:20px}
+</style></head><body>
+<header><b>GFA LAW</b><span id="sub">Quick questions</span></header>
+<main><p id="intro" style="font-family:Arial,sans-serif;font-size:14.5px;color:#444"></p><div id="cases"></div>
+<div id="err"><b>This link did not open correctly.</b><br>Ask Ryan to send it again.</div></main>
+<div class="bar"><div class="w"><span id="prog"></span><button class="ghost" id="bCopy">Copy</button><button id="bSend">Send answers</button></div></div>
+<script>
+function b64(s){s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}
+function load(){var h=location.hash.slice(1);if(!h)return Promise.reject();
+ if(h.slice(0,2)==='z.'){if(typeof DecompressionStream==='undefined')return Promise.reject();var ds=new DecompressionStream('deflate-raw'),w=ds.writable.getWriter();w.write(b64(h.slice(2)));w.close();return new Response(ds.readable).text().then(JSON.parse)}
+ return Promise.resolve(JSON.parse(new TextDecoder().decode(b64(h))))}
+var D=null,A={};
+function key(){return 'gfaq-'+D.id}
+function save(){try{localStorage.setItem(key(),JSON.stringify(A))}catch(e){}prog()}
+function all(){var o=[];D.cases.forEach(function(c){c.questions.forEach(function(q){o.push([c,q])})});return o}
+function prog(){var n=all().filter(function(x){return (A[x[1].k]||'').trim()}).length;document.getElementById('prog').textContent=n+' of '+all().length+' answered'}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function render(){document.getElementById('sub').textContent=(D.title||'Quick questions')+(D.due?' | by '+D.due:'');
+ document.getElementById('intro').textContent=D.intro||'Tap an answer for each. Add a note where it helps. Then press Send answers: it opens an email already filled in, and you press send.';
+ var H='';D.cases.forEach(function(c){H+='<div class="case"><h2>'+esc(c.case)+'</h2>'+(c.ctx?'<p class="ctx">'+esc(c.ctx)+'</p>':'');
+  c.questions.forEach(function(q){var t=q.type||'yesno',v=A[q.k]||'';H+='<div class="q"><p>'+esc(q.t)+'</p>';
+   if(t==='yesno'||t==='choice'){var op=t==='yesno'?['Yes','No','Not sure']:q.options;H+='<div class="opts" data-k="'+q.k+'">'+op.map(function(o){return '<button type="button" class="'+(v===o?'on':'')+'">'+esc(o)+'</button>'}).join('')+'</div><div class="note"><textarea data-n="'+q.k+'" placeholder="Note (optional)">'+esc(A[q.k+'__n']||'')+'</textarea></div>'}
+   else if(t==='date'){H+='<input type="date" data-i="'+q.k+'" value="'+esc(v)+'"><div class="note"><textarea data-n="'+q.k+'" placeholder="Note (optional)">'+esc(A[q.k+'__n']||'')+'</textarea></div>'}
+   else if(t==='short'){H+='<input type="text" data-i="'+q.k+'" value="'+esc(v)+'">'}
+   else{H+='<textarea data-i="'+q.k+'">'+esc(v)+'</textarea>'}
+   H+='</div>'});H+='</div>'});
+ document.getElementById('cases').innerHTML=H;prog()}
+document.addEventListener('click',function(e){var b=e.target;if(b.tagName==='BUTTON'&&b.parentNode.classList.contains('opts')){var k=b.parentNode.getAttribute('data-k');A[k]=(A[k]===b.textContent)?'':b.textContent;[].forEach.call(b.parentNode.children,function(x){x.classList.toggle('on',x.textContent===A[k])});save()}});
+document.addEventListener('input',function(e){var t=e.target;if(t.getAttribute('data-i')){A[t.getAttribute('data-i')]=t.value;save()}else if(t.getAttribute('data-n')){A[t.getAttribute('data-n')+'__n']=t.value;save()}});
+function one(s){return String(s||'').replace(/\s*\n+\s*/g,' / ').trim()}
+function text(){var L=['GFA-ANSWERS '+D.id,''];D.cases.forEach(function(c){L.push('== '+c.case+' ==');c.questions.forEach(function(q){var a=one(A[q.k]),n=one(A[q.k+'__n']);L.push('['+q.k+'] '+one(q.t)+' :: '+(a||'(no answer)')+(n?' | Note: '+n:''))});L.push('')});L.push('END');return L.join('\n')}
+document.getElementById('bSend').onclick=function(){var s='[GFA-ANSWERS '+D.id+'] '+(D.title||'Answers');location.href='mailto:'+(D.to||'ryan@gfalaw.us')+'?subject='+encodeURIComponent(s)+'&body='+encodeURIComponent(text())};
+document.getElementById('bCopy').onclick=function(){var b=this,t=text();function ok(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},2500)}if(navigator.clipboard){navigator.clipboard.writeText(t).then(ok,function(){prompt('Copy:',t)})}else{prompt('Copy:',t)}};
+load().then(function(d){D=d;try{A=JSON.parse(localStorage.getItem(key())||'{}')}catch(e){A={}}render()}).catch(function(){document.getElementById('err').style.display='block';document.querySelector('.bar').style.display='none'});
+</script></body></html>
