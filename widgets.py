@@ -2,6 +2,8 @@
 
 /widgets/gun-bills/   newest firearm bills (Texas 90th Legislature by default; ?j=US or ?j=MD)
 /widgets/carry-laws/  pick a state, see its carry rules from the Gun Travel Guide data
+/widgets/gun-travel/  the full Gun Travel Guide (map, route, carry rules) with GFA LAW branding;
+                      reports its height to the host page so the embed code can size the frame
 
 Both pages are noindex, have no advertising content and link back to the full tools.
 Built from the same data files as the tools, so they update whenever the site is rebuilt.
@@ -105,8 +107,35 @@ def carry_laws(src, out):
     d = os.path.join(out, 'widgets', 'carry-laws'); os.makedirs(d, exist_ok=True)
     open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(page('Carry Laws by State widget | GFA LAW, PLLC', body, js))
 
+def gun_travel(src, out):
+    """The whole Gun Travel Guide, framed with GFA LAW branding, for other websites."""
+    import hashlib
+    pg = open(os.path.join(src, 'pages', 'gun-travel-guide.html'), encoding='utf-8').read()
+    a = pg.index('<section class="sec tight gt"><div class="wrap">')
+    b = pg.index('<div class="gt-seo">')
+    tool = pg[a:b] + ('<p class="sm gtw-upd">Data reviewed <span id="gtUpd">weekly</span> against official state sources. '
+                      '<a href="%s/resources/gun-travel-guide" target="_blank" rel="noopener">Open the full guide, FAQs and sources</a></p></div></section>') % SITE
+    ver = hashlib.md5(open(os.path.join(src, 'assets', 'site.css'), 'rb').read() + open(os.path.join(src, 'assets', 'travel', 'travel.js'), 'rb').read()).hexdigest()[:8]
+    css = ('body{background:var(--bg);margin:0}.gb{position:relative;z-index:2}.gtw-head{padding:16px 18px 4px;max-width:1180px;margin:0 auto}'
+           '.gtw-head h1{margin:0;font:700 clamp(22px,3vw,30px)/1.2 var(--serif)}.gtw-head p{margin:4px 0 0;color:var(--dim);font-size:15px}'
+           '.gt.sec{padding-top:14px}.gtw-upd{margin:18px 0 0;color:var(--dim)}.gc{color:var(--dim)}.gc a{color:inherit}'
+           + CSS.split('/* GFA LAW branding')[1].split('\n', 1)[1].replace('.w{background', '.x{background'))
+    js = ('window.GT_SHARE_BASE="%s/resources/gun-travel-guide/";'
+          '(function(){var last=0;function tell(){var h=Math.ceil(document.documentElement.scrollHeight);if(Math.abs(h-last)>4&&window.parent!==window){last=h;'
+          'window.parent.postMessage({gfaWidget:"gun-travel",height:h},"*")}}'
+          'window.addEventListener("load",tell);window.addEventListener("resize",tell);'
+          'if(window.ResizeObserver)new ResizeObserver(tell).observe(document.body);setInterval(tell,1500)})();') % SITE
+    doc = ('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
+           '<meta name="robots" content="noindex"><base target="_blank"><title>Gun Travel Guide | GFA LAW, PLLC</title>'
+           '<link rel="stylesheet" href="/assets/site.css?v=%s"><style>%s</style></head><body>%s'
+           '<div class="gtw-head"><h1><img src="/assets/img/seal-300.png" alt="" width="40" height="40" style="display:inline-block;width:40px;height:40px;vertical-align:-9px;margin-right:10px;border-radius:50%%">Gun Travel Guide <span style="font:600 14px var(--sans);color:var(--gold2)">by GFA LAW</span></h1><p>Pick your license and your route to see the carry, vehicle and magazine laws in every state you cross.</p></div>'
+           '%s%s<script>%s</script><script src="/assets/travel/travel.js?v=%s" defer></script></body></html>') % (ver, css, BRAND_TOP, tool, BRAND_BOTTOM, js, ver)
+    d = os.path.join(out, 'widgets', 'gun-travel'); os.makedirs(d, exist_ok=True)
+    open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(doc)
+
 def build(src, out, bill_tab):
     cp = os.path.join(src, 'data', 'gun-bills-curated.json')
     CU = json.load(open(cp)) if os.path.exists(cp) else {}
     gun_bills(src, out, CU.get('lean', {}), set(CU.get('exclude', [])), bill_tab)
     carry_laws(src, out)
+    gun_travel(src, out)

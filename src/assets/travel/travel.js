@@ -343,7 +343,7 @@
     var g = (gear.h ? '' : 'x') + (gear.r ? 'r' : '') + (gear.m ? 'm' : ''); if (g) q.push('g=' + g);
     if (s.n.length) q.push('n=' + s.n.join('-'));
     if (mode !== 'drive') q.push('m=' + mode);
-    return location.origin + location.pathname + '?' + q.join('&');
+    return (window.GT_SHARE_BASE || location.origin + location.pathname) + '?' + q.join('&');
   }
   function share() {
     var url = shareURL(), msg = $('gtShareMsg');

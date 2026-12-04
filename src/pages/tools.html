@@ -40,12 +40,27 @@ schema: CollectionPage
 .mo-shot div{padding:14px 18px 16px}
 .mo-shot b{display:block;font:700 19px/1.25 var(--serif);margin:0 0 4px}
 .mo-shot span{display:block;font-size:14.5px;color:var(--dim);line-height:1.45}
+.mo-travel{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:0;margin:0 0 30px;border-radius:22px;overflow:hidden;border:2px solid var(--gold2);background:linear-gradient(135deg,rgba(212,175,90,.20),rgba(20,48,27,.35));box-shadow:0 18px 50px rgba(0,0,0,.35)}
+@media(max-width:860px){.mo-travel{grid-template-columns:1fr}}
+.mo-travel .tx{display:flex;flex-direction:column;gap:12px;padding:32px 30px;min-width:0}
+.mo-travel .tag{align-self:flex-start;font:700 11.5px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#14301b;background:var(--gold2);padding:6px 10px;border-radius:99px}
+.mo-travel h2{margin:2px 0 0;font-size:clamp(30px,4vw,44px);line-height:1.1}
+.mo-travel p{margin:0;color:var(--dim);font-size:17px}
+.mo-travel ul{margin:0;padding:0 0 0 20px;color:var(--text);font-size:15.5px}
+.mo-travel .btns{margin-top:auto;padding-top:6px}
+.mo-travel .pic{display:block;min-width:0;background:#0f1a12}
+.mo-travel .pic img{display:block;width:100%;height:100%;object-fit:cover;object-position:left top;min-height:300px}
 </style>
 <section class="phero"><div class="wrap">{{crumbs}}
 <p class="eyebrow">More from GFA LAW</p><h1>Play, Learn and Explore</h1>
 <p class="lede">Games, gun tools, the Constitution, videos, merch and every free guide we have built, all in one place.</p>
 </div></section>
 <section class="sec"><div class="wrap">
+<div class="mo-travel"><div class="tx"><span class="tag">Most used &middot; Free</span><h2>Gun Travel Guide</h2>
+<p>Carrying across state lines? Pick your license and your route on the map and see what every state lets you do.</p>
+<ul><li>Carry, vehicle and magazine rules for all 50 states and D.C.</li><li>Driving, flying, Amtrak, bus and transit</li><li>Checked weekly against official state sources</li></ul>
+<div class="btns"><a class="btn" href="/resources/gun-travel-guide">Plan your trip</a><a class="btn ghost" href="/resources/embed-our-tools#travel">Put it on your website</a></div></div>
+<a class="pic" href="/resources/gun-travel-guide" aria-label="Open the Gun Travel Guide"><img src="/assets/img/more/travel.webp" alt="The Gun Travel Guide map of the United States, colored by carry rules" width="1100" height="641"></a></div>
 <div class="mo-feat">
 <a class="mo-big" href="/daily-game"><span class="tag">New every day</span><h2>The Daily Game</h2><p>Founding-era puzzles: Inkwell, Who Said It? and Timeline. Build your streak and climb the leaderboard.</p><span class="go">Play today's game &rarr;</span></a>
 <a class="mo-big" href="/1791"><span class="tag">Treasure hunt</span><h2>The 1791 Hunt</h2><p>Ten wax seals are hidden across this website. Find them all to earn a certificate and a reward.</p><span class="go">Start hunting &rarr;</span></a>
@@ -59,7 +74,6 @@ schema: CollectionPage
 
 <h2 class="mo-sec">Explore the tools</h2>
 <div class="mo-show">
-<a class="mo-shot wide" href="/resources/gun-travel-guide"><img src="/assets/img/more/travel.webp" alt="The Gun Travel Guide map of the United States, colored by carry rules" width="1100" height="641" loading="lazy"><div><b>Gun Travel Guide</b><span>Pick a route and see the carry laws in every state you cross, by car, plane or train. Print a one-page trip sheet.</span></div></a>
 <a class="mo-shot" href="/resources/gun-bill-tracker"><img src="/assets/img/more/bills.webp" alt="The Texas Gun Bill Tracker" width="900" height="375" loading="lazy"><div><b>Gun Bill Tracker</b><span>Every firearm bill in the 2027 Texas session, Congress and Maryland, sorted pro-gun or anti-gun.</span></div></a>
 <a class="mo-shot" href="/daily-game"><img src="/assets/img/more/game.webp" alt="The Daily Game: Who Said It?" width="700" height="505" loading="lazy"><div><b>Daily Game</b><span>Who Said It?, Inkwell and Timeline. A new founders puzzle every day.</span></div></a>
 <a class="mo-shot" href="/tools/texas-public-records-request"><img src="/assets/img/more/records.webp" alt="The Public Records Request Generator" width="900" height="420" loading="lazy"><div><b>Public Records Request Generator</b><span>Write a request for body camera video, 911 calls and police reports in minutes.</span></div></a>
@@ -70,7 +84,7 @@ schema: CollectionPage
 <h2 class="mo-sec">Print and share</h2>
 <div class="mo-grid">
 <a class="mo-c" href="/resources/know-your-rights/wallet-card"><span class="ic">{{icon:card}}</span><div><b>Know-Your-Rights Wallet Card</b><span>A free printable card for police stops, including what to say when you are carrying.</span></div></a>
-<a class="mo-c" href="/resources/embed-our-tools"><span class="ic">{{icon:star}}</span><div><b>Widgets for Your Website</b><span>Put the bill tracker or a carry law lookup on your range, club or store website.</span></div></a>
+<a class="mo-c" href="/resources/embed-our-tools"><span class="ic">{{icon:star}}</span><div><b>Widgets for Your Website</b><span>Put the Gun Travel Guide, the bill tracker or a carry law lookup on your range, club or store website.</span></div></a>
 </div>
 
 <h2 class="mo-sec">Know your rights</h2>

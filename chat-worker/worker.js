@@ -110,11 +110,12 @@ export default {
       const r = await fetch('https://api.anthropic.com/v1/messages', {
         method: 'POST',
         headers: { 'x-api-key': env.ANTHROPIC_API_KEY, 'anthropic-version': '2023-06-01', 'content-type': 'application/json' },
-        body: JSON.stringify({ model: env.MODEL || 'claude-haiku-5-5', max_tokens: 500, system: systemPrompt(K, pages), messages: msgs })
+        body: JSON.stringify({ model: env.MODEL || 'claude-haiku-5-5', max_tokens: 1500, system: systemPrompt(K, pages), messages: msgs })
       });
       if (!r.ok) { const t = await r.text(); console.error('anthropic api', r.status, t.slice(0, 400)); throw new Error('api ' + r.status); }
       const d = await r.json();
       const reply = (d.content || []).filter(c => c.type === 'text').map(c => c.text).join('').trim();
+      if (!reply) console.error('empty reply', d.stop_reason, JSON.stringify((d.content || []).map(c => c.type)), JSON.stringify(d.usage || {}));
       return json({ reply: reply || 'Sorry, I could not answer that. Please email info@gfalaw.us.' }, 200, origin);
     } catch (e) {
       console.error('ask-gfa error', String(e && e.message || e));

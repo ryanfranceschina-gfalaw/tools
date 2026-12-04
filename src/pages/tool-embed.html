@@ -1,6 +1,6 @@
 path: /resources/embed-our-tools
 title: Free Gun Law Widgets for Your Website | GFA LAW, PLLC
-desc: Put the GFA LAW Gun Bill Tracker or a state-by-state carry law lookup on your range, club, store or organization website for free. Copy one line of code.
+desc: Put the GFA LAW Gun Travel Guide, the Gun Bill Tracker or a state-by-state carry law lookup on your range, club, store or organization website for free. Copy one line of code.
 short: Free Widgets for Your Website
 ---
 <style>
@@ -12,13 +12,23 @@ short: Free Widgets for Your Website
 .emb-code textarea{width:100%;min-height:86px;font:12.5px/1.45 ui-monospace,Menlo,Consolas,monospace;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:rgba(0,0,0,.25);color:inherit;resize:vertical;box-sizing:border-box}
 .emb-opts{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0 0;font-size:14.5px}
 .emb-opts select{font:inherit;padding:6px 9px;border-radius:8px}
+.emb-wide{grid-column:1/-1;padding:24px;border:2px solid var(--gold2);border-radius:18px;background:linear-gradient(135deg,rgba(212,175,90,.14),transparent 60%)}
+.emb-new{font:700 11px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:#14301b;background:var(--gold2);padding:5px 9px;border-radius:99px;vertical-align:middle;margin-left:8px}
 </style>
 <section class="phero"><div class="wrap">{{crumbs}}
 <p class="eyebrow">Free Tools &middot; For Your Website</p><h1>Put Our Gun Law Tools on Your Site</h1>
-<p class="lede">Ranges, gun shops, clubs, schools, newsrooms and advocacy groups can show the newest firearm bills or a state-by-state carry law lookup on their own websites for free. Copy one line of code. The widgets update automatically whenever our tools do.</p>
+<p class="lede">Ranges, gun shops, clubs, schools, newsrooms and advocacy groups can put the full Gun Travel Guide, the newest firearm bills or a state-by-state carry law lookup on their own websites for free. Copy one line of code. The widgets update automatically whenever our tools do.</p>
 </div></section>
 <section class="sec"><div class="wrap">
 <div class="emb-grid">
+<div class="emb-card emb-wide" id="travel">
+<h2>Gun Travel Guide <span class="emb-new">Full tool</span></h2>
+<p>The whole route planner: visitors pick their home state, license and route on the map and see carry, vehicle and magazine rules for every state they cross, plus flying, Amtrak, bus and transit rules. It carries GFA LAW branding and sizes itself to fit your page.</p>
+<iframe id="pv-travel" src="/widgets/gun-travel/?home=TX" title="Gun Travel Guide" height="1100" loading="lazy"></iframe>
+<div class="emb-opts"><label>Visitors start in <select id="o-h"></select></label></div>
+<div class="emb-code"><label class="vh" for="c-travel">Code for the Gun Travel Guide</label><textarea id="c-travel" readonly style="min-height:120px"></textarea>
+<button type="button" class="btn sm" data-copy="c-travel">Copy the code</button></div>
+</div>
 <div class="emb-card">
 <h2>Newest Gun Bills</h2>
 <p>The latest firearm bills filed in the Texas Legislature, Congress or Maryland, each marked pro-gun or anti-gun with its status, linking to the official text. No commentary.</p>
@@ -51,14 +61,17 @@ short: Free Widgets for Your Website
 <script>
 (function(){var B='https://www.gfalaw.us';
 var states=[["AL","Alabama"],["AK","Alaska"],["AZ","Arizona"],["AR","Arkansas"],["CA","California"],["CO","Colorado"],["CT","Connecticut"],["DE","Delaware"],["DC","District of Columbia"],["FL","Florida"],["GA","Georgia"],["HI","Hawaii"],["ID","Idaho"],["IL","Illinois"],["IN","Indiana"],["IA","Iowa"],["KS","Kansas"],["KY","Kentucky"],["LA","Louisiana"],["ME","Maine"],["MD","Maryland"],["MA","Massachusetts"],["MI","Michigan"],["MN","Minnesota"],["MS","Mississippi"],["MO","Missouri"],["MT","Montana"],["NE","Nebraska"],["NV","Nevada"],["NH","New Hampshire"],["NJ","New Jersey"],["NM","New Mexico"],["NY","New York"],["NC","North Carolina"],["ND","North Dakota"],["OH","Ohio"],["OK","Oklahoma"],["OR","Oregon"],["PA","Pennsylvania"],["RI","Rhode Island"],["SC","South Carolina"],["SD","South Dakota"],["TN","Tennessee"],["TX","Texas"],["UT","Utah"],["VT","Vermont"],["VA","Virginia"],["WA","Washington"],["WV","West Virginia"],["WI","Wisconsin"],["WY","Wyoming"]];
-var os=document.getElementById('o-s');states.forEach(function(s){var o=document.createElement('option');o.value=s[0];o.textContent=s[1];if(s[0]==='TX')o.selected=true;os.appendChild(o)});
+var os=document.getElementById('o-s'),oh=document.getElementById('o-h');states.forEach(function(s){[os,oh].forEach(function(sel){var o=document.createElement('option');o.value=s[0];o.textContent=s[1];if(s[0]==='TX')o.selected=true;sel.appendChild(o)})});
 function code(path,title){return '<iframe src="'+B+path+'" title="'+title+'" width="100%" height="560" style="border:0;max-width:760px" loading="lazy"></iframe>'}
 function upd(){var j=document.getElementById('o-j').value,n=document.getElementById('o-n').value,s=os.value;
 var pb='/widgets/gun-bills/?j='+j+'&n='+n,pc='/widgets/carry-laws/?state='+s;
 document.getElementById('c-bills').value=code(pb,'Newest gun bills from the GFA LAW Gun Bill Tracker');
 document.getElementById('c-carry').value=code(pc,'Carry laws by state from the GFA LAW Gun Travel Guide');
+var pt='/widgets/gun-travel/?home='+oh.value;document.getElementById('c-travel').value='<iframe id="gfa-gun-travel" src="'+B+pt+'" title="Gun Travel Guide by GFA LAW, PLLC" width="100%" height="1500" style="border:0;max-width:1180px" loading="lazy"></iframe>\n<script>window.addEventListener("message",function(e){if(e.origin==="'+B+'"&&e.data&&e.data.gfaWidget==="gun-travel"){document.getElementById("gfa-gun-travel").style.height=e.data.height+"px"}});<\/script>';
+var c=document.getElementById('pv-travel');if(c.getAttribute('src')!==pt)c.setAttribute('src',pt);
 var a=document.getElementById('pv-bills'),b=document.getElementById('pv-carry');if(a.getAttribute('src')!==pb)a.setAttribute('src',pb);if(b.getAttribute('src')!==pc)b.setAttribute('src',pc)}
-['o-j','o-n'].forEach(function(id){document.getElementById(id).onchange=upd});os.onchange=upd;upd();
+['o-j','o-n'].forEach(function(id){document.getElementById(id).onchange=upd});os.onchange=upd;oh.onchange=upd;upd();
+window.addEventListener('message',function(e){if(e.origin===location.origin&&e.data&&e.data.gfaWidget==='gun-travel'){document.getElementById('pv-travel').style.height=e.data.height+'px'}});
 document.querySelectorAll('[data-copy]').forEach(function(btn){btn.onclick=function(){var t=document.getElementById(btn.dataset.copy);
 function ok(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy the code'},1800)}
 if(navigator.clipboard){navigator.clipboard.writeText(t.value).then(ok,function(){t.select();try{document.execCommand('copy');ok()}catch(e){}})}else{t.select();try{document.execCommand('copy');ok()}catch(e){}}}})})();
