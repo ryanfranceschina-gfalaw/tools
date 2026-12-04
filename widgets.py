@@ -127,9 +127,9 @@ def gun_travel(src, out):
           'if(window.ResizeObserver)new ResizeObserver(tell).observe(document.body);setInterval(tell,1500)})();') % SITE
     doc = ('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
            '<meta name="robots" content="noindex"><base target="_blank"><title>Gun Travel Guide | GFA LAW, PLLC</title>'
-           '<link rel="stylesheet" href="/assets/site.css?v=%s"><style>%s</style></head><body>%s'
-           '<div class="gtw-head"><h1><img src="/assets/img/seal-300.png" alt="" width="40" height="40" style="display:inline-block;width:40px;height:40px;vertical-align:-9px;margin-right:10px;border-radius:50%%">Gun Travel Guide <span style="font:600 14px var(--sans);color:var(--gold2)">by GFA LAW</span></h1><p>Pick your license and your route to see the carry, vehicle and magazine laws in every state you cross.</p></div>'
-           '%s%s<script>%s</script><script src="/assets/travel/travel.js?v=%s" defer></script></body></html>') % (ver, css, BRAND_TOP, tool, BRAND_BOTTOM, js, ver)
+           '<link rel="stylesheet" href="../../assets/site.css?v=%s"><style>%s</style></head><body>%s'
+           '<div class="gtw-head"><h1><img src="../../assets/img/seal-300.png" alt="" width="40" height="40" style="display:inline-block;width:40px;height:40px;vertical-align:-9px;margin-right:10px;border-radius:50%%">Gun Travel Guide <span style="font:600 14px var(--sans);color:var(--gold2)">by GFA LAW</span></h1><p>Pick your license and your route to see the carry, vehicle and magazine laws in every state you cross.</p></div>'
+           '%s%s<script>%s</script><script src="../../assets/travel/travel.js?v=%s" defer></script></body></html>') % (ver, css, BRAND_TOP, tool, BRAND_BOTTOM, js, ver)
     d = os.path.join(out, 'widgets', 'gun-travel'); os.makedirs(d, exist_ok=True)
     open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(doc)
 
