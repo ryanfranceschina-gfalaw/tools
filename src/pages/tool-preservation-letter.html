@@ -1,0 +1,105 @@
+path: /tools/preservation-letter
+title: Evidence Preservation Letter Generator | Body Camera, 911 and Surveillance Video | GFA LAW, PLLC
+desc: Free tool: write a letter asking a Texas police agency, jail or business to keep body camera video, 911 audio, surveillance footage and reports before they are deleted. Fill in what you know and send it yourself today.
+short: Preservation Letter Generator
+ld: [{"@type":"WebApplication","name":"Evidence Preservation Letter Generator","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}]
+---
+<style>
+.rr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:30px;align-items:start}
+@media(max-width:980px){.rr{grid-template-columns:1fr}}
+.rr form{display:grid;gap:14px;min-width:0}
+.rr fieldset{border:1px solid var(--line);border-radius:14px;padding:14px 16px 16px;margin:0;display:grid;gap:12px;min-width:0}
+.rr legend{font:700 13px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--gold2);padding:0 6px}
+.rr label{display:grid;gap:5px;font-size:14.5px;font-weight:600}
+.rr label small{font-weight:400;color:var(--dim)}
+.rr input,.rr select,.rr textarea{font:inherit;font-weight:400;padding:9px 11px;border-radius:9px;border:1px solid var(--line);background:rgba(0,0,0,.22);color:inherit;width:100%;box-sizing:border-box}
+.rr .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:520px){.rr .two{grid-template-columns:1fr}}
+.rr .checks{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px}@media(max-width:520px){.rr .checks{grid-template-columns:1fr}}
+.rr .checks label{display:flex;gap:8px;align-items:flex-start;font-weight:500}
+.rr .checks input{width:auto;margin-top:4px}
+.rr-out{position:sticky;top:calc(var(--hdr) + 14px);min-width:0}
+.rr-letter{background:#fbf8f0;color:#1d2a1b;border-radius:12px;padding:22px 24px;font:14.5px/1.55 Georgia,"Times New Roman",serif;white-space:pre-wrap;word-wrap:break-word;max-height:70vh;overflow:auto;box-shadow:0 14px 36px rgba(0,0,0,.35)}
+.rr-warn{border-left:4px solid var(--gold);padding:10px 14px;margin:12px 0 0;font-size:14.5px;background:rgba(201,165,75,.08);border-radius:0 10px 10px 0}
+.rr-warn[hidden]{display:none}
+.rr-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+@media print{body *{visibility:hidden!important}.rr-letter,.rr-letter *{visibility:visible!important}.rr-letter{position:absolute;left:0;top:0;max-height:none;box-shadow:none;width:100%}}
+</style>
+<section class="phero"><div class="wrap">{{crumbs}}
+<p class="eyebrow">Free Tool &middot; Keep the Evidence</p><h1>Evidence Preservation Letter Generator</h1>
+<p class="lede">Video and recordings are deleted on a schedule. Texas law only requires a police agency to keep body camera video for 90 days. A preservation letter asks the agency or business to keep everything about your incident. Fill in what you know, copy the letter, and send it yourself today. Sending it does not hire a lawyer, and nothing you type here is sent to GFA LAW.</p>
+</div></section>
+<section class="sec"><div class="wrap">
+<div class="rr">
+<form id="plf" autocomplete="on" onsubmit="return false">
+<fieldset><legend>Who has the evidence</legend>
+<label>Agency or business name<input id="ag" placeholder="Temple Police Department"></label>
+<label>Where to send it <small>The chief, sheriff, city attorney, records office or the business manager. Email plus certified mail is best.</small><input id="agaddr" placeholder="Name or office, and the address or email"></label>
+</fieldset>
+<fieldset><legend>What to keep</legend>
+<div class="checks" id="types">
+<label><input type="checkbox" value="Body camera video and audio from every officer present" checked> Body camera video</label>
+<label><input type="checkbox" value="Dash camera and in-car video" checked> Dash camera video</label>
+<label><input type="checkbox" value="911 and non-emergency call recordings" checked> 911 call audio</label>
+<label><input type="checkbox" value="Dispatch (CAD) logs, radio traffic and unit histories" checked> Dispatch logs and radio</label>
+<label><input type="checkbox" value="Incident, offense, arrest, use-of-force and supplemental reports, and officer notes" checked> Reports and notes</label>
+<label><input type="checkbox" value="Jail, booking, sally port and holding cell video"> Jail and booking video</label>
+<label><input type="checkbox" value="Building, parking lot and security camera video"> Surveillance video</label>
+<label><input type="checkbox" value="Photographs taken at the scene or of any person or property"> Photographs</label>
+<label><input type="checkbox" value="Text messages, emails and mobile data terminal messages about the incident"> Messages and emails</label>
+<label><input type="checkbox" value="Citations, warnings, tow and inventory records"> Citations and tow records</label>
+</div>
+</fieldset>
+<fieldset><legend>The incident</legend>
+<div class="two"><label>Date<input id="dt" type="date"></label><label>Approximate time<input id="tm" type="time"></label></div>
+<label>Location<input id="loc" placeholder="Street address, intersection or business name, city"></label>
+<label>People involved <small>Your name and anyone else you know was there.</small><input id="ppl" placeholder="Your name; officer names if known"></label>
+<div class="two"><label>Case, report or citation number<input id="cn" placeholder="If you have one"></label><label>Officers or badge numbers<input id="off" placeholder="If known"></label></div>
+<label>Short description <small>One sentence is enough.</small><input id="desc" placeholder="Traffic stop of a gray pickup on Loop 363"></label>
+</fieldset>
+<fieldset><legend>You</legend>
+<label>Your full name<input id="nm" autocomplete="name"></label>
+<div class="two"><label>Email<input id="em" type="email" autocomplete="email"></label><label>Phone <small>Optional</small><input id="ph" autocomplete="tel"></label></div>
+<label>Mailing address <small>Optional</small><input id="ad" autocomplete="street-address"></label>
+</fieldset>
+</form>
+<div class="rr-out">
+<h2 style="margin-top:0">Your preservation letter</h2>
+<div class="rr-letter" id="letter" aria-live="polite"></div>
+<p class="rr-warn" id="warn" hidden></p>
+<div class="rr-btns"><button type="button" class="btn" id="cp">Copy the letter</button><button type="button" class="btn ghost" id="dl">Download as a text file</button><button type="button" class="btn ghost" onclick="window.print()">Print</button></div>
+<p class="sm" style="margin-top:12px">Send it by email and by certified mail if you can, and keep a copy with the date you sent it. To get your own copies of the records, use the <a href="/tools/texas-public-records-request">Public Records Request Generator</a>.</p>
+</div>
+</div>
+</div></section>
+<section class="sec alt"><div class="wrap layout"><article class="prose">
+<h2>What a preservation letter does</h2>
+<p>It puts the agency or business on written notice that the recordings and records about your incident matter and should not be deleted, recorded over or thrown away. It does not make them give you copies; a public records request does that. Many people send both on the same day.</p>
+<h2>Why speed matters</h2>
+<p>Retention schedules run from the day of the incident. Body camera video can be gone after 90 days, and a store's security video is often recorded over in days or weeks. Send the letter as soon as you can.</p>
+<p class="sm">This tool is general information, not legal advice, and using it does not create an attorney-client relationship with GFA LAW, PLLC. Nothing you type is stored or sent to us.</p>
+</article></div></section>
+<script>
+(function(){var $=function(i){return document.getElementById(i)};
+function v(i){return ($(i).value||'').trim()}
+function day(s){if(!s)return '';var p=s.split('-');var m=['January','February','March','April','May','June','July','August','September','October','November','December'];return m[+p[1]-1]+' '+(+p[2])+', '+p[0]}
+function build(){var items=[].slice.call(document.querySelectorAll('#types input:checked')).map(function(x){return x.value});
+var today=new Date();var td=day(today.getFullYear()+'-'+('0'+(today.getMonth()+1)).slice(-2)+'-'+('0'+today.getDate()).slice(-2));
+var L=[];L.push(td);L.push('');L.push(v('ag')||'[Agency or business name]');if(v('agaddr'))L.push(v('agaddr'));L.push('');
+L.push('Re: Request to preserve evidence'+(v('dt')?', incident of '+day(v('dt')):'')+(v('cn')?', No. '+v('cn'):''));L.push('');
+L.push('To whom it may concern:');L.push('');
+var inc='I am writing about an incident'+(v('dt')?' on '+day(v('dt')):'')+(v('tm')?' at about '+v('tm'):'')+(v('loc')?' at '+v('loc'):'')+'.';
+if(v('desc'))inc+=' '+v('desc').replace(/\.?$/,'.');if(v('ppl'))inc+=' People involved: '+v('ppl')+'.';if(v('off'))inc+=' Officers or employees: '+v('off')+'.';
+L.push(inc);L.push('');
+L.push('I ask that you preserve, and not delete, record over, alter or dispose of, all recordings, records and other evidence about this incident, whatever your usual retention schedule would allow. This includes:');L.push('');
+(items.length?items:['All video, audio, reports and records about the incident']).forEach(function(x,i){L.push((i+1)+'. '+x+'.')});L.push('');
+L.push('Please keep this material in its original form, including the original files and their metadata, until this matter is fully resolved. This evidence may be needed in a claim or court case arising from the incident.');L.push('');
+L.push('Please confirm in writing that you received this letter and that the evidence is being preserved.');L.push('');
+L.push('Sincerely,');L.push('');L.push(v('nm')||'[Your name]');['ad','em','ph'].forEach(function(i){if(v(i))L.push(v(i))});
+$('letter').textContent=L.join('\n');
+var w=[];if(!v('ag'))w.push('add the agency or business name');if(!v('dt'))w.push('add the date');if(!v('nm'))w.push('add your name');
+$('warn').hidden=!w.length;$('warn').textContent=w.length?'Before you send it: '+w.join(', ')+'.':'';}
+document.getElementById('plf').addEventListener('input',build);build();
+$('cp').onclick=function(){var t=$('letter').textContent;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){$('cp').textContent='Copied'},function(){var r=document.createRange();r.selectNodeContents($('letter'));var s=getSelection();s.removeAllRanges();s.addRange(r)})};
+$('dl').onclick=function(){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([$('letter').textContent],{type:'text/plain'}));a.download='Preservation letter.txt';a.click()};
+})();
+</script>
