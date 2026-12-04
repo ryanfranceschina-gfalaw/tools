@@ -114,7 +114,7 @@
 
   /* ---------- "Do I have a case?" check ---------- */
   var W = '/resources/what-happens-if/';
-  var FEES = 'GFA LAW is private, paid defense counsel; its attorneys are not court-appointed. Criminal cases start with a $350 consultation with an attorney, and defense starts at $4,000 for misdemeanors and $7,500 for felonies (check, cash or Zelle; cards and payment plans cost more; posted fees honored for engagements signed through February 28, 2027).';
+  var FEES = 'GFA LAW is private, paid defense counsel; its attorneys are not court-appointed. Criminal cases start with a $350 consultation with an attorney, and defense starts at $4,350 for misdemeanors and $7,850 for felonies, each including the $350 consultation, which is applied to your fee when you hire the firm (check, cash or Zelle; cards and payment plans cost more; posted fees honored for engagements signed through February 28, 2027).';
   var REVIEW = 'The next step is a $350 Written Legal Review: an attorney studies what you send and answers in writing. If the firm cannot take your matter, the fee is refunded in full. Paying for a review does not mean the firm has agreed to take your case.';
   var C = {};  // answers for this run only; never stored or sent
   var Q = {
