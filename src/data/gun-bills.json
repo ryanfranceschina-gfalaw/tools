@@ -1,15 +1,12 @@
 {
- "updated": "2026-12-04T18:06Z",
+ "updated": "2026-12-05T18:11Z",
  "sourcesOk": {
   "TX": true,
   "US": true,
   "MD": true
  },
  "count": 323,
- "unsorted": [
-  "tx-90r-hb1356",
-  "us-119-s5826"
- ],
+ "unsorted": [],
  "bills": [
   {
    "id": "tx-90r-hb1356",
@@ -28,7 +25,7 @@
    "official": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB1356",
    "textSource": "https://capitol.texas.gov/tlodocs/90R/billtext/pdf/HB01356I.pdf",
    "textVersion": "I",
-   "lean": "",
+   "lean": "anti",
    "firstSeen": "2026-12-03",
    "text": "/assets/bills/tx-90r-hb1356-I.pdf"
   },
@@ -48,7 +45,7 @@
    "official": "https://www.congress.gov/bill/119th-congress/senate-bill/5826",
    "textSource": "https://www.govinfo.gov/content/pkg/BILLS-119s5826is/pdf/BILLS-119s5826is.pdf",
    "textVersion": "is",
-   "lean": "",
+   "lean": "anti",
    "firstSeen": "2026-12-02",
    "text": "/assets/bills/us-119-s5826-is.pdf"
   },
