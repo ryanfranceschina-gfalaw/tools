@@ -1,15 +1,37 @@
 {
- "updated": "2026-12-07T23:03Z",
+ "updated": "2026-12-08T21:30Z",
  "sourcesOk": {
   "TX": true,
   "US": true,
   "MD": true
  },
- "count": 324,
+ "count": 325,
  "unsorted": [
+  "tx-90r-hb1403",
   "tx-90r-hb1397"
  ],
  "bills": [
+  {
+   "id": "tx-90r-hb1403",
+   "juris": "TX",
+   "jurisName": "Texas",
+   "session": "90th Legislature, Regular Session",
+   "legSession": "90R",
+   "number": "HB 1403",
+   "title": "Relating to prohibiting certain individuals from entering firearm retail establishments; creating a criminal offense.",
+   "sponsor": "Virdell",
+   "status": "Prefiled",
+   "category": "proposed",
+   "lastAction": "H Filed",
+   "lastActionDate": "2026-12-08",
+   "filed": "2026-12-08",
+   "official": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB1403",
+   "textSource": "https://capitol.texas.gov/tlodocs/90R/billtext/pdf/HB01403I.pdf",
+   "textVersion": "I",
+   "lean": "",
+   "firstSeen": "2026-12-08",
+   "text": "/assets/bills/tx-90r-hb1403-I.pdf"
+  },
   {
    "id": "tx-90r-hb1397",
    "juris": "TX",
