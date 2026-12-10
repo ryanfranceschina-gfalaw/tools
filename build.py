@@ -61,13 +61,13 @@ def chat_tag(meta, path):
     return ('<script>window.GFA_CHAT={url:%s}</script><script src="/assets/chat/chat.js?v=%s" defer></script>' % (json.dumps(CHAT_URL), V))
 
 # ---- Office phone switch -------------------------------------------------
-# The office line is temporarily not monitored (since 2026-11-30). While PHONE_ON is
+# The office line was not monitored 2026-11-30 to 2026-12-10 (back in service 12/10/2026). While PHONE_ON is
 # False: the site-wide notice shows, every Call/Text button becomes an email button,
 # Text buttons and "(call or text)" are removed, and phone numbers stay as plain text.
 # When the line is staffed again, set PHONE_ON = True and rebuild: everything returns.
 # Mark page text with <span data-phone-off>...</span> (shown only while off) or
 # <span data-phone-on>...</span> (shown only while on).
-PHONE_ON = False
+PHONE_ON = True
 EMAIL = 'info@gfalaw.us'
 
 PHONE_OFF_TEXT = [  # prose that tells people to call; rewritten only while PHONE_ON is False
