@@ -1,20 +1,12 @@
 {
- "updated": "2026-12-11T02:43Z",
+ "updated": "2026-12-11T23:20Z",
  "sourcesOk": {
   "TX": true,
   "US": true,
   "MD": true
  },
- "count": 330,
- "unsorted": [
-  "tx-90r-hb1423",
-  "tx-90r-sb497",
-  "tx-90r-sb504",
-  "tx-90r-hb1403",
-  "us-119-hr11256",
-  "tx-90r-hb1397",
-  "us-119-hr4252"
- ],
+ "count": 331,
+ "unsorted": [],
  "bills": [
   {
    "id": "tx-90r-hb1423",
@@ -33,7 +25,7 @@
    "official": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB1423",
    "textSource": "https://capitol.texas.gov/tlodocs/90R/billtext/pdf/HB01423I.pdf",
    "textVersion": "I",
-   "lean": "",
+   "lean": "neutral",
    "firstSeen": "2026-12-10",
    "text": "/assets/bills/tx-90r-hb1423-I.pdf"
   },
@@ -54,7 +46,7 @@
    "official": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=SB497",
    "textSource": "https://capitol.texas.gov/tlodocs/90R/billtext/pdf/SB00497I.pdf",
    "textVersion": "I",
-   "lean": "",
+   "lean": "pro",
    "firstSeen": "2026-12-10",
    "text": "/assets/bills/tx-90r-sb497-I.pdf"
   },
@@ -75,7 +67,7 @@
    "official": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=SB504",
    "textSource": "https://capitol.texas.gov/tlodocs/90R/billtext/pdf/SB00504I.pdf",
    "textVersion": "I",
-   "lean": "",
+   "lean": "pro",
    "firstSeen": "2026-12-10",
    "text": "/assets/bills/tx-90r-sb504-I.pdf"
   },
@@ -96,7 +88,7 @@
    "official": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB1403",
    "textSource": "https://capitol.texas.gov/tlodocs/90R/billtext/pdf/HB01403I.pdf",
    "textVersion": "I",
-   "lean": "",
+   "lean": "neutral",
    "firstSeen": "2026-12-08",
    "text": "/assets/bills/tx-90r-hb1403-I.pdf"
   },
@@ -116,7 +108,7 @@
    "official": "https://www.congress.gov/bill/119th-congress/house-bill/11256",
    "textSource": "https://www.govinfo.gov/content/pkg/BILLS-119hr11256ih/pdf/BILLS-119hr11256ih.pdf",
    "textVersion": "ih",
-   "lean": "",
+   "lean": "anti",
    "firstSeen": "2026-12-11",
    "text": "/assets/bills/us-119-hr11256-ih.pdf"
   },
@@ -137,7 +129,7 @@
    "official": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB1397",
    "textSource": "https://capitol.texas.gov/tlodocs/90R/billtext/pdf/HB01397I.pdf",
    "textVersion": "I",
-   "lean": "",
+   "lean": "pro",
    "firstSeen": "2026-12-07",
    "text": "/assets/bills/tx-90r-hb1397-I.pdf"
   },
@@ -1208,6 +1200,27 @@
    "lean": "anti",
    "firstSeen": "2026-11-10",
    "text": "/assets/bills/tx-90r-hb173-I.pdf"
+  },
+  {
+   "id": "tx-90r-hb218",
+   "juris": "TX",
+   "jurisName": "Texas",
+   "session": "90th Legislature, Regular Session",
+   "legSession": "90R",
+   "number": "HB 218",
+   "title": "Relating to extreme risk protective orders, including the creation, issuance, and enforcement of those orders; creating criminal offenses.",
+   "sponsor": "Johnson",
+   "status": "Prefiled",
+   "category": "proposed",
+   "lastAction": "H Filed",
+   "lastActionDate": "2026-11-09",
+   "filed": "2026-11-09",
+   "official": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB218",
+   "textSource": "https://capitol.texas.gov/tlodocs/90R/billtext/pdf/HB00218I.pdf",
+   "textVersion": "I",
+   "lean": "anti",
+   "firstSeen": "2026-12-11",
+   "text": "/assets/bills/tx-90r-hb218-I.pdf"
   },
   {
    "id": "tx-90r-hb272",
@@ -3341,7 +3354,7 @@
    "official": "https://www.congress.gov/bill/119th-congress/house-bill/4252",
    "textSource": "https://www.govinfo.gov/content/pkg/BILLS-119hr4252ih/pdf/BILLS-119hr4252ih.pdf",
    "textVersion": "ih",
-   "lean": "",
+   "lean": "anti",
    "firstSeen": "2026-12-11",
    "text": "/assets/bills/us-119-hr4252-ih.pdf"
   },
@@ -4481,26 +4494,6 @@
    "text": "/assets/bills/us-119-hr2698-ih.pdf"
   },
   {
-   "id": "us-119-hr2650",
-   "juris": "US",
-   "jurisName": "Federal",
-   "session": "119th Congress",
-   "number": "H.R. 2650",
-   "title": "End Gun Violence Act of 2025",
-   "sponsor": "Rep. Neguse, Joe [D-CO-2]",
-   "status": "Introduced",
-   "category": "proposed",
-   "lastAction": "Referred to the House Committee on the Judiciary.",
-   "lastActionDate": "2025-04-03",
-   "filed": "2025-04-03",
-   "official": "https://www.congress.gov/bill/119th-congress/house-bill/2650",
-   "textSource": "https://www.govinfo.gov/content/pkg/BILLS-119hr2650ih/pdf/BILLS-119hr2650ih.pdf",
-   "textVersion": "ih",
-   "lean": "anti",
-   "firstSeen": "2026-11-10",
-   "text": "/assets/bills/us-119-hr2650-ih.pdf"
-  },
-  {
    "id": "us-119-hr2618",
    "juris": "US",
    "jurisName": "Federal",
@@ -4519,6 +4512,26 @@
    "lean": "anti",
    "firstSeen": "2026-11-10",
    "text": "/assets/bills/us-119-hr2618-ih.pdf"
+  },
+  {
+   "id": "us-119-hr2650",
+   "juris": "US",
+   "jurisName": "Federal",
+   "session": "119th Congress",
+   "number": "H.R. 2650",
+   "title": "End Gun Violence Act of 2025",
+   "sponsor": "Rep. Neguse, Joe [D-CO-2]",
+   "status": "Introduced",
+   "category": "proposed",
+   "lastAction": "Referred to the House Committee on the Judiciary.",
+   "lastActionDate": "2025-04-03",
+   "filed": "2025-04-03",
+   "official": "https://www.congress.gov/bill/119th-congress/house-bill/2650",
+   "textSource": "https://www.govinfo.gov/content/pkg/BILLS-119hr2650ih/pdf/BILLS-119hr2650ih.pdf",
+   "textVersion": "ih",
+   "lean": "anti",
+   "firstSeen": "2026-11-10",
+   "text": "/assets/bills/us-119-hr2650-ih.pdf"
   },
   {
    "id": "us-119-s1283",
