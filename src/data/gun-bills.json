@@ -1,17 +1,19 @@
 {
- "updated": "2026-12-10T00:16Z",
+ "updated": "2026-12-11T02:43Z",
  "sourcesOk": {
   "TX": true,
   "US": true,
   "MD": true
  },
- "count": 328,
+ "count": 330,
  "unsorted": [
   "tx-90r-hb1423",
   "tx-90r-sb497",
   "tx-90r-sb504",
   "tx-90r-hb1403",
-  "tx-90r-hb1397"
+  "us-119-hr11256",
+  "tx-90r-hb1397",
+  "us-119-hr4252"
  ],
  "bills": [
   {
@@ -50,10 +52,11 @@
    "lastActionDate": "2026-12-09",
    "filed": "2026-12-09",
    "official": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=SB497",
-   "textSource": "",
-   "textVersion": "",
+   "textSource": "https://capitol.texas.gov/tlodocs/90R/billtext/pdf/SB00497I.pdf",
+   "textVersion": "I",
    "lean": "",
-   "firstSeen": "2026-12-10"
+   "firstSeen": "2026-12-10",
+   "text": "/assets/bills/tx-90r-sb497-I.pdf"
   },
   {
    "id": "tx-90r-sb504",
@@ -96,6 +99,26 @@
    "lean": "",
    "firstSeen": "2026-12-08",
    "text": "/assets/bills/tx-90r-hb1403-I.pdf"
+  },
+  {
+   "id": "us-119-hr11256",
+   "juris": "US",
+   "jurisName": "Federal",
+   "session": "119th Congress",
+   "number": "H.R. 11256",
+   "title": "No Guns for Abusers Act of 2026",
+   "sponsor": "Rep. Morelle, Joseph D. [D-NY-25]",
+   "status": "Introduced",
+   "category": "proposed",
+   "lastAction": "Referred to the House Committee on the Judiciary.",
+   "lastActionDate": "2026-12-08",
+   "filed": "2026-12-08",
+   "official": "https://www.congress.gov/bill/119th-congress/house-bill/11256",
+   "textSource": "https://www.govinfo.gov/content/pkg/BILLS-119hr11256ih/pdf/BILLS-119hr11256ih.pdf",
+   "textVersion": "ih",
+   "lean": "",
+   "firstSeen": "2026-12-11",
+   "text": "/assets/bills/us-119-hr11256-ih.pdf"
   },
   {
    "id": "tx-90r-hb1397",
@@ -3301,6 +3324,26 @@
    "lean": "pro",
    "firstSeen": "2026-11-10",
    "text": "/assets/bills/us-119-hr1-x.pdf"
+  },
+  {
+   "id": "us-119-hr4252",
+   "juris": "US",
+   "jurisName": "Federal",
+   "session": "119th Congress",
+   "number": "H.R. 4252",
+   "title": "Extreme Risk Protection Order Expansion Act of 2025",
+   "sponsor": "Rep. Carbajal, Salud O. [D-CA-24]",
+   "status": "Introduced",
+   "category": "proposed",
+   "lastAction": "Referred to the House Committee on the Judiciary.",
+   "lastActionDate": "2025-06-30",
+   "filed": "2025-06-30",
+   "official": "https://www.congress.gov/bill/119th-congress/house-bill/4252",
+   "textSource": "https://www.govinfo.gov/content/pkg/BILLS-119hr4252ih/pdf/BILLS-119hr4252ih.pdf",
+   "textVersion": "ih",
+   "lean": "",
+   "firstSeen": "2026-12-11",
+   "text": "/assets/bills/us-119-hr4252-ih.pdf"
   },
   {
    "id": "us-119-hr4251",
