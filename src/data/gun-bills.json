@@ -1,13 +1,36 @@
 {
- "updated": "2026-12-14T01:06Z",
+ "updated": "2026-12-15T06:54Z",
  "sourcesOk": {
   "TX": true,
   "US": true,
   "MD": true
  },
- "count": 331,
- "unsorted": [],
+ "count": 332,
+ "unsorted": [
+  "tx-90r-hb1487"
+ ],
  "bills": [
+  {
+   "id": "tx-90r-hb1487",
+   "juris": "TX",
+   "jurisName": "Texas",
+   "session": "90th Legislature, Regular Session",
+   "legSession": "90R",
+   "number": "HB 1487",
+   "title": "Relating to notice for certain defendants regarding the unlawful possession or acquisition of a firearm or ammunition.",
+   "sponsor": "Ordaz",
+   "status": "Prefiled",
+   "category": "proposed",
+   "lastAction": "H Filed",
+   "lastActionDate": "2026-12-14",
+   "filed": "2026-12-14",
+   "official": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB1487",
+   "textSource": "https://capitol.texas.gov/tlodocs/90R/billtext/pdf/HB01487I.pdf",
+   "textVersion": "I",
+   "lean": "",
+   "firstSeen": "2026-12-15",
+   "text": "/assets/bills/tx-90r-hb1487-I.pdf"
+  },
   {
    "id": "tx-90r-hb1423",
    "juris": "TX",
