@@ -158,6 +158,7 @@ NAV = [
    ('On the Radio', '/about-the-firm/on-the-radio', 'Hear us on KMIL 105.1 FM', 0)]),
  ('Contact', [('Criminal Defense Consultation', '/criminal', 'Fees and intake', 0),
    ('Civil Case Review', '/civil', 'Written Legal Review', 0),
+   ('Pro Bono Request', '/civil#pro-bono', 'Free request, limited places', 0),
    ('Payments', '/payments', 'Consultation and review fees', 0),
    ('Where Is My Case Review?', '/status', 'Stages and timing', 0),
    ('Client Portal Help', '/portal', 'Documents, messages, payments', 0),
