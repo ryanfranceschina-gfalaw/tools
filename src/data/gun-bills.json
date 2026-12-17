@@ -1,17 +1,38 @@
 {
- "updated": "2026-12-16T19:31Z",
+ "updated": "2026-12-17T15:56Z",
  "sourcesOk": {
   "TX": true,
   "US": true,
   "MD": true
  },
- "count": 334,
+ "count": 335,
  "unsorted": [
+  "us-119-hr11444",
   "tx-90r-hb1487",
   "us-119-hr11403",
   "us-119-hr11402"
  ],
  "bills": [
+  {
+   "id": "us-119-hr11444",
+   "juris": "US",
+   "jurisName": "Federal",
+   "session": "119th Congress",
+   "number": "H.R. 11444",
+   "title": "Keeping Guns from High-Risk Individuals Act",
+   "sponsor": "Rep. Kelly, Robin L. [D-IL-2]",
+   "status": "Introduced",
+   "category": "proposed",
+   "lastAction": "Referred to the House Committee on the Judiciary.",
+   "lastActionDate": "2026-12-15",
+   "filed": "2026-12-15",
+   "official": "https://www.congress.gov/bill/119th-congress/house-bill/11444",
+   "textSource": "https://www.govinfo.gov/content/pkg/BILLS-119hr11444ih/pdf/BILLS-119hr11444ih.pdf",
+   "textVersion": "ih",
+   "lean": "",
+   "firstSeen": "2026-12-17",
+   "text": "/assets/bills/us-119-hr11444-ih.pdf"
+  },
   {
    "id": "tx-90r-hb1487",
    "juris": "TX",
@@ -3482,6 +3503,26 @@
    "text": "/assets/bills/us-119-hr4261-ih.pdf"
   },
   {
+   "id": "us-119-hr4221",
+   "juris": "US",
+   "jurisName": "Federal",
+   "session": "119th Congress",
+   "number": "H.R. 4221",
+   "title": "Undetectable Firearms Modernization Act",
+   "sponsor": "Rep. Dean, Madeleine [D-PA-4]",
+   "status": "Introduced",
+   "category": "proposed",
+   "lastAction": "Referred to the House Committee on the Judiciary.",
+   "lastActionDate": "2025-06-27",
+   "filed": "2025-06-27",
+   "official": "https://www.congress.gov/bill/119th-congress/house-bill/4221",
+   "textSource": "https://www.govinfo.gov/content/pkg/BILLS-119hr4221ih/pdf/BILLS-119hr4221ih.pdf",
+   "textVersion": "ih",
+   "lean": "anti",
+   "firstSeen": "2026-11-10",
+   "text": "/assets/bills/us-119-hr4221-ih.pdf"
+  },
+  {
    "id": "us-119-hr4220",
    "juris": "US",
    "jurisName": "Federal",
@@ -3520,26 +3561,6 @@
    "lean": "anti",
    "firstSeen": "2026-11-10",
    "text": "/assets/bills/us-119-hr4225-ih.pdf"
-  },
-  {
-   "id": "us-119-hr4221",
-   "juris": "US",
-   "jurisName": "Federal",
-   "session": "119th Congress",
-   "number": "H.R. 4221",
-   "title": "Undetectable Firearms Modernization Act",
-   "sponsor": "Rep. Dean, Madeleine [D-PA-4]",
-   "status": "Introduced",
-   "category": "proposed",
-   "lastAction": "Referred to the House Committee on the Judiciary.",
-   "lastActionDate": "2025-06-27",
-   "filed": "2025-06-27",
-   "official": "https://www.congress.gov/bill/119th-congress/house-bill/4221",
-   "textSource": "https://www.govinfo.gov/content/pkg/BILLS-119hr4221ih/pdf/BILLS-119hr4221ih.pdf",
-   "textVersion": "ih",
-   "lean": "anti",
-   "firstSeen": "2026-11-10",
-   "text": "/assets/bills/us-119-hr4221-ih.pdf"
   },
   {
    "id": "us-119-hr4223",
@@ -3742,6 +3763,26 @@
    "text": "/assets/bills/us-119-hr4106-ih.pdf"
   },
   {
+   "id": "us-119-s2155",
+   "juris": "US",
+   "jurisName": "Federal",
+   "session": "119th Congress",
+   "number": "S. 2155",
+   "title": "Keeping Gun Dealers Honest Act of 2025",
+   "sponsor": "Sen. Markey, Edward J. [D-MA]",
+   "status": "Introduced",
+   "category": "proposed",
+   "lastAction": "Read twice and referred to the Committee on the Judiciary.",
+   "lastActionDate": "2025-06-24",
+   "filed": "2025-06-24",
+   "official": "https://www.congress.gov/bill/119th-congress/senate-bill/2155",
+   "textSource": "https://www.govinfo.gov/content/pkg/BILLS-119s2155is/pdf/BILLS-119s2155is.pdf",
+   "textVersion": "is",
+   "lean": "anti",
+   "firstSeen": "2026-11-10",
+   "text": "/assets/bills/us-119-s2155-is.pdf"
+  },
+  {
    "id": "us-119-s2154",
    "juris": "US",
    "jurisName": "Federal",
@@ -3780,26 +3821,6 @@
    "lean": "anti",
    "firstSeen": "2026-11-10",
    "text": "/assets/bills/us-119-s2157-is.pdf"
-  },
-  {
-   "id": "us-119-s2155",
-   "juris": "US",
-   "jurisName": "Federal",
-   "session": "119th Congress",
-   "number": "S. 2155",
-   "title": "Keeping Gun Dealers Honest Act of 2025",
-   "sponsor": "Sen. Markey, Edward J. [D-MA]",
-   "status": "Introduced",
-   "category": "proposed",
-   "lastAction": "Read twice and referred to the Committee on the Judiciary.",
-   "lastActionDate": "2025-06-24",
-   "filed": "2025-06-24",
-   "official": "https://www.congress.gov/bill/119th-congress/senate-bill/2155",
-   "textSource": "https://www.govinfo.gov/content/pkg/BILLS-119s2155is/pdf/BILLS-119s2155is.pdf",
-   "textVersion": "is",
-   "lean": "anti",
-   "firstSeen": "2026-11-10",
-   "text": "/assets/bills/us-119-s2155-is.pdf"
   },
   {
    "id": "us-119-s2158",
