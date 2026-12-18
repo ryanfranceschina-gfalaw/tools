@@ -1,16 +1,12 @@
 {
- "updated": "2026-12-18T23:22Z",
+ "updated": "2026-12-18T23:28Z",
  "sourcesOk": {
   "TX": true,
   "US": true,
   "MD": true
  },
  "count": 345,
- "unsorted": [
-  "tx-90r-sb612",
-  "us-119-s6048",
-  "us-119-s6055"
- ],
+ "unsorted": [],
  "bills": [
   {
    "id": "tx-90r-sb612",
@@ -29,7 +25,7 @@
    "official": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=SB612",
    "textSource": "",
    "textVersion": "",
-   "lean": "",
+   "lean": "pro",
    "firstSeen": "2026-12-18"
   },
   {
@@ -132,7 +128,7 @@
    "official": "https://www.congress.gov/bill/119th-congress/senate-bill/6048",
    "textSource": "",
    "textVersion": "",
-   "lean": "",
+   "lean": "anti",
    "firstSeen": "2026-12-18"
   },
   {
@@ -151,7 +147,7 @@
    "official": "https://www.congress.gov/bill/119th-congress/senate-bill/6055",
    "textSource": "",
    "textVersion": "",
-   "lean": "",
+   "lean": "anti",
    "firstSeen": "2026-12-18"
   },
   {
