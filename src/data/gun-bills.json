@@ -1,22 +1,37 @@
 {
- "updated": "2026-12-18T15:53Z",
+ "updated": "2026-12-18T23:22Z",
  "sourcesOk": {
   "TX": true,
   "US": true,
   "MD": true
  },
- "count": 339,
+ "count": 345,
  "unsorted": [
-  "tx-90r-sb533",
-  "tx-90r-sb540",
-  "tx-90r-sb549",
-  "tx-90r-sb557",
-  "us-119-hr11444",
-  "tx-90r-hb1487",
-  "us-119-hr11403",
-  "us-119-hr11402"
+  "tx-90r-sb612",
+  "us-119-s6048",
+  "us-119-s6055"
  ],
  "bills": [
+  {
+   "id": "tx-90r-sb612",
+   "juris": "TX",
+   "jurisName": "Texas",
+   "session": "90th Legislature, Regular Session",
+   "legSession": "90R",
+   "number": "SB 612",
+   "title": "Relating to a required provision in certain governmental entity contracts regarding the carrying of handguns by license holders; providing civil penalties.",
+   "sponsor": "Hall",
+   "status": "Prefiled",
+   "category": "proposed",
+   "lastAction": "S Filed",
+   "lastActionDate": "2026-12-18",
+   "filed": "2026-12-18",
+   "official": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=SB612",
+   "textSource": "",
+   "textVersion": "",
+   "lean": "",
+   "firstSeen": "2026-12-18"
+  },
   {
    "id": "tx-90r-sb533",
    "juris": "TX",
@@ -34,7 +49,7 @@
    "official": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=SB533",
    "textSource": "https://capitol.texas.gov/tlodocs/90R/billtext/pdf/SB00533I.pdf",
    "textVersion": "I",
-   "lean": "",
+   "lean": "anti",
    "firstSeen": "2026-12-18",
    "text": "/assets/bills/tx-90r-sb533-I.pdf"
   },
@@ -53,10 +68,11 @@
    "lastActionDate": "2026-12-17",
    "filed": "2026-12-17",
    "official": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=SB540",
-   "textSource": "",
-   "textVersion": "",
-   "lean": "",
-   "firstSeen": "2026-12-18"
+   "textSource": "https://capitol.texas.gov/tlodocs/90R/billtext/pdf/SB00540I.pdf",
+   "textVersion": "I",
+   "lean": "neutral",
+   "firstSeen": "2026-12-18",
+   "text": "/assets/bills/tx-90r-sb540-I.pdf"
   },
   {
    "id": "tx-90r-sb549",
@@ -73,10 +89,11 @@
    "lastActionDate": "2026-12-17",
    "filed": "2026-12-17",
    "official": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=SB549",
-   "textSource": "",
-   "textVersion": "",
-   "lean": "",
-   "firstSeen": "2026-12-18"
+   "textSource": "https://capitol.texas.gov/tlodocs/90R/billtext/pdf/SB00549I.pdf",
+   "textVersion": "I",
+   "lean": "anti",
+   "firstSeen": "2026-12-18",
+   "text": "/assets/bills/tx-90r-sb549-I.pdf"
   },
   {
    "id": "tx-90r-sb557",
@@ -93,6 +110,45 @@
    "lastActionDate": "2026-12-17",
    "filed": "2026-12-17",
    "official": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=SB557",
+   "textSource": "https://capitol.texas.gov/tlodocs/90R/billtext/pdf/SB00557I.pdf",
+   "textVersion": "I",
+   "lean": "anti",
+   "firstSeen": "2026-12-18",
+   "text": "/assets/bills/tx-90r-sb557-I.pdf"
+  },
+  {
+   "id": "us-119-s6048",
+   "juris": "US",
+   "jurisName": "Federal",
+   "session": "119th Congress",
+   "number": "S. 6048",
+   "title": "A bill to amend chapter 44 of title 18, United States Code, to ensure that all firearms are traceable, and for other purposes.",
+   "sponsor": "Sen. Blumenthal, Richard [D-CT]",
+   "status": "Introduced",
+   "category": "proposed",
+   "lastAction": "Read twice and referred to the Committee on the Judiciary.",
+   "lastActionDate": "2026-12-17",
+   "filed": "2026-12-17",
+   "official": "https://www.congress.gov/bill/119th-congress/senate-bill/6048",
+   "textSource": "",
+   "textVersion": "",
+   "lean": "",
+   "firstSeen": "2026-12-18"
+  },
+  {
+   "id": "us-119-s6055",
+   "juris": "US",
+   "jurisName": "Federal",
+   "session": "119th Congress",
+   "number": "S. 6055",
+   "title": "A bill to end the epidemic of gun violence and build safer communities by strengthening Federal firearms laws and supporting gun violence research, intervention, and prevention initiatives.",
+   "sponsor": "Sen. Warren, Elizabeth [D-MA]",
+   "status": "Introduced",
+   "category": "proposed",
+   "lastAction": "Read twice and referred to the Committee on Finance.",
+   "lastActionDate": "2026-12-17",
+   "filed": "2026-12-17",
+   "official": "https://www.congress.gov/bill/119th-congress/senate-bill/6055",
    "textSource": "",
    "textVersion": "",
    "lean": "",
@@ -114,7 +170,7 @@
    "official": "https://www.congress.gov/bill/119th-congress/house-bill/11444",
    "textSource": "https://www.govinfo.gov/content/pkg/BILLS-119hr11444ih/pdf/BILLS-119hr11444ih.pdf",
    "textVersion": "ih",
-   "lean": "",
+   "lean": "anti",
    "firstSeen": "2026-12-17",
    "text": "/assets/bills/us-119-hr11444-ih.pdf"
   },
@@ -135,7 +191,7 @@
    "official": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB1487",
    "textSource": "https://capitol.texas.gov/tlodocs/90R/billtext/pdf/HB01487I.pdf",
    "textVersion": "I",
-   "lean": "",
+   "lean": "neutral",
    "firstSeen": "2026-12-15",
    "text": "/assets/bills/tx-90r-hb1487-I.pdf"
   },
@@ -155,7 +211,7 @@
    "official": "https://www.congress.gov/bill/119th-congress/house-bill/11403",
    "textSource": "",
    "textVersion": "",
-   "lean": "",
+   "lean": "neutral",
    "firstSeen": "2026-12-16"
   },
   {
@@ -174,7 +230,7 @@
    "official": "https://www.congress.gov/bill/119th-congress/house-bill/11402",
    "textSource": "",
    "textVersion": "",
-   "lean": "",
+   "lean": "neutral",
    "firstSeen": "2026-12-16"
   },
   {
@@ -2265,6 +2321,26 @@
    "text": "/assets/bills/us-119-hr9274-ih.pdf"
   },
   {
+   "id": "us-119-hr9298",
+   "juris": "US",
+   "jurisName": "Federal",
+   "session": "119th Congress",
+   "number": "H.R. 9298",
+   "title": "Stopping Harmful and Outrageous Torts Act",
+   "sponsor": "Rep. Schmidt, Derek [R-KS-2]",
+   "status": "Introduced",
+   "category": "proposed",
+   "lastAction": "Referred to the House Committee on the Judiciary.",
+   "lastActionDate": "2026-06-11",
+   "filed": "2026-06-11",
+   "official": "https://www.congress.gov/bill/119th-congress/house-bill/9298",
+   "textSource": "https://www.govinfo.gov/content/pkg/BILLS-119hr9298ih/pdf/BILLS-119hr9298ih.pdf",
+   "textVersion": "ih",
+   "lean": "pro",
+   "firstSeen": "2026-12-18",
+   "text": "/assets/bills/us-119-hr9298-ih.pdf"
+  },
+  {
    "id": "us-119-s4776",
    "juris": "US",
    "jurisName": "Federal",
@@ -2283,6 +2359,26 @@
    "lean": "anti",
    "firstSeen": "2026-11-10",
    "text": "/assets/bills/us-119-s4776-is.pdf"
+  },
+  {
+   "id": "us-119-s4775",
+   "juris": "US",
+   "jurisName": "Federal",
+   "session": "119th Congress",
+   "number": "S. 4775",
+   "title": "Stopping Harmful and Outrageous Torts Act",
+   "sponsor": "Sen. Cornyn, John [R-TX]",
+   "status": "Introduced",
+   "category": "proposed",
+   "lastAction": "Read twice and referred to the Committee on the Judiciary.",
+   "lastActionDate": "2026-06-11",
+   "filed": "2026-06-11",
+   "official": "https://www.congress.gov/bill/119th-congress/senate-bill/4775",
+   "textSource": "https://www.govinfo.gov/content/pkg/BILLS-119s4775is/pdf/BILLS-119s4775is.pdf",
+   "textVersion": "is",
+   "lean": "pro",
+   "firstSeen": "2026-12-18",
+   "text": "/assets/bills/us-119-s4775-is.pdf"
   },
   {
    "id": "us-119-hr9122",
@@ -2603,6 +2699,26 @@
    "lean": "anti",
    "firstSeen": "2026-11-10",
    "text": "/assets/bills/us-119-hr8059-ih.pdf"
+  },
+  {
+   "id": "us-119-s4013",
+   "juris": "US",
+   "jurisName": "Federal",
+   "session": "119th Congress",
+   "number": "S. 4013",
+   "title": "National Constitutional Carry Act",
+   "sponsor": "Sen. Lee, Mike [R-UT]",
+   "status": "Introduced",
+   "category": "proposed",
+   "lastAction": "Read twice and referred to the Committee on the Judiciary.",
+   "lastActionDate": "2026-03-05",
+   "filed": "2026-03-05",
+   "official": "https://www.congress.gov/bill/119th-congress/senate-bill/4013",
+   "textSource": "https://www.govinfo.gov/content/pkg/BILLS-119s4013is/pdf/BILLS-119s4013is.pdf",
+   "textVersion": "is",
+   "lean": "pro",
+   "firstSeen": "2026-12-18",
+   "text": "/assets/bills/us-119-s4013-is.pdf"
   },
   {
    "id": "us-119-s3946",
