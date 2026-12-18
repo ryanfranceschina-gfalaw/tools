@@ -342,7 +342,10 @@
     "us-119-hr11402": "neutral",
     "us-119-s4013": "pro",
     "us-119-s4775": "pro",
-    "us-119-hr9298": "pro"
+    "us-119-hr9298": "pro",
+    "tx-90r-sb612": "pro",
+    "us-119-s6048": "anti",
+    "us-119-s6055": "anti"
   },
   "exclude": [
     "md-2026rs-hb0012",
