@@ -259,7 +259,8 @@ def picture(src, alt, w, h, cls='', eager=False, sizes=None):
 
 def nav_html(cur, exempt=False):
     out = ['<ul>']
-    for name, tgt in (NAV_EXEMPT if exempt else NAV):
+    # Ryan 12/19/2026: one header everywhere (the homepage uses the full menu too)
+    for name, tgt in NAV:
         if isinstance(tgt, str):
             ac = ' aria-current="page"' if tgt == cur else ''
             if tgt.startswith('http'):
@@ -396,7 +397,7 @@ FOOTER_EXEMPT = FOOTER.split('<div class="ftr-grid">')[0] + '''<div class="ftr-g
 <div class="legal">''' + FOOTER.split('<div class="legal">',1)[1]
 
 def foot_for(meta):
-    f = expand(FOOTER_EXEMPT if meta.get('exempt') else FOOTER, meta).replace('YEAR', str(NOW.year))
+    f = expand(FOOTER, meta)  # Ryan 12/19/2026: one footer everywhere.replace('YEAR', str(NOW.year))
     if meta.get('lang') == 'es':
         f = f.replace('<div class="legal">', LEGAL_ES + '\n<div class="legal">', 1)
         f = f.replace('<nav class="callbar" aria-label="Quick contact">', '<nav class="callbar" aria-label="Contacto rápido" lang="es">')
@@ -532,7 +533,7 @@ def render(meta, body):
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css?v={V}">
 {xmas_tags(path, meta, "head")}
-{'' if meta.get('exempt') else '<link rel="stylesheet" href="/assets/finder/finder.css?v=' + V + '">'}
+<link rel="stylesheet" href="/assets/finder/finder.css?v={V}">
 <link rel="alternate" type="application/rss+xml" title="GFA LAW press releases" href="/press-releases/feed.xml">
 <script async src="https://www.googletagmanager.com/gtag/js?id={GA}"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag('js',new Date());gtag('config','{GA}');</script>
@@ -554,7 +555,7 @@ def render(meta, body):
 {foot_for(meta)}
 <script src="/assets/site.js?v={V}" defer></script>
 {'' if (meta.get('exempt') or serious(path)) else '<script src="/assets/fun.js?v=' + V + '" defer></script>'}
-{'' if meta.get('exempt') else '<script src="/assets/finder/finder.js?v=' + V + '" defer></script>'}
+<script src="/assets/finder/finder.js?v={V}" defer></script>
 {xmas_tags(path, meta, "body")}
 {chat_tag(meta, path)}
 </body>

@@ -65,7 +65,7 @@ function fly(){if(!on)return;sl.classList.remove('go');void sl.offsetWidth;sl.cl
 
 /* ---- canvas: falling things and sparkles ---- */
 var c,x,P=[],S=[],raf=0,w,hh,dpr=Math.min(2,W.devicePixelRatio||1),mx=-999,my=-999,mvx=0;
-var on=ls('gfa_xsnow')!=='0'&&!reduce;
+var on=!reduce;  /* Ryan 12/19/2026: no off switch; it's Christmas */
 function rs(){if(!c)return;w=c.width=innerWidth*dpr;hh=c.height=innerHeight*dpr}
 var KINDS=['snow','snow','snow','snow','snow','snow','tree','gift','orn','star','cane'];
 function mk(top){var k=KINDS[Math.floor(Math.random()*KINDS.length)],big=k!=='snow';
@@ -159,10 +159,7 @@ var cb=d.createElement('button');cb.type='button';cb.className='xcarol';cb.inner
 var lastT=0;if(!small)addEventListener('pointermove',function(e){var n2=performance.now();if(n2-lastT<70||!on)return;lastT=n2;
  if(c)S.push({k:Math.random()<.7?'star':'snow',x:e.clientX*dpr,y:e.clientY*dpr,vx:(Math.random()-.5)*dpr,vy:-.5*dpr,r:(2+Math.random()*2.5)*dpr,a:0,va:.1,life:.7,c:GOLD})},{passive:true});
 
-/* ---- switch ---- */
-var btn=d.createElement('button');btn.type='button';btn.className='xsw';
-function lab(){btn.textContent=on?'\u2744 Decorations off':'\u2744 Decorations on';btn.setAttribute('aria-pressed',on?'true':'false');H.classList.toggle('xmas-still',!on)}
-btn.addEventListener('click',function(){on=!on;ls('gfa_xsnow',on?'1':'0');lab();if(on){start();fly()}else stop()});
-lab();d.body.appendChild(btn);
+/* ---- start ---- */
+H.classList.toggle('xmas-still',!on);
 if(on){start();setTimeout(fly,3500);setInterval(fly,25000)}
 })();

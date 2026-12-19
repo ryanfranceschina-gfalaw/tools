@@ -96,9 +96,9 @@ html.xmas .ftr{border-top:3px solid #c3253a}
 .xsnowman.hop{animation:xhop .6s ease}
 @keyframes xhop{40%{transform:translateY(-18px) rotate(-6deg)}}
 /* carol button */
-.xcarol{position:fixed;left:14px;bottom:56px;z-index:61;padding:8px 13px;border-radius:999px;border:1px solid rgba(201,165,75,.5);background:rgba(31,107,52,.95);color:#F1DFA9;font:600 12.5px/1 Inter,system-ui,sans-serif;cursor:pointer}
+.xcarol{position:fixed;left:14px;bottom:14px;z-index:61;padding:8px 13px;border-radius:999px;border:1px solid rgba(201,165,75,.5);background:rgba(31,107,52,.95);color:#F1DFA9;font:600 12.5px/1 Inter,system-ui,sans-serif;cursor:pointer}
 .xcarol.on{background:#c3253a;color:#fff}
-html.xmas .xtree.l{bottom:96px}
-@media (max-width:900px){.xcarol{bottom:130px}}
+html.xmas .xtree.l{bottom:56px}
+@media (max-width:900px){.xcarol{bottom:88px}}
 @media print{.xnat,.xbeth,.xorns,.xsnowman,.xcarol{display:none!important}}
 html.xmas-still .xorn,html.xmas-still .xbeth,html.xmas-still .btn::after{animation:none}
