@@ -1,0 +1,21 @@
+/* GFA LAW, PLLC: Christmas theme. Burgundy, gold and GFA green; gold only as edges and light. */
+.xl{position:absolute;left:0;right:0;bottom:-11px;height:20px;display:flex;justify-content:space-around;pointer-events:none;
+ background:radial-gradient(120% 22px at 50% -6px,transparent 15px,rgba(201,165,75,.55) 16px,transparent 17px) 0 0/68px 20px repeat-x}
+.xl i{width:8px;height:12px;margin-top:5px;border-radius:50% 50% 45% 45%;position:relative;animation:xtw 2.3s ease-in-out infinite alternate}
+.xl i::before{content:'';position:absolute;left:2px;top:-3px;width:4px;height:4px;border-radius:1px;background:#5a4a24}
+.xl i.b0{background:#c3253a;box-shadow:0 0 10px 2px rgba(195,37,58,.7)}
+.xl i.b1{background:#E2C67C;box-shadow:0 0 10px 2px rgba(226,198,124,.75)}
+.xl i.b2{background:#2f9a52;box-shadow:0 0 10px 2px rgba(47,154,82,.7)}
+.xl i.b3{background:#f6f2e6;box-shadow:0 0 10px 2px rgba(255,255,255,.65)}
+@keyframes xtw{0%{opacity:1}100%{opacity:.35;box-shadow:none}}
+@media (prefers-reduced-motion:reduce){.xl i{animation:none}}
+.xsnow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:58}
+.xsw{position:fixed;left:14px;bottom:14px;z-index:61;padding:8px 13px;border-radius:999px;border:1px solid rgba(201,165,75,.5);
+ background:rgba(93,33,51,.92);color:#F1DFA9;font:600 12.5px/1 Inter,system-ui,sans-serif;cursor:pointer}
+.xsw:hover{border-color:#E2C67C}
+html.xmas .hdr{border-bottom-color:rgba(201,165,75,.5)}
+html.xmas .ftr{background-image:linear-gradient(180deg,rgba(93,33,51,.35),transparent 220px)}
+.closure.xm{background:linear-gradient(90deg,#4a1a28,#5d2133 40%,#4a1a28);border-bottom:2px solid #C9A54B}
+.closure.xm::before{content:'';display:block;height:3px;background:repeating-linear-gradient(135deg,#b3202a 0 12px,#f6f2e6 12px 24px,#1f6b34 24px 36px)}
+.closure.xm .xg{font:700 17px/1.2 'Playfair Display',Georgia,serif;color:#F1DFA9}
+@media (max-width:900px){.xsw{bottom:88px}}

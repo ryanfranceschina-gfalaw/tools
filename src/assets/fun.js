@@ -70,7 +70,7 @@ function holidays(y){
  add('easter',ea-2,ea,'egg','<b>Happy Easter</b> from all of us at GFA LAW.');
  add('halloween',dn(y,10,25),dn(y,10,31),'pumpkin','<b>Happy Halloween.</b> The scariest thing you can do this season? Answer police questions without a lawyer.','/resources/know-your-rights/police-stops-and-arrests-in-texas','Know what to say','leaves');
  add('thanks',th,th+3,'leaf','<b>Happy Thanksgiving</b> from all of us at GFA LAW. We are thankful for our clients and our rights.',null,null,'leaves');
- add('christmas',dn(y,12,20),dn(y,12,26),'snow','<b>Merry Christmas</b> from all of us at GFA LAW.',null,null,'snow');
+ add('christmas',dn(y,12,19),dn(y,12,30),'snow',null,null,null,null); /* 2026: greeting and snow come from the Christmas theme (assets/xmas) */
  add('newyear',dn(y,12,31),dn(y,12,31),'star','<b>Happy New Year</b> from GFA LAW.',null,null,'fireworks');
  add('newyear',dn(y,1,1),dn(y,1,1),'star','<b>Happy New Year</b> from GFA LAW. Here is to a year of freedom.',null,null,'fireworks');
  return L;
@@ -82,7 +82,7 @@ else HL.some(function(h){if(now>=h.s&&now<=h.e){hol=h;return true}});
 if(hol){
  H.setAttribute('data-hol',hol.id);
  var key='gfa_hol_'+hol.id+'_'+T.y;
- if(force||!ls(key)){
+ if(hol.msg&&(force||!ls(key))){
   var r=d.createElement('div');r.className='hol';r.setAttribute('role','region');r.setAttribute('aria-label','Holiday message');
   r.innerHTML='<div class="hol-in"><svg class="hol-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(IC[hol.ic]||IC.star)+'</svg><span>'+hol.msg+'</span>'+(hol.link?'<a href="'+hol.link+'">'+hol.lt+'</a>':'')+'</div><button class="hol-x" type="button" aria-label="Dismiss holiday message">&times;</button>';
   var hd=d.querySelector('.hdr');if(hd&&hd.parentNode)hd.parentNode.insertBefore(r,hd.nextSibling);

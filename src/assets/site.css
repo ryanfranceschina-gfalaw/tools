@@ -986,3 +986,8 @@ span.gt-chip{cursor:default;opacity:.85}
 
 /* "More" button in the homepage menu */
 .nav>ul>li>a.nav-more{border:1px solid var(--gold2);border-radius:99px;padding:7px 18px;margin-left:4px;color:var(--gold2)}.nav>ul>li>a.nav-more:hover{background:var(--gold2);color:#14301b}@media(max-width:1200px){.nav>ul>li>a.nav-more{display:inline-block;margin:8px 0}}
+
+/* office closure notice (all pages; plain on the homepage) */
+.closure{position:relative;z-index:59;background:var(--ink);border-bottom:1px solid var(--line2);font-size:14.5px;line-height:1.5}
+.closure p{max-width:1320px;margin:0 auto;padding:11px 22px}
+.closure b{color:#fff}

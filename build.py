@@ -136,6 +136,43 @@ def phone_notice(path):
              'Current clients may email their attorney directly or send a message through the client portal.')
     return '<div class="site-notice" role="status"><p>' + t + '</p></div>'
 
+# ---- Holiday closure and Christmas theme (Ryan 2026-12-19) -----------------
+# Office closed Tue 12/22/2026 through Sun 1/3/2027; reopens Mon 1/4/2027.
+# The homepage gets only the plain office-hours line (Rule 7.05(i) exempt: office hours).
+# Every other page gets the Christmas greeting with it, plus the theme (lights, snow).
+# Both remove themselves after their dates (build date here, visitor's date in the inline script).
+CLOSURE_SHOW = ('2026-12-19', '2027-01-03')
+XMAS_SHOW = ('2026-12-19', '2026-12-31')
+
+def _in(win):
+    t = (NOW - datetime.timedelta(hours=6)).strftime('%Y-%m-%d')  # Central
+    return win[0] <= t <= win[1]
+
+def closure_notice(path, meta):
+    if not _in(CLOSURE_SHOW): return ''
+    es = path.startswith('/es')
+    home = bool(meta.get('exempt')) or path == '/'
+    if es:
+        t = ('<b>Horario de fiestas:</b> Nuestra oficina estar&aacute; cerrada del martes 22 de diciembre de 2026 al domingo 3 de enero de 2027 '
+             'y reabre el lunes 4 de enero de 2027. Los mensajes recibidos durante el cierre se contestar&aacute;n a nuestro regreso.')
+        g = '<span class="xg" data-until="2026-12-31">Feliz Navidad</span> de parte de todos en GFA LAW. '
+    else:
+        t = ('<b>Holiday hours:</b> Our office is closed Tuesday, December 22, 2026 through Sunday, January 3, 2027, '
+             'and reopens Monday, January 4, 2027. Messages received while we are closed will be answered when we return.')
+        g = '<span class="xg" data-until="2026-12-31">Merry Christmas</span><span data-until="2026-12-31"> from all of us at GFA LAW. </span>'
+    if home:
+        cls, body = 'closure', t
+    else:
+        cls, body = 'closure xm', g + t
+    js = ("<script>(function(){try{var t=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Chicago'}).format(new Date());"
+          "document.querySelectorAll('[data-until]').forEach(function(e){if(t>e.getAttribute('data-until'))e.remove()})}catch(e){}})()</script>")
+    return '<div class="%s" role="status" data-until="%s"><p>%s</p></div>%s' % (cls, CLOSURE_SHOW[1], body, js)
+
+def xmas_tags(path, meta, where):
+    if not _in(XMAS_SHOW) or meta.get('exempt') or path == '/': return ''
+    if where == 'head': return '<link rel="stylesheet" href="/assets/xmas/xmas.css?v=%s">' % V
+    return '<script src="/assets/xmas/xmas.js?v=%s" defer></script>' % V
+
 NAV = [
  ('Practice Areas', [('All Practice Areas', '/about-the-firm/practice-areas', 'Everything we handle, in one place', 0),
    ('Section 1983 Civil Rights Lawsuits', '/about-the-firm/practice-areas/section-1983-civil-rights-lawsuits', '', 1),
@@ -498,6 +535,7 @@ def render(meta, body):
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css?v={V}">
+{xmas_tags(path, meta, "head")}
 <link rel="alternate" type="application/rss+xml" title="GFA LAW press releases" href="/press-releases/feed.xml">
 <script async src="https://www.googletagmanager.com/gtag/js?id={GA}"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag('js',new Date());gtag('config','{GA}');</script>
@@ -506,6 +544,7 @@ def render(meta, body):
 <body>
 <a class="skip" href="#main">Skip to content</a>
 {phone_notice(path)}
+{closure_notice(path, meta)}
 <header class="hdr"><div class="hdr-in">
 <a class="brand" href="/"><img src="/assets/img/seal-300.png" alt="" width="44" height="44"><span class="brand-t"><b>GFA LAW</b><span>Attorneys-at-Law, PLLC</span></span></a>
 <nav class="nav" id="nav" aria-label="Main">{nav_html(path, bool(meta.get("exempt")))}</nav>
@@ -518,6 +557,7 @@ def render(meta, body):
 {foot_for(meta)}
 <script src="/assets/site.js?v={V}" defer></script>
 {'' if (meta.get('exempt') or serious(path)) else '<script src="/assets/fun.js?v=' + V + '" defer></script>'}
+{xmas_tags(path, meta, "body")}
 {chat_tag(meta, path)}
 </body>
 </html>
