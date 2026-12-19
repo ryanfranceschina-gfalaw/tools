@@ -9,13 +9,25 @@ var t=ct(),m=+t.slice(5,7),day=+t.slice(8,10);
 if(!(m===12&&day>=19&&day<=31)&&!/[?&]xmas=1/.test(location.search))return;
 H.classList.add('xmas');
 /* ---- Christmas seal: green and red (Ryan 12/19/2026) ---- */
-[].forEach.call(d.querySelectorAll('img[src*="seal-300"]'),function(im){im.src=im.getAttribute('src').replace(/seal-300\.(png|webp)/,'seal-ornament.png?v=4');im.classList.add('xswing');if(im.srcset)im.removeAttribute('srcset')});
-[].forEach.call(d.querySelectorAll('source[srcset*="seal-300"]'),function(so){so.srcset=so.srcset.replace(/seal-300\.(png|webp)/g,'seal-ornament.png?v=4')});
+[].forEach.call(d.querySelectorAll('img[src*="seal-300"]'),function(im){im.src=im.getAttribute('src').replace(/seal-300\.(png|webp)/,(im.closest('.brand')?'seal-ornament-sm.webp':'seal-ornament.webp')+'?v=5');im.classList.add('xswing');if(im.srcset)im.removeAttribute('srcset')});
+[].forEach.call(d.querySelectorAll('source[srcset*="seal-300"]'),function(so){so.srcset=so.srcset.replace(/seal-300\.(png|webp)/g,'seal-ornament.webp?v=5')});
 var ls=function(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
 var reduce=W.matchMedia&&W.matchMedia('(prefers-reduced-motion: reduce)').matches;
 var small=innerWidth<900;
 var IMG='/assets/xmas/img/',IM=function(n){return IMG+'xm-'+n+'.webp'};
 var RED='#c3253a',GOLD='#E2C67C',GREEN='#2f9a52',DKG='#1f6b34',WHITE='#f6f2e6',WINE='#7b1f33';
+
+/* ---- intro: a real tree, then the camera zooms into the GFA LAW ornament (once per visit) ---- */
+(function(){var seen=false;try{seen=sessionStorage.getItem('gfa_xintro')==='1';sessionStorage.setItem('gfa_xintro','1')}catch(e){}
+ if(seen||reduce)return;
+ var ov=d.createElement('div');ov.className='xintro';ov.setAttribute('aria-hidden','true');
+ ov.innerHTML='<div class="xin-img" style="background-image:url('+IMG+(innerWidth<900?'xm-scene-m.webp':'xm-scene.webp')+')"></div><p class="xin-t">Merry Christmas<span>from GFA LAW</span></p>';
+ d.body.appendChild(ov);H.classList.add('xin-lock');
+ function end(){if(!ov)return;ov.classList.add('out');H.classList.remove('xin-lock');var o=ov;ov=null;setTimeout(function(){o.remove()},800)}
+ ov.addEventListener('click',end);addEventListener('keydown',end,{once:true});addEventListener('wheel',end,{once:true,passive:true});
+ requestAnimationFrame(function(){requestAnimationFrame(function(){if(ov)ov.classList.add('go')})});
+ setTimeout(end,3600);
+})();
 
 /* ---- lights under the header ---- */
 var hd=d.querySelector('.hdr');
@@ -152,7 +164,12 @@ var playing=false;
 function carol(){var a=ctx();if(!a||playing)return;if(a.state==='suspended')a.resume();playing=true;var t=a.currentTime+.1,q=.42;
  JOY.forEach(function(n){bell(NT[n[0]],t,Math.max(.5,n[1]*q*1.6),.16);t+=n[1]*q});
  cb.classList.add('on');setTimeout(function(){playing=false;cb.classList.remove('on')},(t-a.currentTime)*1000);toast('Joy to the world, the Lord is come!')}
-var cb=d.createElement('button');cb.type='button';cb.className='xcarol';cb.innerHTML='\u266A Play a carol';cb.addEventListener('click',carol);d.body.appendChild(cb);
+/* Christmas music: an original instrumental made with Suno for GFA LAW (Ryan 12/19/2026). Off until tapped. */
+var aud=null,cb=d.createElement('button');cb.type='button';cb.className='xcarol';cb.innerHTML='\u266A Christmas music';
+cb.addEventListener('click',function(){if(!aud){aud=new Audio('/assets/xmas/music/christmas-1.mp3');aud.loop=true;aud.volume=.55}
+ if(aud.paused){aud.play().then(function(){cb.classList.add('on');cb.innerHTML='\u266A Music on';toast('Merry Christmas from GFA LAW!')}).catch(function(){})}
+ else{aud.pause();cb.classList.remove('on');cb.innerHTML='\u266A Christmas music'}});
+d.body.appendChild(cb);
 
 /* ---- sparkle trail ---- */
 var lastT=0;if(!small)addEventListener('pointermove',function(e){var n2=performance.now();if(n2-lastT<70||!on)return;lastT=n2;
