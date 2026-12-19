@@ -160,16 +160,14 @@ def closure_notice(path, meta):
         t = ('<b>Holiday hours:</b> Our office is closed Tuesday, December 22, 2026 through Sunday, January 3, 2027, '
              'and reopens Monday, January 4, 2027. Messages received while we are closed will be answered when we return.')
         g = '<span class="xg" data-until="2026-12-31">Merry Christmas</span><span data-until="2026-12-31"> from all of us at GFA LAW. </span>'
-    if home:
-        cls, body = 'closure', t
-    else:
-        cls, body = 'closure xm', g + t
+    cls, body = 'closure xm', g + t
     js = ("<script>(function(){try{var t=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Chicago'}).format(new Date());"
           "document.querySelectorAll('[data-until]').forEach(function(e){if(t>e.getAttribute('data-until'))e.remove()})}catch(e){}})()</script>")
     return '<div class="%s" role="status" data-until="%s"><p>%s</p></div>%s' % (cls, CLOSURE_SHOW[1], body, js)
 
 def xmas_tags(path, meta, where):
-    if not _in(XMAS_SHOW) or meta.get('exempt') or path == '/': return ''
+    # Ryan 12/19/2026: "The main homepage needs it" (theme on every page, homepage included)
+    if not _in(XMAS_SHOW): return ''
     if where == 'head': return '<link rel="stylesheet" href="/assets/xmas/xmas.css?v=%s">' % V
     return '<script src="/assets/xmas/xmas.js?v=%s" defer></script>' % V
 

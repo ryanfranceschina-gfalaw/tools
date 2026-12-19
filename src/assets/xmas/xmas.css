@@ -19,3 +19,32 @@ html.xmas .ftr{background-image:linear-gradient(180deg,rgba(93,33,51,.35),transp
 .closure.xm::before{content:'';display:block;height:3px;background:repeating-linear-gradient(135deg,#b3202a 0 12px,#f6f2e6 12px 24px,#1f6b34 24px 36px)}
 .closure.xm .xg{font:700 17px/1.2 'Playfair Display',Georgia,serif;color:#F1DFA9}
 @media (max-width:900px){.xsw{bottom:88px}}
+/* corner trees and gifts */
+.xtree{position:fixed;bottom:0;z-index:57;display:flex;align-items:flex-end;pointer-events:none}
+.xtree.r{right:10px}.xtree.l{left:10px;bottom:46px}
+.xtree button{pointer-events:auto;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.xt svg{width:96px;height:120px;display:block;filter:drop-shadow(0 6px 10px rgba(0,0,0,.45))}
+.xt.shake{animation:xshake .6s ease}
+@keyframes xshake{20%{transform:rotate(-6deg)}40%{transform:rotate(5deg)}60%{transform:rotate(-3deg)}80%{transform:rotate(2deg)}}
+.xt .xo circle{animation:xtw 1.8s ease-in-out infinite alternate}
+.xt .xo circle:nth-child(2n){animation-delay:.9s}
+.xstar{transform-origin:60px 12px;animation:xspin 6s linear infinite}
+@keyframes xspin{to{transform:rotate(360deg)}}
+.xgifts{display:flex;align-items:flex-end;margin-left:-14px}
+.xtree.l .xgifts{order:-1;margin:0 -14px 0 0}
+.xgift svg{width:34px;height:34px;display:block;transition:transform .2s}
+.xgift.g2 svg{width:28px;height:28px}.xgift.g3 svg{width:31px;height:31px}
+.xgift:hover svg{transform:translateY(-3px) rotate(-4deg)}
+.xgift .lid{transition:transform .35s cubic-bezier(.3,1.6,.5,1);transform-origin:20px 14px}
+.xgift.open .lid{transform:translate(4px,-14px) rotate(18deg)}
+.xtoast{position:fixed;left:50%;bottom:150px;transform:translate(-50%,20px);z-index:62;opacity:0;pointer-events:none;padding:12px 18px;border-radius:14px;
+ background:linear-gradient(90deg,#4a1a28,#5d2133);border:1px solid #C9A54B;color:#F1DFA9;font:700 16px/1.3 'Playfair Display',Georgia,serif;box-shadow:0 10px 30px rgba(0,0,0,.4);transition:opacity .3s,transform .3s;max-width:90vw;text-align:center}
+.xtoast.on{opacity:1;transform:translate(-50%,0);animation:xfade 3.6s forwards}
+@keyframes xfade{0%,80%{opacity:1}100%{opacity:0}}
+.xsleigh{position:fixed;top:110px;left:0;width:260px;z-index:58;pointer-events:none;opacity:0;transform:translateX(-300px)}
+.xsleigh svg{width:100%;filter:drop-shadow(0 0 8px rgba(226,198,124,.6))}
+.xsleigh.go{animation:xsl 11s linear}
+@keyframes xsl{0%{opacity:0;transform:translate(-300px,30px)}8%{opacity:.95}50%{transform:translate(50vw,-20px)}92%{opacity:.95}100%{opacity:0;transform:translate(110vw,10px)}}
+html.xmas-still .xt .xo circle,html.xmas-still .xstar,html.xmas-still .xl i{animation:none}
+@media (max-width:900px){.xtree.r{bottom:72px;right:4px}.xt svg{width:70px;height:88px}.xgift svg{width:26px;height:26px}.xgift.g2 svg,.xgift.g3 svg{width:22px;height:22px}.xsleigh{width:170px;top:80px}.xtoast{bottom:180px}}
+@media print{.xtree,.xsleigh,.xsnow,.xsw,.xtoast,.xl{display:none!important}}
