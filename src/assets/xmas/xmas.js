@@ -8,6 +8,9 @@ function ct(){try{return new Intl.DateTimeFormat('en-CA',{timeZone:'America/Chic
 var t=ct(),m=+t.slice(5,7),day=+t.slice(8,10);
 if(!(m===12&&day>=19&&day<=31)&&!/[?&]xmas=1/.test(location.search))return;
 H.classList.add('xmas');
+/* ---- Christmas seal: green and red (Ryan 12/19/2026) ---- */
+[].forEach.call(d.querySelectorAll('img[src*="seal-300"]'),function(im){im.src=im.getAttribute('src').replace(/seal-300\.(png|webp)/,'seal-xmas.png');if(im.srcset)im.removeAttribute('srcset')});
+[].forEach.call(d.querySelectorAll('source[srcset*="seal-300"]'),function(so){so.srcset=so.srcset.replace(/seal-300\.(png|webp)/g,'seal-xmas.png')});
 var ls=function(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
 var reduce=W.matchMedia&&W.matchMedia('(prefers-reduced-motion: reduce)').matches;
 var small=innerWidth<900;
