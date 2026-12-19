@@ -5,117 +5,14 @@ short: Start Your Case Review
 schema: ContactPage
 ---
 <section class="phero"><div class="wrap">{{crumbs}}
-<p class="eyebrow">Start Here</p><h1>Start Your Case Review</h1>
-<p class="lede">Answer one or two quick questions below and we will give you the one form that fits your matter. Already sent us an intake? <a href="/payments">Pay the fee</a> and email <a href="mailto:info@gfalaw.us">info@gfalaw.us</a> so we can match it.</p>
+<p class="eyebrow">Start Here</p><h1>Request a Case Review</h1>
+<p class="lede">Answer one or two quick questions and get the one intake form built for your matter.</p>
 </div></section>
-<style>
-.rf{max-width:760px;margin:0 auto;background:#fff;border:1px solid #e3d6b4;border-top:4px solid #c9a54b;border-radius:16px;padding:24px 24px 20px;color:#22301f}
-.rf .rf-step{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#8a6d1f;margin:0 0 6px}
-.rf .rf-q{font-size:20px;font-weight:600;margin:6px 0 14px;color:#14301b}
-.rf .rf-opts{display:grid;gap:10px}
-.rf button.rf-o{display:block;width:100%;text-align:left;font:inherit;font-size:16px;line-height:1.4;padding:14px 16px;min-height:52px;border:1px solid #d9cba5;border-radius:12px;background:#fbf8f0;color:#22301f;cursor:pointer}
-.rf button.rf-o:hover,.rf button.rf-o:focus-visible{border-color:#c9a54b;background:#fff;outline:2px solid #c9a54b;outline-offset:1px}
-.rf button.rf-o.pb{background:#f3f7f2;border-color:#b9cdb5}
-.rf .rf-back{margin-top:14px;background:none;border:0;color:#14301b;text-decoration:underline;font:inherit;font-size:15px;cursor:pointer;padding:6px 0;margin-right:14px}
-.rf .rf-res h2{margin:4px 0 8px;font-size:24px;color:#14301b}
-.rf .rf-res p{margin:8px 0;font-size:16px;line-height:1.55}
-.rf .rf-price{display:inline-block;margin:2px 0 6px;padding:6px 12px;border-radius:999px;background:#14301b;color:#fff;font-size:15px}
-.rf .rf-warn{background:#fff4d6;border:1px solid #e0c200;border-radius:10px;padding:10px 12px;margin:12px 0;font-size:15px}
-.rf .rf-go{display:block;text-align:center;font-size:18px;padding:16px;margin:16px 0 6px}
-.rf .rf-alt{font-size:14.5px;color:#3d4a39}
-</style>
+<style>.phero{padding:26px 0 20px!important}#review{padding-top:26px}</style>
 <section class="sec cream" id="review"><div class="wrap">
-<div class="rf" id="finder" aria-live="polite">
-<p class="rf-step" id="rf-step">Question 1</p>
-<div id="rf-body"><noscript><p>This page needs JavaScript. Please call the office at 254-405-1726 or email intake@gfalaw.us and we will send you the right form.</p></noscript></div>
-</div>
-<p class="sm center" style="margin-top:18px">General information, not legal advice. Sending a form does not make GFA LAW your lawyer.</p>
+<p class="center sm" style="margin:0 0 14px">Already sent us an intake? <a href="/payments">Pay the fee</a> and email <a href="mailto:info@gfalaw.us">info@gfalaw.us</a> so we can match it.</p>
+<div class="rf" id="finder" aria-live="polite"><noscript><p>This page needs JavaScript. Please call the office at 254-405-1726 or email intake@gfalaw.us and we will send you the right form.</p></noscript></div>
 </div></section>
-<script>
-(function(){
-var F='https://gfa-law-pllc.mycase.com/contact_us/';
-var CRIM=F+'5z5x4nuEAqH9Rj9QrGyBdDBy', PB=F+'tV99Frbor6aVhkfXGLK2Abhc';
-var W={
- traffic:['Traffic Stop or Detention','8hyvwqY2APZNGq6tRRFTGFEv'],
- arrest:['Arrest Without Probable Cause','wk8yVYGCyjEjiZvwMs5mDDF8'],
- force:['Excessive Force or Injury by Police','z2kVE5HDdBjmQKaq83mTFF9E'],
- jail:['Jail, Prison or Custody Conditions','Bxajjro29kN1PY8TJM78BnSY'],
- search:['Home Entry, Search or Seized Property','BeySrRiWZBsWtPVNGST4E47r'],
- police:['Police Encounters','Qu3JnbDKRwQMpuzUigWp6xX9'],
- speech:['Free Speech, Recording and Retaliation','BQQZ1Aepwj5ZLMVPenqhdDK4'],
- guns:['Firearms and Second Amendment','XK1FxthgrneJwHHtDYgPorwt'],
- records:['Public Records Request Denied or Ignored','BjgeeK33EJretrQjMup4g7jF'],
- school:['School or University Discipline','vMR7u5P4tetsmZaEmYnqNgik'],
- code:['Code Enforcement, Permits or Property','fqQ41ziPGs2yU9ZfiVqQ2NYU'],
- license:['Professional License Action','dJ4ca7Y3MLVZKvKHfy3gvpLA'],
- gov:['Government Agencies','aYLyubUTk79oMPoZH77hPBdS'],
- work:['Employment and Workplace','k4fEWk2DABDzDAo7C2CuBDGE'],
- po:['Protective Order','XoAnp5tk4eDa2u3CQ6Nf2Jao'],
- contract:['Contract or Agreement Review','vYAz2LjmujyD642teeA7ksn3'],
- dispute:['Dispute or Demand Letter','GLs91HxCMAN8pKoUKgZtFYQy'],
- clear:['Record Clearing (Expunction or Nondisclosure)','kfJxTGJaCD2k1u7WxYQ9m1h6'],
- other:['General Civil Matter','cWTQ8ouhC61zdqTNAq3vUXuo']};
-var hist=[], body=document.getElementById('rf-body'), stepEl=document.getElementById('rf-step');
-function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
-function show(fn){hist.push(fn);fn();}
-function back(){hist.pop();var f=hist[hist.length-1];if(f)f();}
-function backBtns(){return hist.length>1?'<button type="button" class="rf-back" data-b="1">Back</button><button type="button" class="rf-back" data-r="1">Start over</button>':'';}
-function wire(){var b=body.querySelector('[data-b]');if(b)b.onclick=back;var r=body.querySelector('[data-r]');if(r)r.onclick=function(){hist=[];show(q1);};}
-function ask(n,q,opts){
- stepEl.textContent='Question '+n;
- var h='<p class="rf-q" id="rf-q">'+esc(q)+'</p><div class="rf-opts" role="group" aria-labelledby="rf-q">';
- opts.forEach(function(o,i){h+='<button type="button" class="rf-o'+(o[2]?' pb':'')+'" data-i="'+i+'">'+esc(o[0])+'</button>';});
- body.innerHTML=h+'</div>'+backBtns(); wire();
- body.querySelectorAll('.rf-o').forEach(function(b){b.onclick=function(){show(opts[+b.dataset.i][1]);};});
- if(hist.length>1){var f=body.querySelector('.rf-o');if(f)f.focus();}
-}
-var URG='<p class="rf-warn"><b>Court date, deadline, or someone in jail in the next 7 days?</b> Call the office now at <a href="tel:+12544051726">254-405-1726</a>, then send the form. Deadlines keep running until you sign an agreement with GFA LAW.</p>';
-var PBALT='<p class="rf-alt">Cannot pay? <a href="#" data-pb="1">Send a pro bono request instead</a>.</p>';
-function result(title,price,text,label,url,ext,pbalt){
- stepEl.textContent='Your form';
- body.innerHTML='<div class="rf-res"><h2 tabindex="-1">'+esc(title)+'</h2><span class="rf-price">'+esc(price)+'</span>'+text+URG+
- '<a class="btn rf-go" href="'+url+'"'+(ext?' target="_blank" rel="noopener"':'')+'>'+esc(label)+'</a>'+(pbalt?PBALT:'')+'</div>'+backBtns();
- wire(); var p=body.querySelector('[data-pb]'); if(p)p.onclick=function(e){e.preventDefault();show(probono);};
- body.querySelector('h2').focus();
-}
-function wlr(k){return function(){var c=W[k];result(c[0],'$350 Written Legal Review',
- '<p>Fill out this form about what happened, then pay the $350 fee. A licensed attorney studies it and sends you a written analysis, with no meeting required. Texas and Maryland matters.</p>',
- 'Open the '+c[0]+' form',F+c[1],true,true);};}
-function crim(){result('Criminal Defense Consultation','$350 consultation',
- '<p>Fill out the criminal intake, pay the $350 consultation fee, and meet with an attorney in our Temple office or by video. Starting fees for representation are on our <a href="/criminal">criminal defense page</a>. Texas matters only.</p>',
- 'Open the Criminal Defense form',CRIM,true,true);}
-function ffrr(){result('Restore My Rights (federal firearm rights)','No consultation fee',
- '<p>Answer four screening questions. If nothing rules you out, you continue to our secure application and we check your eligibility. There is no consultation fee.</p><p>If we take your matter, our $5,000 fee is paid in advance into our client trust account. The Department limits how many applications it accepts, and no one can guarantee a place. If your application does not get a place in the window, we refund $4,000; the firm keeps $1,000 for preparing your application, credited toward your next application with us.</p>',
- 'Start Restore My Rights','/tools/restore-my-rights',false,false);}
-function probono(){result('Pro Bono Request','No fee to send',
- '<p>Tell us about your matter on our pro bono form. We keep a limited number of pro bono places. A request does not guarantee a review, and if we do review it, it may not be quick.</p><p>GFA LAW attorneys are not court-appointed counsel. If you are charged with a crime and need a court-appointed attorney, ask the court or the magistrate.</p>',
- 'Open the Pro Bono Request form',PB,true,false);}
-function police(){ask(2,'What happened with the police?',[
- ['Pulled over, stopped or held',wlr('traffic')],['Arrested without a good reason',wlr('arrest')],
- ['Force was used or I was hurt',wlr('force')],['Jail or prison conditions or medical care',wlr('jail')],
- ['My home was entered or searched, or property was taken',wlr('search')],['Something else',wlr('police')]]);}
-function gov(){ask(2,'Which fits best?',[
- ['A public records request was denied or ignored',wlr('records')],['A school or university',wlr('school')],
- ['Code enforcement, a permit, zoning or my property',wlr('code')],['A professional or occupational license',wlr('license')],
- ['Another government agency problem',wlr('gov')]]);}
-function biz(){ask(2,'Which fits best?',[
- ['I want a contract or agreement reviewed',wlr('contract')],['A demand letter or a dispute with a person or business',wlr('dispute')]]);}
-function q1(){ask(1,'What do you need help with?',[
- ['I am charged with a crime, have a warrant, or am under investigation',crim],
- ['Clearing an old arrest or charge from my record',wlr('clear')],
- ['The police: a stop, arrest, force, search, jail or seized property',police],
- ['I was punished for speaking, filming, posting or protesting',wlr('speech')],
- ['Firearms: carrying, owning, or getting a seized gun back',wlr('guns')],
- ['Federal law bars me from having guns and I want my rights restored',ffrr],
- ['A city, county, agency or school, including public records',gov],
- ['I was fired or punished at work for an unlawful reason',wlr('work')],
- ['A protective order',wlr('po')],
- ['A contract, a demand letter, or a dispute with a person or business',biz],
- ['Something else',wlr('other')],
- ['I cannot pay and need free (pro bono) help',probono,1]]);}
-show(q1);
-})();
-</script>
 
 <section class="sec tight" id="office"><div class="wrap"><div class="sec-head center"><p class="eyebrow">Contact</p><h2>Reach the office</h2></div><div class="grid g3">
 <div class="card cbox"><div class="ic">{{icon:phone}}</div><div><h3>Call or text</h3><p><a href="tel:+12544051726">254-405-1726</a><br><a href="sms:+12544051726">Send a text</a><br><span data-phone-on>Office phone: 254-405-1726, answered weekdays 10 AM to 4 PM.</span></p></div></div>

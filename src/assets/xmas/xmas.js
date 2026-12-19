@@ -29,7 +29,9 @@ function treeSVG(id){
  '<g class="xo"><circle cx="48" cy="56" r="4" fill="'+RED+'"/><circle cx="74" cy="60" r="4" fill="'+GOLD+'"/><circle cx="40" cy="84" r="4.5" fill="'+WHITE+'"/><circle cx="66" cy="90" r="4.5" fill="'+RED+'"/><circle cx="86" cy="86" r="4" fill="'+GOLD+'"/><circle cx="32" cy="112" r="5" fill="'+GOLD+'"/><circle cx="58" cy="116" r="5" fill="'+WHITE+'"/><circle cx="84" cy="112" r="5" fill="'+RED+'"/></g>'+
  '<path class="xstar" d="m60 2 3.5 7.2 7.9 1.1-5.7 5.6 1.3 7.9L60 20.1l-7 3.7 1.3-7.9-5.7-5.6 7.9-1.1z" fill="'+GOLD+'"/></svg>'}
 function giftSVG(c,r){return '<svg viewBox="0 0 40 40" aria-hidden="true"><g class="lid"><rect x="2" y="10" width="36" height="9" rx="2" fill="'+c+'"/><rect x="17" y="10" width="6" height="9" fill="'+r+'"/><path d="M20 10c-6-8-14-4-8 0M20 10c6-8 14-4 8 0" fill="none" stroke="'+r+'" stroke-width="3"/></g><rect x="5" y="19" width="30" height="19" rx="2" fill="'+c+'"/><rect x="17" y="19" width="6" height="19" fill="'+r+'"/></svg>'}
-var MSG=['Merry Christmas from GFA LAW!','Peace on earth, and your rights intact.','Glory to God in the highest!','Happy holidays from CJ and Ryan.','May your new year be free.','Know your rights, and have a merry Christmas.'];
+var MSG=['Merry Christmas from GFA LAW!','\u201cFor unto us a child is born, unto us a son is given.\u201d Isaiah 9:6','\u201cGlory to God in the highest, and on earth peace, good will toward men.\u201d Luke 2:14',
+ '\u201cO come, let us adore him, Christ the Lord.\u201d','\u201cBehold, I bring you good tidings of great joy.\u201d Luke 2:10','Merry Christmas from CJ and Ryan!',
+ '\u201cAnd thou shalt call his name JESUS: for he shall save his people from their sins.\u201d Matthew 1:21','\u201cAnd the Word was made flesh, and dwelt among us.\u201d John 1:14','Joy to the world, the Lord is come!'];
 function corner(side,id){
  var w=d.createElement('div');w.className='xtree '+side;
  w.innerHTML='<button type="button" class="xt" aria-label="Shake the Christmas tree">'+treeSVG(id)+'</button>'+
@@ -84,7 +86,7 @@ function draw(p){x.save();x.translate(p.x,p.y);x.rotate(p.a);var r=p.r;
 function burst(px,py,nn,kinds){if(!on||!c)return;for(var i=0;i<nn;i++){var an=Math.random()*6.3,sp=(2+Math.random()*5)*dpr,k=kinds[Math.floor(Math.random()*kinds.length)];
  S.push({k:k,x:px*dpr,y:py*dpr,vx:Math.cos(an)*sp,vy:Math.sin(an)*sp-3*dpr,r:(k==='snow'?2.5:5+Math.random()*4)*dpr,a:0,va:(Math.random()-.5)*.3,life:1,c:[RED,GOLD,GREEN,WHITE][i%4]})}if(!raf)loop()}
 function start(){if(c)return;c=d.createElement('canvas');c.className='xsnow';c.setAttribute('aria-hidden','true');d.body.appendChild(c);x=c.getContext('2d');rs();
- var N=small?45:85;P=[];for(var i=0;i<N;i++)P.push(mk(true));loop()}
+ var N=small?60:120;P=[];for(var i=0;i<N;i++)P.push(mk(true));loop()}
 function stop(){cancelAnimationFrame(raf);raf=0;if(c){c.remove();c=null}P=[];S=[]}
 function loop(){if(!c){raf=0;return}x.clearRect(0,0,w,hh);var tt=performance.now()/1000;mvx*=.94;
  for(var i=0;i<P.length;i++){var p=P[i];p.y+=p.v;p.x+=Math.sin(tt+p.s)*.35*dpr+p.vx;p.vx*=.95;p.a+=p.va;
@@ -98,10 +100,69 @@ addEventListener('pointerleave',function(){mx=my=-999});
 d.addEventListener('pointerdown',function(e){var tg=e.target;if(tg.closest&&tg.closest('a,button,input,select,textarea,label,iframe,[role=button],.nav'))return;burst(e.clientX,e.clientY,14,['snow','star','orn'])},{passive:true});
 d.addEventListener('visibilitychange',function(){if(d.hidden){cancelAnimationFrame(raf);raf=0}else if(on&&c&&!raf)loop()});
 
+
+/* ---- countdown in the greeting strip ---- */
+var cd=d.querySelector('.closure.xm p');
+if(cd){var left=25-day,txt=left>1?left+' days until Christmas':left===1?'Christmas Eve! One day until Christmas':left===0?'Christmas Day! Christ is born.':'';
+ if(txt){var b=d.createElement('span');b.className='xcd';b.textContent=txt;cd.appendChild(b)}}
+
+/* ---- star of Bethlehem, hanging ornaments and holly in the first hero ---- */
+var hero=d.querySelector('.hero,.phero');
+if(hero){
+ var st=d.createElement('div');st.className='xbeth';st.setAttribute('aria-hidden','true');
+ st.innerHTML='<svg viewBox="0 0 200 200"><defs><radialGradient id="xbg"><stop offset="0" stop-color="#fff8dc" stop-opacity=".95"/><stop offset=".25" stop-color="#E2C67C" stop-opacity=".55"/><stop offset="1" stop-color="#E2C67C" stop-opacity="0"/></radialGradient></defs>'+
+  '<circle cx="100" cy="100" r="96" fill="url(#xbg)"/><g fill="#fff8dc"><path d="M100 6 106 92 194 100 106 108 100 194 94 108 6 100 94 92z"/><path d="M100 40 104 96 160 100 104 104 100 160 96 104 40 100 96 96z" transform="rotate(45 100 100)" opacity=".7"/></g></svg>';
+ hero.appendChild(st);
+ var og=d.createElement('div');og.className='xorns';
+ var cols=[RED,GOLD,GREEN,WHITE,RED,GOLD,WINE],k=small?4:7,hh2='';
+ for(var o=0;o<k;o++){var len=40+((o*53)%90);
+  hh2+='<button type="button" class="xorn" aria-label="Ornament" style="left:'+(6+o*(88/(k-1||1)))+'%;--len:'+len+'px;animation-delay:-'+(o*.7)+'s"><i style="background:radial-gradient(circle at 35% 30%,#fff9 0,'+cols[o%cols.length]+' 45%,#0006 100%)"></i></button>'}
+ og.innerHTML=hh2;hero.appendChild(og);
+ [].forEach.call(og.querySelectorAll('.xorn'),function(b){b.addEventListener('click',function(e){b.classList.remove('spin');void b.offsetWidth;b.classList.add('spin');burst(e.clientX,e.clientY,18,['star','snow','orn']);chime(660+Math.random()*440)})});
+}
+
+/* ---- nativity and snowbank above the footer ---- */
+var ft=d.querySelector('.ftr');
+if(ft){var nv=d.createElement('div');nv.className='xnat';
+ nv.innerHTML='<div class="xbank" aria-hidden="true"></div><div class="xnat-in"><svg viewBox="0 0 420 170" aria-hidden="true"><g fill="none" stroke="#E2C67C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">'+
+  '<path d="M90 160V78L210 22l120 56v82"/><path d="M70 86 210 18l140 68"/><path d="M110 160V90M310 160V90"/>'+
+  '<path d="M172 160l8-34h60l8 34M176 140h68"/><path d="M186 126q24-14 48 0"/><circle cx="210" cy="118" r="6"/>'+
+  '<circle cx="150" cy="92" r="8"/><path d="M150 100q-20 20-16 60h32q4-40-16-60z"/><path d="M142 92q8-14 16 0"/>'+
+  '<circle cx="270" cy="86" r="8"/><path d="M270 94q-18 22-14 66h28q4-44-14-66z"/><path d="M286 96v64"/>'+
+  '</g><path fill="#fff8dc" d="M210 0l3 9 9 1-9 3-3 9-3-9-9-3 9-1z"/><path d="M210 22V8" stroke="#fff8dc" stroke-width="1" opacity=".6"/></svg>'+
+  '<p class="xverse">\u201cFor unto you is born this day in the city of David a Saviour, which is Christ the Lord.\u201d <span>Luke 2:11</span></p>'+
+  '<p class="xwish">Merry Christmas from all of us at GFA LAW</p></div>';
+ ft.parentNode.insertBefore(nv,ft)}
+
+/* ---- snowman beside the left tree ---- */
+if(!small){var sm=d.createElement('button');sm.type='button';sm.className='xsnowman';sm.setAttribute('aria-label','Snowman');
+ sm.innerHTML='<svg viewBox="0 0 60 90" aria-hidden="true"><circle cx="30" cy="66" r="20" fill="#f6f2e6"/><circle cx="30" cy="36" r="14" fill="#fff"/><circle cx="30" cy="16" r="10" fill="#fff"/>'+
+  '<rect x="20" y="2" width="20" height="6" fill="#111"/><rect x="16" y="7" width="28" height="3" fill="#111"/><path d="M30 17l9 2-9 1z" fill="#e67e22"/><circle cx="26" cy="13" r="1.4" fill="#111"/><circle cx="34" cy="13" r="1.4" fill="#111"/>'+
+  '<path d="M18 26q12 6 24 0l-2 5q-10 4-20 0z" fill="'+RED+'"/><path d="M38 28l4 12h-5z" fill="'+RED+'"/><circle cx="30" cy="36" r="1.6" fill="#111"/><circle cx="30" cy="44" r="1.6" fill="#111"/>'+
+  '<path d="M17 36 4 26M43 36l13-10" stroke="#6b4423" stroke-width="2"/></svg>';
+ d.body.appendChild(sm);sm.addEventListener('click',function(e){sm.classList.remove('hop');void sm.offsetWidth;sm.classList.add('hop');burst(e.clientX,e.clientY,20,['snow']);toast('Merry Christmas from GFA LAW!')})}
+
+/* ---- carol: Joy to the World (Isaac Watts, 1719; tune 1839, public domain) ---- */
+var AC=null;function ctx(){if(!AC){var A=W.AudioContext||W.webkitAudioContext;if(!A)return null;AC=new A()}return AC}
+function bell(f,t0,dur,vol){var a=ctx();if(!a)return;var o=a.createOscillator(),o2=a.createOscillator(),g=a.createGain();o.type='sine';o2.type='triangle';o.frequency.value=f;o2.frequency.value=f*2;
+ g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(vol||.18,t0+.02);g.gain.exponentialRampToValueAtTime(.001,t0+dur);o.connect(g);o2.connect(g);g.connect(a.destination);o.start(t0);o2.start(t0);o.stop(t0+dur+.05);o2.stop(t0+dur+.05)}
+function chime(f){var a=ctx();if(a)bell(f,a.currentTime,1.2,.12)}
+var NT={D4:293.66,E4:329.63,'F#4':369.99,G4:392,A4:440,B4:493.88,'C#5':554.37,D5:587.33};
+var JOY=[['D5',1.5],['C#5',.5],['B4',1.5],['A4',.5],['G4',1.5],['F#4',.5],['E4',1],['D4',1.5],['A4',.5],['B4',1.5],['B4',.5],['C#5',1.5],['C#5',.5],['D5',3]];
+var playing=false;
+function carol(){var a=ctx();if(!a||playing)return;if(a.state==='suspended')a.resume();playing=true;var t=a.currentTime+.1,q=.42;
+ JOY.forEach(function(n){bell(NT[n[0]],t,Math.max(.5,n[1]*q*1.6),.16);t+=n[1]*q});
+ cb.classList.add('on');setTimeout(function(){playing=false;cb.classList.remove('on')},(t-a.currentTime)*1000);toast('Joy to the world, the Lord is come!')}
+var cb=d.createElement('button');cb.type='button';cb.className='xcarol';cb.innerHTML='\u266A Play a carol';cb.addEventListener('click',carol);d.body.appendChild(cb);
+
+/* ---- sparkle trail ---- */
+var lastT=0;if(!small)addEventListener('pointermove',function(e){var n2=performance.now();if(n2-lastT<70||!on)return;lastT=n2;
+ if(c)S.push({k:Math.random()<.7?'star':'snow',x:e.clientX*dpr,y:e.clientY*dpr,vx:(Math.random()-.5)*dpr,vy:-.5*dpr,r:(2+Math.random()*2.5)*dpr,a:0,va:.1,life:.7,c:GOLD})},{passive:true});
+
 /* ---- switch ---- */
 var btn=d.createElement('button');btn.type='button';btn.className='xsw';
 function lab(){btn.textContent=on?'\u2744 Decorations off':'\u2744 Decorations on';btn.setAttribute('aria-pressed',on?'true':'false');H.classList.toggle('xmas-still',!on)}
 btn.addEventListener('click',function(){on=!on;ls('gfa_xsnow',on?'1':'0');lab();if(on){start();fly()}else stop()});
 lab();d.body.appendChild(btn);
-if(on){start();setTimeout(fly,3500);setInterval(fly,45000)}
+if(on){start();setTimeout(fly,3500);setInterval(fly,25000)}
 })();

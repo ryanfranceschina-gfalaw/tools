@@ -191,9 +191,8 @@ NAV = [
    ('Our Cases and Coverage', '/results', 'Case announcements and news', 0),
    ('Press', '/press-releases', 'News coverage and press releases', 0),
    ('On the Radio', '/about-the-firm/on-the-radio', 'Hear us on KMIL 105.1 FM', 0)]),
- ('Contact', [('Criminal Defense Consultation', '/criminal', 'Fees and intake', 0),
-   ('Civil Case Review', '/civil', 'Written Legal Review', 0),
-   ('Pro Bono Request', '/civil#pro-bono', 'Free request, limited places', 0),
+ ('Contact', [('Criminal Defense Fees', '/criminal', 'Starting fees and how it works', 0),
+   ('Civil Written Legal Review', '/civil', 'How the $350 review works', 0),
    ('Payments', '/payments', 'Consultation and review fees', 0),
    ('Where Is My Case Review?', '/status', 'Stages and timing', 0),
    ('Client Portal Help', '/portal', 'Documents, messages, payments', 0),
@@ -213,8 +212,7 @@ NAV_EXEMPT = [
    ('Federal Firearm Rights Restoration', '/about-the-firm/practice-areas/federal-firearm-rights-restoration', '', 1)]),
  ('Attorneys', [('CJ Grisham', '/about-the-firm/cj-grisham', 'Senior Partner', 0),
    ('Ryan Franceschina', '/about-the-firm/ryan-franceschina', 'Managing Partner', 0)]),
- ('Contact', [('Criminal Defense Consultation', '/criminal', '$350 initial consultation', 0), ('Civil Case Review', '/civil', '$350 initial review', 0),
-   ('Contact the Firm', '/contact/contact-gfa-law', '', 0), ('Payments', '/payments', 'Credit cards accepted', 0), ('Español', '/es', '', 0)]),
+ ('Contact', [('Criminal Defense Consultation', '/criminal', '$350 initial consultation', 0), ('Civil Case Review', '/civil', '$350 initial review', 0), ('Payments', '/payments', 'Credit cards accepted', 0), ('Español', '/es', '', 0)]),
  ('More', '/tools'),
  ('Client Login', 'https://www.mycase.com/login'),
 ]
@@ -534,6 +532,7 @@ def render(meta, body):
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css?v={V}">
 {xmas_tags(path, meta, "head")}
+{'' if meta.get('exempt') else '<link rel="stylesheet" href="/assets/finder/finder.css?v=' + V + '">'}
 <link rel="alternate" type="application/rss+xml" title="GFA LAW press releases" href="/press-releases/feed.xml">
 <script async src="https://www.googletagmanager.com/gtag/js?id={GA}"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag('js',new Date());gtag('config','{GA}');</script>
@@ -555,6 +554,7 @@ def render(meta, body):
 {foot_for(meta)}
 <script src="/assets/site.js?v={V}" defer></script>
 {'' if (meta.get('exempt') or serious(path)) else '<script src="/assets/fun.js?v=' + V + '" defer></script>'}
+{'' if meta.get('exempt') else '<script src="/assets/finder/finder.js?v=' + V + '" defer></script>'}
 {xmas_tags(path, meta, "body")}
 {chat_tag(meta, path)}
 </body>
