@@ -9,7 +9,11 @@ var t=ct(),m=+t.slice(5,7),day=+t.slice(8,10);
 if(!(m===12&&day>=19&&day<=31)&&!/[?&]xmas=1/.test(location.search))return;
 H.classList.add('xmas');
 /* ---- Christmas seal: green and red (Ryan 12/19/2026) ---- */
-[].forEach.call(d.querySelectorAll('img[src*="seal-300"]'),function(im){im.src=im.getAttribute('src').replace(/seal-300\.(png|webp)/,(im.closest('.brand')?'seal-ornament-sm.webp':'seal-ornament.webp')+'?v=5');im.classList.add('xswing');var sw=im.closest('.seal-wrap');if(sw){var gl=d.createElement('span');gl.className='xglare';gl.style.setProperty('--m','url('+im.src+')');sw.appendChild(gl)}if(im.srcset)im.removeAttribute('srcset')});
+[].forEach.call(d.querySelectorAll('img[src*="seal-300"]'),function(im){im.src=im.getAttribute('src').replace(/seal-300\.(png|webp)/,(im.closest('.brand')?'seal-ornament-sm.webp':'seal-ornament.webp')+'?v=5');/* Ryan 12/19/2026: a real turning glass ball (video from Grok Imagine, keyed to transparent), not a tilted picture */
+ var vt=d.createElement('video'),okv=false;try{okv=!!vt.canPlayType('video/webm; codecs="vp9"')&&!/^((?!chrome|android).)*safari/i.test(navigator.userAgent)}catch(e){}
+ if(okv&&!reduce){vt.src='/assets/xmas/img/seal-ornament-turn.webm?v=2';vt.muted=true;vt.loop=true;vt.autoplay=true;vt.playsInline=true;vt.setAttribute('playsinline','');vt.setAttribute('aria-hidden','true');
+  vt.poster=im.src;vt.className=im.className+' xvid';if(im.getAttribute('width'))vt.width=im.width;if(im.getAttribute('height'))vt.height=im.height;
+  im.parentNode.insertBefore(vt,im);im.style.display='none';vt.play&&vt.play().catch(function(){})}if(im.srcset)im.removeAttribute('srcset')});
 [].forEach.call(d.querySelectorAll('source[srcset*="seal-300"]'),function(so){so.srcset=so.srcset.replace(/seal-300\.(png|webp)/g,'seal-ornament.webp?v=5')});
 var ls=function(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
 var reduce=W.matchMedia&&W.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -164,11 +168,21 @@ var playing=false;
 function carol(){var a=ctx();if(!a||playing)return;if(a.state==='suspended')a.resume();playing=true;var t=a.currentTime+.1,q=.42;
  JOY.forEach(function(n){bell(NT[n[0]],t,Math.max(.5,n[1]*q*1.6),.16);t+=n[1]*q});
  cb.classList.add('on');setTimeout(function(){playing=false;cb.classList.remove('on')},(t-a.currentTime)*1000);toast('Joy to the world, the Lord is come!')}
-/* Christmas music: an original instrumental made with Suno for GFA LAW (Ryan 12/19/2026). Off until tapped. */
-var aud=null,cb=d.createElement('button');cb.type='button';cb.className='xcarol';cb.innerHTML='\u266A Christmas music';
-cb.addEventListener('click',function(){if(!aud){aud=new Audio('/assets/xmas/music/christmas-1.mp3');aud.loop=true;aud.volume=.55}
- if(aud.paused){aud.play().then(function(){cb.classList.add('on');cb.innerHTML='\u266A Music on';toast('Merry Christmas from GFA LAW!')}).catch(function(){})}
- else{aud.pause();cb.classList.remove('on');cb.innerHTML='\u266A Christmas music'}});
+/* Christmas music: an original instrumental made with Suno for GFA LAW. On by default (Ryan 12/19/2026).
+   Browsers allow sound only after the visitor's first tap, click or key press, so it starts then; it resumes where it
+   left off on the next page; the button turns it off for the rest of the visit. */
+var ss=function(k,v){try{if(v===undefined)return sessionStorage.getItem(k);sessionStorage.setItem(k,v)}catch(e){return null}};
+var aud=new Audio('/assets/xmas/music/christmas-1.mp3'),cb=d.createElement('button');aud.loop=true;aud.volume=.5;aud.preload='auto';
+cb.type='button';cb.className='xcarol';
+function setLab(){var p=!aud.paused;cb.classList.toggle('on',p);cb.innerHTML=p?'\u266A Music on':'\u266A Christmas music'}
+try{var t0=parseFloat(ss('gfa_xmus_t')||'0');if(t0)aud.addEventListener('loadedmetadata',function(){try{aud.currentTime=t0%(aud.duration||9999)}catch(e){}},{once:true})}catch(e){}
+function tryPlay(){if(ss('gfa_xmus')==='off')return Promise.resolve();return aud.play().then(setLab).catch(function(){})}
+var kick=function(e){if(e&&e.target&&cb.contains(e.target))return;tryPlay();['pointerdown','keydown','touchstart'].forEach(function(ev){removeEventListener(ev,kick,true)})};
+tryPlay().then(function(){if(aud.paused&&ss('gfa_xmus')!=='off')['pointerdown','keydown','touchstart'].forEach(function(ev){addEventListener(ev,kick,true)})});
+cb.addEventListener('click',function(e){e.stopPropagation();if(aud.paused){ss('gfa_xmus','on');aud.play().then(setLab).catch(function(){})}else{ss('gfa_xmus','off');aud.pause();setLab()}});
+addEventListener('pagehide',function(){ss('gfa_xmus_t',String(aud.currentTime||0))});
+setInterval(function(){if(!aud.paused)ss('gfa_xmus_t',String(aud.currentTime))},2000);
+aud.addEventListener('play',setLab);aud.addEventListener('pause',setLab);setLab();
 d.body.appendChild(cb);
 
 /* ---- sparkle trail ---- */
