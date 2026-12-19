@@ -142,7 +142,7 @@ def phone_notice(path):
 # Every other page gets the Christmas greeting with it, plus the theme (lights, snow).
 # Both remove themselves after their dates (build date here, visitor's date in the inline script).
 CLOSURE_SHOW = ('2026-12-19', '2027-01-03')
-XMAS_SHOW = ('2026-12-19', '2026-12-31')
+XMAS_SHOW = ('2026-12-19', '2027-01-02')  # Christmas to 12/26, New Year's 12/27 to 1/2 (Ryan 12/19/2026)
 
 def _in(win):
     t = (NOW - datetime.timedelta(hours=6)).strftime('%Y-%m-%d')  # Central
@@ -153,13 +153,15 @@ def closure_notice(path, meta):
     es = path.startswith('/es')
     home = bool(meta.get('exempt')) or path == '/'
     if es:
-        t = ('<b>Horario de fiestas:</b> Nuestra oficina estar&aacute; cerrada del martes 22 de diciembre de 2026 al domingo 3 de enero de 2027 '
-             'y reabre el lunes 4 de enero de 2027. Los mensajes recibidos durante el cierre se contestar&aacute;n a nuestro regreso.')
-        g = '<span class="xg" data-until="2026-12-31">Feliz Navidad</span> de parte de todos en GFA LAW. '
+        t = ('<span class="xlong"><b>Horario de fiestas:</b> Nuestra oficina estar&aacute; cerrada del martes 22 de diciembre de 2026 al domingo 3 de enero de 2027 '
+             'y reabre el lunes 4 de enero de 2027. Los mensajes recibidos durante el cierre se contestar&aacute;n a nuestro regreso.</span>'
+             '<span class="xshort"> <b>Cerrado del 22 dic. al 3 ene.</b> Volvemos el lunes 4 de enero.</span>')
+        g = '<span class="xg" data-until="2027-01-02">Feliz Navidad</span> de parte de todos en GFA LAW. '
     else:
-        t = ('<b>Holiday hours:</b> Our office is closed Tuesday, December 22, 2026 through Sunday, January 3, 2027, '
-             'and reopens Monday, January 4, 2027. Messages received while we are closed will be answered when we return.')
-        g = '<span class="xg" data-until="2026-12-31">Merry Christmas</span><span data-until="2026-12-31"> from all of us at GFA LAW. </span>'
+        t = ('<span class="xlong"><b>Holiday hours:</b> Our office is closed Tuesday, December 22, 2026 through Sunday, January 3, 2027, '
+             'and reopens Monday, January 4, 2027. Messages received while we are closed will be answered when we return.</span>'
+             '<span class="xshort"> <b>Closed Dec 22 to Jan 3.</b> Back Monday, Jan 4.</span>')
+        g = '<span class="xg" data-until="2027-01-02">Merry Christmas</span><span class="xlong" data-until="2027-01-02"> from all of us at GFA LAW. </span>'
     cls, body = 'closure xm', g + t
     js = ("<script>(function(){try{var t=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Chicago'}).format(new Date());"
           "document.querySelectorAll('[data-until]').forEach(function(e){if(t>e.getAttribute('data-until'))e.remove()})}catch(e){}})()</script>")

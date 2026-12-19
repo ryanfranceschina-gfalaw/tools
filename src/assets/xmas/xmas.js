@@ -6,8 +6,12 @@
 var d=document,W=window,H=d.documentElement;
 function ct(){try{return new Intl.DateTimeFormat('en-CA',{timeZone:'America/Chicago',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date())}catch(e){return new Date().toISOString().slice(0,10)}}
 var t=ct(),m=+t.slice(5,7),day=+t.slice(8,10);
-if(!(m===12&&day>=19&&day<=31)&&!/[?&]xmas=1/.test(location.search))return;
+var forceNY=/[?&]ny=1/.test(location.search);
+if(!(m===12&&day>=19)&&!(m===1&&day<=2)&&!/[?&]xmas=1/.test(location.search)&&!forceNY)return;
 H.classList.add('xmas');
+/* Ryan 12/19/2026: Christmas through 12/26, then ease into New Year's (12/27 to 1/2), then regular business */
+var ny=forceNY||(m===12&&day>=27)||(m===1);
+if(ny)H.classList.add('xny');
 /* ---- Christmas seal: green and red (Ryan 12/19/2026) ---- */
 [].forEach.call(d.querySelectorAll('img[src*="seal-300"]'),function(im){im.src=im.getAttribute('src').replace(/seal-300\.(png|webp)/,(im.closest('.brand')?'seal-ornament-sm.webp':'seal-ornament.webp')+'?v=5');/* Ryan 12/19/2026: a real turning glass ball (video from Grok Imagine, keyed to transparent), not a tilted picture */
  var vt=d.createElement('video'),okv=false;try{okv=!!vt.canPlayType('video/webm; codecs="vp9"')&&!/^((?!chrome|android).)*safari/i.test(navigator.userAgent)}catch(e){}
@@ -25,11 +29,14 @@ var RED='#c3253a',GOLD='#E2C67C',GREEN='#2f9a52',DKG='#1f6b34',WHITE='#f6f2e6',W
 (function(){var seen=false;try{seen=sessionStorage.getItem('gfa_xintro')==='1';sessionStorage.setItem('gfa_xintro','1')}catch(e){}
  if(seen||reduce)return;
  var ov=d.createElement('div');ov.className='xintro';ov.setAttribute('aria-hidden','true');
- ov.innerHTML='<div class="xin-img" style="background-image:url('+IMG+(innerWidth<900?'xm-scene-m.webp':'xm-scene.webp')+')"></div><p class="xin-t">Merry Christmas<span>from GFA LAW</span></p>';
+ ov.innerHTML='<div class="xin-img" style="background-image:url('+IMG+(innerWidth<900?'xm-scene-m.webp':'xm-scene.webp')+')"></div><p class="xin-t">'+(ny?'Happy New Year':'Merry Christmas')+'<span>from GFA LAW</span></p>';
  d.body.appendChild(ov);H.classList.add('xin-lock');
  function end(){if(!ov)return;ov.classList.add('out');H.classList.remove('xin-lock');var o=ov;ov=null;setTimeout(function(){o.remove()},800)}
  ov.addEventListener('click',end);addEventListener('keydown',end,{once:true});addEventListener('wheel',end,{once:true,passive:true});
- requestAnimationFrame(function(){requestAnimationFrame(function(){if(ov)ov.classList.add('go')})});
+ /* fit the zoom to this screen: the ornament fills about 85% of the height (or 90% of the width on phones) */
+ var W0=innerWidth,H0=innerHeight,ar=1672/941,dW=Math.max(W0,H0*ar),dH=dW/ar,s1=Math.min(.86*H0/(.80*dH),.9*W0/(.36*dW)),s0=s1*.55;
+ var gi=ov.querySelector('.xin-img');gi.style.transform='scale('+s0.toFixed(3)+')';
+ requestAnimationFrame(function(){requestAnimationFrame(function(){if(ov){ov.classList.add('go');gi.style.transform='scale('+s1.toFixed(3)+')'}})});
  setTimeout(end,3600);
 })();
 
@@ -81,7 +88,7 @@ function fly(){if(!on)return;sl.classList.remove('go');void sl.offsetWidth;sl.cl
 var c,x,P=[],S=[],raf=0,w,hh,dpr=Math.min(2,W.devicePixelRatio||1),mx=-999,my=-999,mvx=0;
 var on=!reduce;  /* Ryan 12/19/2026: no off switch; it's Christmas */
 function rs(){if(!c)return;w=c.width=innerWidth*dpr;hh=c.height=innerHeight*dpr}
-var KINDS=['snow','snow','snow','snow','snow','snow','snow','tree','gift','orn','gorn','star','cane','holly','wreath'];
+var KINDS=ny?['snow','snow','snow','snow','star','star','gorn','conf','conf','conf','conf','conf']:['snow','snow','snow','snow','snow','snow','snow','tree','gift','orn','gorn','star','cane','holly','wreath'];
 var SPR={tree:'tree',gift:'gifts',orn:'ornament-red',gorn:'ornament-gold',cane:'candycane',holly:'holly',wreath:'wreath'},SI={};
 Object.keys(SPR).forEach(function(k){var im=new Image();im.src=IM(SPR[k]);SI[k]=im});
 function mk(top){var k=KINDS[Math.floor(Math.random()*KINDS.length)],big=k!=='snow';
@@ -97,13 +104,14 @@ function draw(p){x.save();x.translate(p.x,p.y);x.rotate(p.a);var r=p.r;
   x.beginPath();x.ellipse(-r*.35,-r*.85,r*.35,r*.2,-.4,0,7);x.ellipse(r*.35,-r*.85,r*.35,r*.2,.4,0,7);x.fill()}
  else if(p.k==='orn'){x.fillStyle=p.c===WHITE?RED:p.c;x.beginPath();x.arc(0,0,r*.8,0,7);x.fill();x.fillStyle='rgba(255,255,255,.45)';x.beginPath();x.arc(-r*.28,-r*.28,r*.22,0,7);x.fill();x.fillStyle='#b9a26a';x.fillRect(-r*.22,-r*1.05,r*.44,r*.3)}
  else if(p.k==='star'){x.fillStyle=GOLD;star(r)}
+ else if(p.k==='conf'){x.fillStyle=[GOLD,'#f3e3b0','#d8d8d8',GOLD][Math.floor(p.s)%4];x.fillRect(-r*.55,-r*.22,r*1.1,r*.44)}
  else if(p.k==='cane'){x.lineWidth=r*.38;x.lineCap='round';x.strokeStyle=WHITE;x.beginPath();x.moveTo(0,r*1.2);x.lineTo(0,-r*.3);x.arc(-r*.45,-r*.3,r*.45,0,Math.PI,true);x.stroke();
   x.strokeStyle=RED;x.setLineDash([r*.3,r*.3]);x.stroke();x.setLineDash([])}
  x.restore()}
 function burst(px,py,nn,kinds){if(!on||!c)return;for(var i=0;i<nn;i++){var an=Math.random()*6.3,sp=(2+Math.random()*5)*dpr,k=kinds[Math.floor(Math.random()*kinds.length)];
  S.push({k:k,x:px*dpr,y:py*dpr,vx:Math.cos(an)*sp,vy:Math.sin(an)*sp-3*dpr,r:(k==='snow'?2.5:5+Math.random()*4)*dpr,a:0,va:(Math.random()-.5)*.3,life:1,c:[RED,GOLD,GREEN,WHITE][i%4]})}if(!raf)loop()}
 function start(){if(c)return;c=d.createElement('canvas');c.className='xsnow';c.setAttribute('aria-hidden','true');d.body.appendChild(c);x=c.getContext('2d');rs();
- var N=small?60:120;P=[];for(var i=0;i<N;i++)P.push(mk(true));loop()}
+ var N=small?34:110;P=[];for(var i=0;i<N;i++)P.push(mk(true));loop()}
 function stop(){cancelAnimationFrame(raf);raf=0;if(c){c.remove();c=null}P=[];S=[]}
 function loop(){if(!c){raf=0;return}x.clearRect(0,0,w,hh);var tt=performance.now()/1000;mvx*=.94;
  for(var i=0;i<P.length;i++){var p=P[i];p.y+=p.v;p.x+=Math.sin(tt+p.s)*.35*dpr+p.vx;p.vx*=.95;p.a+=p.va;
@@ -121,7 +129,8 @@ d.addEventListener('visibilitychange',function(){if(d.hidden){cancelAnimationFra
 /* ---- countdown in the greeting strip ---- */
 var cd=d.querySelector('.closure.xm p');
 var cs=d.querySelector('.closure.xm');if(cs){var ho=d.createElement('img');ho.className='xholly';ho.src=IM('holly');ho.alt='';cs.appendChild(ho)}
-if(cd){var left=25-day,txt=left>1?left+' days until Christmas':left===1?'Christmas Eve! One day until Christmas':left===0?'Christmas Day! Christ is born.':'';
+if(ny){var es=/^\/es/.test(location.pathname),xg=d.querySelector('.closure .xg');if(xg)xg.textContent=es?'Feliz A\u00f1o Nuevo':'Happy New Year';}
+if(cd){var left=25-day,txt=ny?(m===1?'Happy New Year! Welcome to 2027.':(32-day)+(32-day===1?' day':' days')+' until 2027'):left>1?left+' days until Christmas':left===1?'Christmas Eve! One day until Christmas':left===0?'Christmas Day! Christ is born.':'';
  if(txt){var b=d.createElement('span');b.className='xcd';b.textContent=txt;cd.appendChild(b)}}
 
 /* ---- star of Bethlehem, hanging ornaments and holly in the first hero ---- */
@@ -174,7 +183,7 @@ function carol(){var a=ctx();if(!a||playing)return;if(a.state==='suspended')a.re
 var ss=function(k,v){try{if(v===undefined)return sessionStorage.getItem(k);sessionStorage.setItem(k,v)}catch(e){return null}};
 var aud=new Audio('/assets/xmas/music/christmas-1.mp3'),cb=d.createElement('button');aud.loop=true;aud.volume=.5;aud.preload='auto';
 cb.type='button';cb.className='xcarol';
-function setLab(){var p=!aud.paused;cb.classList.toggle('on',p);cb.innerHTML=p?'\u266A Music on':'\u266A Christmas music'}
+function setLab(){var p=!aud.paused;cb.classList.toggle('on',p);cb.innerHTML='<span class="xn">\u266A</span><span class="xt2">'+(p?' Music on':' Christmas music')+'</span>';cb.setAttribute('aria-label',p?'Music on, tap to turn off':'Play Christmas music')}
 try{var t0=parseFloat(ss('gfa_xmus_t')||'0');if(t0)aud.addEventListener('loadedmetadata',function(){try{aud.currentTime=t0%(aud.duration||9999)}catch(e){}},{once:true})}catch(e){}
 function tryPlay(){if(ss('gfa_xmus')==='off')return Promise.resolve();return aud.play().then(setLab).catch(function(){})}
 var kick=function(e){if(e&&e.target&&cb.contains(e.target))return;tryPlay();['pointerdown','keydown','touchstart'].forEach(function(ev){removeEventListener(ev,kick,true)})};
