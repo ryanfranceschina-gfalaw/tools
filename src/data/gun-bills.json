@@ -1,12 +1,14 @@
 {
- "updated": "2026-12-19T15:06Z",
+ "updated": "2026-12-20T15:21Z",
  "sourcesOk": {
   "TX": true,
   "US": true,
   "MD": true
  },
- "count": 345,
- "unsorted": [],
+ "count": 346,
+ "unsorted": [
+  "us-119-s6071"
+ ],
  "bills": [
   {
    "id": "tx-90r-sb612",
@@ -27,6 +29,25 @@
    "textVersion": "",
    "lean": "pro",
    "firstSeen": "2026-12-18"
+  },
+  {
+   "id": "us-119-s6071",
+   "juris": "US",
+   "jurisName": "Federal",
+   "session": "119th Congress",
+   "number": "S. 6071",
+   "title": "A bill to amend the Consumer Product Safety Act to direct the Consumer Product Safety Commission to establish consumer product safety standards for firearm locks, safes, and other similar secure storage devices, and for other purposes.",
+   "sponsor": "Sen. Blumenthal, Richard [D-CT]",
+   "status": "Introduced",
+   "category": "proposed",
+   "lastAction": "Read twice and referred to the Committee on Commerce, Science, and Transportation.",
+   "lastActionDate": "2026-12-18",
+   "filed": "2026-12-18",
+   "official": "https://www.congress.gov/bill/119th-congress/senate-bill/6071",
+   "textSource": "",
+   "textVersion": "",
+   "lean": "",
+   "firstSeen": "2026-12-20"
   },
   {
    "id": "tx-90r-sb533",
