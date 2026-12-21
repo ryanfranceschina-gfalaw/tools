@@ -167,3 +167,6 @@ html.xmas .hero::before,html.xmas .phero::before,html.xmas .hero::after,html.xma
 
 /* Ryan 2026-12-21: on phones the fixed corner tree and gifts covered the FAQ answers and page text. Nothing fixed covers content on phones. */
 @media (max-width:700px){.xtree{display:none!important}.xcarol{top:auto!important;bottom:76px!important;right:8px;width:32px;height:32px;opacity:.85}}
+/* Ryan 2026-12-21: a visitor said the Christmas decorations covered what they were reading. Rule: nothing decorative sits on top of page content. Corner trees, gifts and the snowman show only on very wide screens, where they sit in the empty margin beside the 1180px content column; snow is lighter. */
+@media (max-width:1599px){.xtree,.xsnowman{display:none!important}}
+.xsnow{opacity:.55}
