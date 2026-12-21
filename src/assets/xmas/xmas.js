@@ -27,12 +27,12 @@ var RED='#c3253a',GOLD='#E2C67C',GREEN='#2f9a52',DKG='#1f6b34',WHITE='#f6f2e6',W
 
 /* ---- intro: a real tree, then the camera zooms into the GFA LAW ornament (once per visit) ---- */
 (function(){var seen=false;try{seen=sessionStorage.getItem('gfa_xintro')==='1';sessionStorage.setItem('gfa_xintro','1')}catch(e){}
- if(seen||reduce)return;
+ if(seen||reduce||location.pathname!=='/')return;
  var ov=d.createElement('div');ov.className='xintro';ov.setAttribute('aria-hidden','true');
  ov.innerHTML='<div class="xin-img" style="background-image:url('+IMG+(innerWidth<900?'xm-scene-m.webp':'xm-scene.webp')+')"></div><p class="xin-t">'+(ny?'Happy New Year':'Merry Christmas')+'<span>from GFA LAW</span></p>';
  d.body.appendChild(ov);H.classList.add('xin-lock');
  function end(){if(!ov)return;ov.classList.add('out');H.classList.remove('xin-lock');var o=ov;ov=null;setTimeout(function(){o.remove()},800)}
- ov.addEventListener('click',end);addEventListener('keydown',end,{once:true});addEventListener('wheel',end,{once:true,passive:true});
+ ov.addEventListener('click',end);addEventListener('keydown',end,{once:true});addEventListener('wheel',end,{once:true,passive:true});addEventListener('touchstart',end,{once:true,passive:true});
  /* fit the zoom to this screen: the ornament fills about 85% of the height (or 90% of the width on phones) */
  var W0=innerWidth,H0=innerHeight,ar=1672/941,dW=Math.max(W0,H0*ar),dH=dW/ar,s1=Math.min(.86*H0/(.80*dH),.9*W0/(.36*dW)),s0=s1*.55;
  var gi=ov.querySelector('.xin-img');gi.style.transform='scale('+s0.toFixed(3)+')';
@@ -200,5 +200,5 @@ var lastT=0;if(!small)addEventListener('pointermove',function(e){var n2=performa
 
 /* ---- start ---- */
 H.classList.toggle('xmas-still',!on);
-if(on){start();setTimeout(fly,3500);setInterval(fly,25000)}
+if(on){start();setTimeout(fly,3500);setInterval(fly,90000)}
 })();
