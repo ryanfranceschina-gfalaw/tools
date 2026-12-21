@@ -57,8 +57,8 @@ function wlr(k){return function(){var c=W[k];result(c[0],'$350 Written Legal Rev
 function crim(){result('Criminal Defense Consultation','$350 consultation',
  '<p>Fill out the criminal intake, pay the $350 consultation fee, and meet with an attorney in our Temple office or by video. Starting fees for representation are on our <a href="/criminal">criminal defense page</a>. Texas matters only.</p>',
  'Open the Criminal Defense form',CRIM,true,true);}
-function ffrr(){result('Restore My Rights (federal firearm rights)','No consultation fee',
- '<p>Answer four screening questions. If nothing rules you out, you continue to our secure application and we check your eligibility. There is no consultation fee.</p><p>If we take your matter, our $5,000 fee is paid in advance into our client trust account. The Department limits how many applications it accepts, and no one can guarantee a place. If your application does not get a place in the window, we refund $4,000; the firm keeps $1,000 for preparing your application, credited toward your next application with us.</p>',
+function ffrr(){result('Restore My Rights (federal firearm rights)','Free screening',
+ '<p><b>The screening is free. There is no $350 fee and no consultation fee.</b> Answer four screening questions. If nothing rules you out, you continue to our secure application and we check your eligibility. There is no consultation fee.</p><p>If we take your matter, our $5,000 fee is paid in advance into our client trust account. The Department limits how many applications it accepts, and no one can guarantee a place. If your application does not get a place in the window, we refund $4,000; the firm keeps $1,000 for preparing your application, credited toward your next application with us.</p>',
  'Start Restore My Rights','/tools/restore-my-rights',false,false);}
 function probono(){result('Pro Bono Request','No fee',
  '<p><b>Please read this first. A pro bono request is not a case review, and nothing about it is guaranteed.</b> We keep pro bono requests on file for the times our attorneys may be able to take one on. We may never get to yours. We cannot promise that an attorney will read it, when that might happen, or that we will contact you.</p>'+
@@ -96,7 +96,8 @@ function what(){ask(2,'What is this about?',[
  ['A city, county, agency or school',gov],
  ['Guns and gun rights',guns],
  ['Something else',other]]);}
-function q1(){ask(1,'Can you pay a fee to get started? Most matters start at $350.',[
+function q1(){ask(1,'Can you pay a fee to get started? Most matters start at $350. Federal gun rights screening is free.',[
+ ['I want my federal gun rights restored (free screening)',ffrr],
  ['Yes',what],
  ['No, I need free (pro bono) help',probono,1]]);}
 show(q1);
