@@ -167,6 +167,24 @@ def closure_notice(path, meta):
           "document.querySelectorAll('[data-until]').forEach(function(e){if(t>e.getAttribute('data-until'))e.remove()})}catch(e){}})()</script>")
     return '<div class="%s" role="status" data-until="%s"><p>%s</p></div>%s' % (cls, CLOSURE_SHOW[1], body, js)
 
+# Ryan 2026-12-22 (voice): intakes keep processing over the holidays, but the request and payment pages must not promise a quick
+# turnaround. On those pages only (never the homepage), a plain timing note; it removes itself when the office reopens.
+INTAKE_TIMING_SHOW = ('2026-12-22', '2027-01-03')
+INTAKE_PATHS = ('/civil', '/criminal', '/payments', '/pay', '/pay/civil', '/pay/criminal', '/status', '/legal-review', '/legal-services', '/review', '/contact')
+
+def intake_timing_note(path, meta):
+    if not _in(INTAKE_TIMING_SHOW) or meta.get('exempt') or path == '/' or path.startswith('/es'):
+        return ''
+    if path.rstrip('/') not in INTAKE_PATHS:
+        return ''
+    t = ('<b>Requests over the holidays:</b> You can still submit your request and pay now, and we will set up your file, but our '
+         'attorneys are out of the office until Monday, January 4, 2027. Review starts that day, so the earliest a written review '
+         'or consultation follow-up will be ready is Friday, January 8, 2027. If you have a court date or other deadline in the next 30 days, '
+         'say so in your request so we see it first.')
+    js = ("<script>(function(){try{var t=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Chicago'}).format(new Date());"
+          "var e=document.getElementById('intake-holiday');if(e&&t>'2027-01-03')e.remove()}catch(x){}})()</script>")
+    return '<div class="site-notice" id="intake-holiday" role="status"><p>' + t + '</p></div>' + js
+
 def xmas_tags(path, meta, where):
     # Ryan 12/19/2026: "The main homepage needs it" (theme on every page, homepage included)
     if not _in(XMAS_SHOW): return ''
@@ -544,7 +562,7 @@ def render(meta, body):
 <body>
 <a class="skip" href="#main">Skip to content</a>
 {phone_notice(path)}
-{closure_notice(path, meta)}
+{closure_notice(path, meta)}{intake_timing_note(path, meta)}
 <header class="hdr"><div class="hdr-in">
 <a class="brand" href="/"><img src="/assets/img/seal-300.png" alt="" width="44" height="44"><span class="brand-t"><b>GFA LAW</b><span>Attorneys-at-Law, PLLC</span></span></a>
 <nav class="nav" id="nav" aria-label="Main">{nav_html(path, bool(meta.get("exempt")))}</nav>
