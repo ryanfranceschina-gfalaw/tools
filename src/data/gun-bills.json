@@ -1,12 +1,14 @@
 {
- "updated": "2026-12-22T16:59Z",
+ "updated": "2026-12-23T16:47Z",
  "sourcesOk": {
   "TX": true,
   "US": true,
   "MD": true
  },
- "count": 350,
+ "count": 352,
  "unsorted": [
+  "tx-90r-hb1624",
+  "tx-90r-sb620",
   "tx-90r-hb1584",
   "tx-90r-hb1586",
   "tx-90r-hb1601",
@@ -14,6 +16,48 @@
   "us-119-s6071"
  ],
  "bills": [
+  {
+   "id": "tx-90r-hb1624",
+   "juris": "TX",
+   "jurisName": "Texas",
+   "session": "90th Legislature, Regular Session",
+   "legSession": "90R",
+   "number": "HB 1624",
+   "title": "Relating to the unauthorized transportation of a firearm into Mexico; creating a criminal offense.",
+   "sponsor": "Bryant",
+   "status": "Prefiled",
+   "category": "proposed",
+   "lastAction": "H Filed",
+   "lastActionDate": "2026-12-22",
+   "filed": "2026-12-22",
+   "official": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB1624",
+   "textSource": "https://capitol.texas.gov/tlodocs/90R/billtext/pdf/HB01624I.pdf",
+   "textVersion": "I",
+   "lean": "",
+   "firstSeen": "2026-12-23",
+   "text": "/assets/bills/tx-90r-hb1624-I.pdf"
+  },
+  {
+   "id": "tx-90r-sb620",
+   "juris": "TX",
+   "jurisName": "Texas",
+   "session": "90th Legislature, Regular Session",
+   "legSession": "90R",
+   "number": "SB 620",
+   "title": "Relating to the carrying of certain partially or wholly visible weapons on the premises of a public library; creating a criminal offense.",
+   "sponsor": "Miles",
+   "status": "Prefiled",
+   "category": "proposed",
+   "lastAction": "S Filed",
+   "lastActionDate": "2026-12-22",
+   "filed": "2026-12-22",
+   "official": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=SB620",
+   "textSource": "https://capitol.texas.gov/tlodocs/90R/billtext/pdf/SB00620I.pdf",
+   "textVersion": "I",
+   "lean": "",
+   "firstSeen": "2026-12-23",
+   "text": "/assets/bills/tx-90r-sb620-I.pdf"
+  },
   {
    "id": "tx-90r-hb1584",
    "juris": "TX",
