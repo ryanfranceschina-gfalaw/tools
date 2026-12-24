@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-23T16:47Z",
+ "updated": "2026-12-24T16:41Z",
  "sourcesOk": {
   "TX": true,
   "US": true,
   "MD": true
  },
- "count": 352,
+ "count": 353,
  "unsorted": [
   "tx-90r-hb1624",
   "tx-90r-sb620",
@@ -13,7 +13,9 @@
   "tx-90r-hb1586",
   "tx-90r-hb1601",
   "tx-90r-hb1602",
-  "us-119-s6071"
+  "us-119-hr11602",
+  "us-119-s6071",
+  "us-119-hr11346"
  ],
  "bills": [
   {
@@ -141,6 +143,26 @@
    "lean": "",
    "firstSeen": "2026-12-22",
    "text": "/assets/bills/tx-90r-hb1602-I.pdf"
+  },
+  {
+   "id": "us-119-hr11602",
+   "juris": "US",
+   "jurisName": "Federal",
+   "session": "119th Congress",
+   "number": "H.R. 11602",
+   "title": "Gun Violence Prevention and Community Safety Act of 2026",
+   "sponsor": "Rep. Johnson, Henry C. \"Hank\" [D-GA-4]",
+   "status": "Introduced",
+   "category": "proposed",
+   "lastAction": "Referred to the Committee on the Judiciary, and in addition to the Committees on Energy and Commerce, and Ways and Means, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned.",
+   "lastActionDate": "2026-12-21",
+   "filed": "2026-12-21",
+   "official": "https://www.congress.gov/bill/119th-congress/house-bill/11602",
+   "textSource": "https://www.govinfo.gov/content/pkg/BILLS-119hr11602ih/pdf/BILLS-119hr11602ih.pdf",
+   "textVersion": "ih",
+   "lean": "",
+   "firstSeen": "2026-12-24",
+   "text": "/assets/bills/us-119-hr11602-ih.pdf"
   },
   {
    "id": "tx-90r-sb612",
@@ -303,6 +325,26 @@
    "textVersion": "",
    "lean": "anti",
    "firstSeen": "2026-12-18"
+  },
+  {
+   "id": "us-119-hr11346",
+   "juris": "US",
+   "jurisName": "Federal",
+   "session": "119th Congress",
+   "number": "H.R. 11346",
+   "title": "D.C. Violent Crime Accountability Act",
+   "sponsor": "Rep. Gill, Brandon [R-TX-26]",
+   "status": "Introduced",
+   "category": "proposed",
+   "lastAction": "On motion to suspend the rules and pass the bill Failed by the Yeas and Nays: (2/3 required): 217 - 206 (Roll no. 374).",
+   "lastActionDate": "2026-12-16",
+   "filed": "2026-12-10",
+   "official": "https://www.congress.gov/bill/119th-congress/house-bill/11346",
+   "textSource": "https://www.govinfo.gov/content/pkg/BILLS-119hr11346ih/pdf/BILLS-119hr11346ih.pdf",
+   "textVersion": "ih",
+   "lean": "",
+   "firstSeen": "2026-12-24",
+   "text": "/assets/bills/us-119-hr11346-ih.pdf"
   },
   {
    "id": "us-119-hr11444",
@@ -5527,26 +5569,6 @@
    "lean": "pro",
    "firstSeen": "2026-11-10",
    "text": "/assets/bills/us-119-hr1224-ih.pdf"
-  },
-  {
-   "id": "us-119-s537",
-   "juris": "US",
-   "jurisName": "Federal",
-   "session": "119th Congress",
-   "number": "S. 537",
-   "title": "A bill to prohibit the Secretary of the Interior and the Secretary of Agriculture from prohibiting the use of lead ammunition or tackle on certain Federal land or water under the jurisdiction of the Secretary of the Interior and the Secretary of Agriculture, and for other purposes.",
-   "sponsor": "Sen. Daines, Steve [R-MT]",
-   "status": "Introduced",
-   "category": "proposed",
-   "lastAction": "Read twice and referred to the Committee on Environment and Public Works.",
-   "lastActionDate": "2025-02-12",
-   "filed": "2025-02-12",
-   "official": "https://www.congress.gov/bill/119th-congress/senate-bill/537",
-   "textSource": "https://www.govinfo.gov/content/pkg/BILLS-119s537is/pdf/BILLS-119s537is.pdf",
-   "textVersion": "is",
-   "lean": "pro",
-   "firstSeen": "2026-11-10",
-   "text": "/assets/bills/us-119-s537-is.pdf"
   },
   {
    "id": "us-119-hr1068",
