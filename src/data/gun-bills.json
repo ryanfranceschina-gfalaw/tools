@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-29T17:32Z",
+ "updated": "2026-12-30T20:04Z",
  "sourcesOk": {
   "TX": true,
   "US": true,
   "MD": true
  },
- "count": 354,
+ "count": 355,
  "unsorted": [
   "us-119-hr11613",
   "tx-90r-hb1624",
@@ -16,7 +16,8 @@
   "tx-90r-hb1602",
   "us-119-hr11602",
   "us-119-s6071",
-  "us-119-hr11346"
+  "us-119-hr11346",
+  "us-119-s889"
  ],
  "bills": [
   {
@@ -5290,6 +5291,26 @@
    "lean": "pro",
    "firstSeen": "2026-11-10",
    "text": "/assets/bills/us-119-s884-is.pdf"
+  },
+  {
+   "id": "us-119-s889",
+   "juris": "US",
+   "jurisName": "Federal",
+   "session": "119th Congress",
+   "number": "S. 889",
+   "title": "Extreme Risk Protection Order Expansion Act of 2025",
+   "sponsor": "Sen. Blumenthal, Richard [D-CT]",
+   "status": "Introduced",
+   "category": "proposed",
+   "lastAction": "Read twice and referred to the Committee on the Judiciary.",
+   "lastActionDate": "2025-03-06",
+   "filed": "2025-03-06",
+   "official": "https://www.congress.gov/bill/119th-congress/senate-bill/889",
+   "textSource": "https://www.govinfo.gov/content/pkg/BILLS-119s889is/pdf/BILLS-119s889is.pdf",
+   "textVersion": "is",
+   "lean": "",
+   "firstSeen": "2026-12-30",
+   "text": "/assets/bills/us-119-s889-is.pdf"
   },
   {
    "id": "us-119-hr1773",
