@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T17:22Z",
+ "updated": "2027-01-01T17:37Z",
  "sourcesOk": {
   "TX": true,
   "US": true,
@@ -26,7 +26,7 @@
    "jurisName": "Federal",
    "session": "119th Congress",
    "number": "H.R. 11613",
-   "title": "To amend the Internal Revenue Code of 1986 to impose an additional 1,000 percent excise tax on the sale of large capacity ammunition feeding devices and semiautomatic assault weapons, and for other purposes.",
+   "title": "Assault Weapons Excise Act",
    "sponsor": "Rep. Beyer, Donald S. [D-VA-8]",
    "status": "Introduced",
    "category": "proposed",
@@ -34,10 +34,11 @@
    "lastActionDate": "2026-12-24",
    "filed": "2026-12-24",
    "official": "https://www.congress.gov/bill/119th-congress/house-bill/11613",
-   "textSource": "",
-   "textVersion": "",
+   "textSource": "https://www.govinfo.gov/content/pkg/BILLS-119hr11613ih/pdf/BILLS-119hr11613ih.pdf",
+   "textVersion": "ih",
    "lean": "",
-   "firstSeen": "2026-12-26"
+   "firstSeen": "2026-12-26",
+   "text": "/assets/bills/us-119-hr11613-ih.pdf"
   },
   {
    "id": "tx-90r-hb1624",
