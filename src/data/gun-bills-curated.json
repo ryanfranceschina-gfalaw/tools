@@ -345,7 +345,18 @@
     "us-119-hr9298": "pro",
     "tx-90r-sb612": "pro",
     "us-119-s6048": "anti",
-    "us-119-s6055": "anti"
+    "us-119-s6055": "anti",
+    "us-119-hr11613": "anti",
+    "tx-90r-hb1624": "neutral",
+    "tx-90r-sb620": "anti",
+    "tx-90r-hb1584": "anti",
+    "tx-90r-hb1586": "anti",
+    "tx-90r-hb1601": "anti",
+    "tx-90r-hb1602": "anti",
+    "us-119-hr11602": "anti",
+    "us-119-s6071": "neutral",
+    "us-119-hr11346": "neutral",
+    "us-119-s889": "anti"
   },
   "exclude": [
     "md-2026rs-hb0012",
