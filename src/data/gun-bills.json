@@ -1,24 +1,12 @@
 {
- "updated": "2027-01-01T17:37Z",
+ "updated": "2027-01-02T16:27Z",
  "sourcesOk": {
   "TX": true,
   "US": true,
   "MD": true
  },
  "count": 355,
- "unsorted": [
-  "us-119-hr11613",
-  "tx-90r-hb1624",
-  "tx-90r-sb620",
-  "tx-90r-hb1584",
-  "tx-90r-hb1586",
-  "tx-90r-hb1601",
-  "tx-90r-hb1602",
-  "us-119-hr11602",
-  "us-119-s6071",
-  "us-119-hr11346",
-  "us-119-s889"
- ],
+ "unsorted": [],
  "bills": [
   {
    "id": "us-119-hr11613",
@@ -36,7 +24,7 @@
    "official": "https://www.congress.gov/bill/119th-congress/house-bill/11613",
    "textSource": "https://www.govinfo.gov/content/pkg/BILLS-119hr11613ih/pdf/BILLS-119hr11613ih.pdf",
    "textVersion": "ih",
-   "lean": "",
+   "lean": "anti",
    "firstSeen": "2026-12-26",
    "text": "/assets/bills/us-119-hr11613-ih.pdf"
   },
@@ -57,7 +45,7 @@
    "official": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB1624",
    "textSource": "https://capitol.texas.gov/tlodocs/90R/billtext/pdf/HB01624I.pdf",
    "textVersion": "I",
-   "lean": "",
+   "lean": "neutral",
    "firstSeen": "2026-12-23",
    "text": "/assets/bills/tx-90r-hb1624-I.pdf"
   },
@@ -78,7 +66,7 @@
    "official": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=SB620",
    "textSource": "https://capitol.texas.gov/tlodocs/90R/billtext/pdf/SB00620I.pdf",
    "textVersion": "I",
-   "lean": "",
+   "lean": "anti",
    "firstSeen": "2026-12-23",
    "text": "/assets/bills/tx-90r-sb620-I.pdf"
   },
@@ -99,7 +87,7 @@
    "official": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB1584",
    "textSource": "https://capitol.texas.gov/tlodocs/90R/billtext/pdf/HB01584I.pdf",
    "textVersion": "I",
-   "lean": "",
+   "lean": "anti",
    "firstSeen": "2026-12-21",
    "text": "/assets/bills/tx-90r-hb1584-I.pdf"
   },
@@ -120,7 +108,7 @@
    "official": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB1586",
    "textSource": "https://capitol.texas.gov/tlodocs/90R/billtext/pdf/HB01586I.pdf",
    "textVersion": "I",
-   "lean": "",
+   "lean": "anti",
    "firstSeen": "2026-12-21",
    "text": "/assets/bills/tx-90r-hb1586-I.pdf"
   },
@@ -141,7 +129,7 @@
    "official": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB1601",
    "textSource": "https://capitol.texas.gov/tlodocs/90R/billtext/pdf/HB01601I.pdf",
    "textVersion": "I",
-   "lean": "",
+   "lean": "anti",
    "firstSeen": "2026-12-22",
    "text": "/assets/bills/tx-90r-hb1601-I.pdf"
   },
@@ -162,7 +150,7 @@
    "official": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB1602",
    "textSource": "https://capitol.texas.gov/tlodocs/90R/billtext/pdf/HB01602I.pdf",
    "textVersion": "I",
-   "lean": "",
+   "lean": "anti",
    "firstSeen": "2026-12-22",
    "text": "/assets/bills/tx-90r-hb1602-I.pdf"
   },
@@ -182,7 +170,7 @@
    "official": "https://www.congress.gov/bill/119th-congress/house-bill/11602",
    "textSource": "https://www.govinfo.gov/content/pkg/BILLS-119hr11602ih/pdf/BILLS-119hr11602ih.pdf",
    "textVersion": "ih",
-   "lean": "",
+   "lean": "anti",
    "firstSeen": "2026-12-24",
    "text": "/assets/bills/us-119-hr11602-ih.pdf"
   },
@@ -223,7 +211,7 @@
    "official": "https://www.congress.gov/bill/119th-congress/senate-bill/6071",
    "textSource": "",
    "textVersion": "",
-   "lean": "",
+   "lean": "neutral",
    "firstSeen": "2026-12-20"
   },
   {
@@ -311,25 +299,6 @@
    "text": "/assets/bills/tx-90r-sb557-I.pdf"
   },
   {
-   "id": "us-119-s6055",
-   "juris": "US",
-   "jurisName": "Federal",
-   "session": "119th Congress",
-   "number": "S. 6055",
-   "title": "A bill to end the epidemic of gun violence and build safer communities by strengthening Federal firearms laws and supporting gun violence research, intervention, and prevention initiatives.",
-   "sponsor": "Sen. Warren, Elizabeth [D-MA]",
-   "status": "Introduced",
-   "category": "proposed",
-   "lastAction": "Read twice and referred to the Committee on Finance.",
-   "lastActionDate": "2026-12-17",
-   "filed": "2026-12-17",
-   "official": "https://www.congress.gov/bill/119th-congress/senate-bill/6055",
-   "textSource": "",
-   "textVersion": "",
-   "lean": "anti",
-   "firstSeen": "2026-12-18"
-  },
-  {
    "id": "us-119-s6048",
    "juris": "US",
    "jurisName": "Federal",
@@ -350,6 +319,25 @@
    "text": "/assets/bills/us-119-s6048-is.pdf"
   },
   {
+   "id": "us-119-s6055",
+   "juris": "US",
+   "jurisName": "Federal",
+   "session": "119th Congress",
+   "number": "S. 6055",
+   "title": "A bill to end the epidemic of gun violence and build safer communities by strengthening Federal firearms laws and supporting gun violence research, intervention, and prevention initiatives.",
+   "sponsor": "Sen. Warren, Elizabeth [D-MA]",
+   "status": "Introduced",
+   "category": "proposed",
+   "lastAction": "Read twice and referred to the Committee on Finance.",
+   "lastActionDate": "2026-12-17",
+   "filed": "2026-12-17",
+   "official": "https://www.congress.gov/bill/119th-congress/senate-bill/6055",
+   "textSource": "",
+   "textVersion": "",
+   "lean": "anti",
+   "firstSeen": "2026-12-18"
+  },
+  {
    "id": "us-119-hr11346",
    "juris": "US",
    "jurisName": "Federal",
@@ -365,7 +353,7 @@
    "official": "https://www.congress.gov/bill/119th-congress/house-bill/11346",
    "textSource": "https://www.govinfo.gov/content/pkg/BILLS-119hr11346ih/pdf/BILLS-119hr11346ih.pdf",
    "textVersion": "ih",
-   "lean": "",
+   "lean": "neutral",
    "firstSeen": "2026-12-24",
    "text": "/assets/bills/us-119-hr11346-ih.pdf"
   },
@@ -5290,7 +5278,7 @@
    "official": "https://www.congress.gov/bill/119th-congress/senate-bill/889",
    "textSource": "https://www.govinfo.gov/content/pkg/BILLS-119s889is/pdf/BILLS-119s889is.pdf",
    "textVersion": "is",
-   "lean": "",
+   "lean": "anti",
    "firstSeen": "2026-12-30",
    "text": "/assets/bills/us-119-s889-is.pdf"
   },
